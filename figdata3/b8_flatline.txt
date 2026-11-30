@@ -1,0 +1,4 @@
+[19:15:11] B8 flat-line baseline on operator level
+using figdata2/operator_combined.txt
+samples: 60 trailing_variance: 0.0
+flatline_alarm: True (live controller oscillates; ~0 variance = frozen replay)

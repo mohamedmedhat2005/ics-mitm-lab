@@ -1,25 +1,24 @@
 import sys; sys.path.insert(0, "/app")
 import os, time, datetime
 from pymodbus.client import ModbusTcpClient
-from shared.config import (PLC_IP, MODBUS_PORT, REG_TANK_LEVEL,
-                           REG_SAFETY, TANK_MAX_CM)
-
+from shared.config import (PLC_IP, MODBUS_PORT, REG_TANK_LEVEL, REG_SENSOR_B,
+                           REG_SAFETY, TANK_MAX_CM, SENSOR_MARGIN)
 os.makedirs("/app/logs", exist_ok=True)
 SAFETY_LIMIT = TANK_MAX_CM - 5
 client = ModbusTcpClient(PLC_IP, port=MODBUS_PORT); client.connect()
-print("[*] Watchdog monitoring tank physics", flush=True)
-
+print("[*] Watchdog: redundant-sensor cross-check", flush=True)
 tripped = False
 while True:
-    level, pump = client.read_holding_registers(REG_TANK_LEVEL, count=2).registers
-    if level >= SAFETY_LIMIT and pump == 1 and not tripped:
-        client.write_register(REG_SAFETY, 1)     # trip the privileged safety latch
-        tripped = True
-        ts = datetime.datetime.now().isoformat()
-        msg = f"{ts}  WATCHDOG  level {level} >= {SAFETY_LIMIT}: SAFETY TRIP"
-        print(msg, flush=True)
-        with open("/app/logs/watchdog.log", "a") as f:
-            f.write(msg + "\n")
-    if level < SAFETY_LIMIT:
-        tripped = False
+    regs = client.read_holding_registers(0, count=7).registers
+    primary, pump, redundant = regs[0], regs[1], regs[6]
+    ts = datetime.datetime.now().isoformat()
+    if abs(primary - redundant) > SENSOR_MARGIN:
+        msg = f"{ts}  WATCHDOG  SENSOR TAMPER: primary={primary} redundant={redundant} (diverge>{SENSOR_MARGIN})"
+        print(msg, flush=True); open("/app/logs/watchdog.log","a").write(msg+"\n")
+    safe_level = max(primary, redundant)          # fail-safe to the higher reading
+    if safe_level >= SAFETY_LIMIT and pump == 1 and not tripped:
+        client.write_register(REG_SAFETY, 1); tripped = True
+        msg = f"{ts}  WATCHDOG  SAFETY TRIP (redundant) safe_level={safe_level} (primary={primary})"
+        print(msg, flush=True); open("/app/logs/watchdog.log","a").write(msg+"\n")
+    if safe_level < SAFETY_LIMIT: tripped = False
     time.sleep(0.5)

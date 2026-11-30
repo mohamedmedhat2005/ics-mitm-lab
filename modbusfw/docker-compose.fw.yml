@@ -1,0 +1,12 @@
+services:
+  modbusfw:
+    build: .
+    command: python3 /app/modbus_fw.py
+    volumes:
+      - ../shared:/app/shared:ro
+      - ./modbus_fw.py:/app/modbus_fw.py:ro
+    networks: [lab]
+networks:
+  lab:
+    external: true
+    name: ics-mitm-lab_ics_net

@@ -1,0 +1,21 @@
+=== run_all_revisions start Sun Nov 29 07:13:42 PM UTC 2026 ===
+b1_bypass.txt
+b2_closed.txt
+b3_spoofed_hmi.txt
+b6_mtls_attack.txt
+b7_liveness.txt
+b8_flatline.txt
+b8_ids.txt (+ zeek/suricata outputs if present)
+b11_latency4.csv
+=== run_all_revisions done Sun Nov 29 07:15:54 PM UTC 2026 ===
+
+ATTACH THESE FILES back to the chat:
+  b11_latency4.csv
+  b1_bypass.txt
+  b2_closed.txt
+  b3_spoofed_hmi.txt
+  b6_mtls_attack.txt
+  b7_liveness.txt
+  b8_flatline.txt
+  b8_ids.txt
+  MANIFEST.txt

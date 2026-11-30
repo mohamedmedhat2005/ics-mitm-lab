@@ -1,0 +1,18 @@
+[M13] direct=172.20.0.10 passthrough=172.20.0.5 firewall=172.20.0.2 mtls=172.20.0.3
+layer,thr_mean,thr_std,thr_runs(reads/s)
+direct,5691,336,[5092, 5767, 5819, 5660, 6116]
+passthrough,3221,215,[3143, 3281, 3511, 2861, 3312]
+firewall,3436,71,[3457, 3433, 3532, 3313, 3443]
+mtls,2576,71,[2576, 2498, 2640, 2496, 2668]
+
+layer,lat_p50,lat_p95,lat_p99,n
+direct,0.156,0.221,0.448,200
+passthrough,0.278,0.373,0.852,200
+firewall,0.271,0.425,0.829,200
+mtls,0.339,0.486,0.796,200
+
+layer,handshake_ms_mean,n
+direct,0.161,20
+passthrough,0.076,20
+firewall,0.286,20
+mtls,0.224,20

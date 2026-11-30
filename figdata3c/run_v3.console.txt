@@ -1,0 +1,8 @@
+=== run_v3 done Sun Nov 29 09:47:50 PM UTC 2026 ===
+b5_liveness_fix.txt
+b6_soak.txt
+b8_levels.csv
+b8_metrics.txt
+MANIFEST.txt
+_regs.csv
+run_v3.console.txt

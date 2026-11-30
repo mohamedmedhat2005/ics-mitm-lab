@@ -1,0 +1,4 @@
+[B6-fix] benign soak 60 min
+total polls: 3591   false_alarms(alarmed=True): 0
+false alarms 0 over 60 min = 0.00/hour
+0/3591 polls -> rule-of-three 95% UB ~ 3.01/hour

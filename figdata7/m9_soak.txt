@@ -1,0 +1,7 @@
+PhaseA(netem benign): polls=0  false_alarms=0
+restart 1: alarms_during_restart=0
+restart 2: alarms_during_restart=0
+restart 3: alarms_during_restart=0
+=== interpretation ===
+netem jitter/loss alone -> expect 0 false alarms (heartbeat still advances).
+each PLC restart -> expect ~1 alarm: the monitor cannot distinguish a real stall from a replay (honest limitation, matches the adaptive-attacker discussion).

@@ -1,0 +1,53 @@
+[19:15:11] B11 passthrough latency control
+targets: direct=172.20.0.10 passthrough=172.20.0.30:1502 firewall=none mtls=none
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+Connection to (172.20.0.30, 1502) failed: [Errno 111] Connection refused
+layer,run,ms
+direct,0,0.1682
+direct,1,0.1924
+direct,2,0.1857
+direct,3,0.1731
+direct,4,0.1953
+direct,5,0.1955
+direct,6,0.1885
+direct,7,0.2100
+direct,8,0.3602
+direct,9,0.2180

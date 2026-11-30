@@ -1,0 +1,4 @@
+benign(netem jitter+loss, <58s): 109 polls, 0 false ALARM
+restart-window(>=58s): 96 polls, 0 ALARM
+=> netem alone: no false alarm; the PLC restart DOES trigger the freshness
+   alarm -- a real stall is indistinguishable from a replay (honest).

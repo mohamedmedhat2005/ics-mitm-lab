@@ -1,0 +1,14 @@
+14:00:07 plcmac=3a:45:77:bf:0f:f1
+14:00:11 plcmac=46:ce:02:cb:80:b7
+14:00:14 plcmac=46:ce:02:cb:80:b7
+14:00:17 plcmac=46:ce:02:cb:80:b7
+14:00:20 plcmac=46:ce:02:cb:80:b7
+14:00:24 plcmac=46:ce:02:cb:80:b7
+14:00:27 plcmac=46:ce:02:cb:80:b7
+14:00:30 plcmac=46:ce:02:cb:80:b7
+14:00:33 plcmac=46:ce:02:cb:80:b7
+14:00:36 plcmac=46:ce:02:cb:80:b7
+14:00:40 plcmac=46:ce:02:cb:80:b7
+14:00:43 plcmac=46:ce:02:cb:80:b7
+14:00:46 plcmac=46:ce:02:cb:80:b7
+14:00:49 plcmac=46:ce:02:cb:80:b7

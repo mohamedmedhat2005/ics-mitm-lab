@@ -1,0 +1,9 @@
+[B6] mTLS evaluation
+-- PLC plaintext 502 still reachable directly? --
+direct_plaintext_under_mtls: target=172.20.0.10 reg=1 val=1 isError=False
+-- certless TLS handshake to mtls-server:5443 (expect rejected) --
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+verify return:1
+verify return:1
+Certificate chain

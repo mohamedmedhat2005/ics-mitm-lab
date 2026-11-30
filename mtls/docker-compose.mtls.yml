@@ -1,0 +1,21 @@
+services:
+  mtls-server:
+    build: .
+    command: stunnel /etc/stunnel/server.conf
+    volumes:
+      - ./server.conf:/etc/stunnel/server.conf:ro
+      - ./certs/server.pem:/etc/stunnel/server.pem:ro
+      - ./certs/ca.pem:/etc/stunnel/ca.pem:ro
+    networks: [lab]
+  mtls-client:
+    build: .
+    command: stunnel /etc/stunnel/client.conf
+    volumes:
+      - ./client.conf:/etc/stunnel/client.conf:ro
+      - ./certs/client.pem:/etc/stunnel/client.pem:ro
+      - ./certs/ca.pem:/etc/stunnel/ca.pem:ro
+    networks: [lab]
+networks:
+  lab:
+    external: true
+    name: ics-mitm-lab_ics_net

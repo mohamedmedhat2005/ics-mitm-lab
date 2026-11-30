@@ -1,0 +1,12 @@
+[21:46:39] B8 overflow metrics (naive, no interlock)
+samples=40 peak_level=120 cm
+time_to_threshold_95 = 19.3 s
+time_to_overflow_100 = 21.6 s
+operator_blind_duration ~= 31.0 s
+spilled_volume_proxy = 95.4 cm*s
+-- liveness tail (time-to-alarm) --
+2026-11-29T21:47:45.027409  LIVENESS  poll level=76 hb=26 alarmed=True
+2026-11-29T21:47:46.033506  LIVENESS  poll level=76 hb=26 alarmed=True
+2026-11-29T21:47:47.041584  LIVENESS  poll level=76 hb=26 alarmed=True
+2026-11-29T21:47:48.045949  LIVENESS  poll level=76 hb=26 alarmed=True
+2026-11-29T21:47:49.052573  LIVENESS  poll level=76 hb=26 alarmed=True

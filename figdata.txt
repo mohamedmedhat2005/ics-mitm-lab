@@ -1,0 +1,448 @@
+### FIGDATA 2026-11-28T22:49:53Z  FWIP=172.20.0.2 MCIP=172.20.0.4 ###
+=== TANK_wd ===
+plc-1  | 2026-11-28T22:49:10.154301899Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:11.155506534Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:12.157183902Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:13.157732199Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:14.159037741Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:15.160784722Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:16.161764829Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:17.162986728Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:18.164469920Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:19.165891793Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:20.167220408Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:21.168536105Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:22.170216413Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:23.171419265Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:24.173245430Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:25.173627477Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:26.175342878Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:27.176714419Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:28.177801810Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:29.179630560Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:30.181151531Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:31.181787401Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:32.183459460Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:33.185479349Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:34.185866829Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:35.187510464Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:36.189019913Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:37.189965270Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:38.191299594Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:39.192881501Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:40.194011758Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:41.195409192Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:42.196870400Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:43.197742930Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:44.199203078Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:45.200414402Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:46.202230284Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:47.203517910Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:48.204956685Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:49.205960887Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:50.207796038Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:51.208866377Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:52.210139759Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:53.211413596Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:54.213058954Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:55.213815933Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:56.215342622Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:57.216838260Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:58.218114180Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:49:59.219454588Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:00.220926119Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:01.222005316Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:02.223368253Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:03.225041330Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:04.225618617Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:05.227402468Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:06.228771356Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:07.229905471Z [PLC] level=119cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:08.231670706Z [PLC] level=118cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:09.233865134Z [PLC] level=117cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:10.235945922Z [PLC] level=116cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:11.237889298Z [PLC] level=115cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:12.240280047Z [PLC] level=114cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:13.241855744Z [PLC] level=113cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:14.243490128Z [PLC] level=112cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:15.245847662Z [PLC] level=111cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:16.248858933Z [PLC] level=110cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:17.250560879Z [PLC] level=109cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:18.252394578Z [PLC] level=108cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:19.254412624Z [PLC] level=107cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:20.256803886Z [PLC] level=106cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:21.257485234Z [PLC] level=105cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:22.260092138Z [PLC] level=104cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:23.261933448Z [PLC] level=103cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:24.263575543Z [PLC] level=102cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:25.264987067Z [PLC] level=101cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:26.266633798Z [PLC] level=100cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:27.268785736Z [PLC] level=99cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:28.270812060Z [PLC] level=98cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:29.273669376Z [PLC] level=97cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:30.275271161Z [PLC] level=96cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:31.278203457Z [PLC] level=95cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:50:32.279061856Z [PLC] level=97cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:50:33.280891647Z [PLC] level=96cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:34.282629065Z [PLC] level=95cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:35.284902959Z [PLC] level=94cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:36.285480523Z [PLC] level=93cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:37.287784528Z [PLC] level=92cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:38.289760789Z [PLC] level=91cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:39.290130656Z [PLC] level=90cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:40.292189003Z [PLC] level=89cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:41.292969207Z [PLC] level=88cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:42.293973030Z [PLC] level=87cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:43.296140897Z [PLC] level=86cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:44.297843546Z [PLC] level=85cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:45.299076042Z [PLC] level=84cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:46.301717010Z [PLC] level=83cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:47.301838133Z [PLC] level=82cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:48.303711530Z [PLC] level=81cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:49.305500264Z [PLC] level=80cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:50.307618179Z [PLC] level=79cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:51.309347796Z [PLC] level=78cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:52.310725670Z [PLC] level=77cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:53.312159849Z [PLC] level=76cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:54.313541869Z [PLC] level=75cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:55.314494963Z [PLC] level=74cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:56.317541320Z [PLC] level=73cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:57.318570016Z [PLC] level=72cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:58.320477173Z [PLC] level=71cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:59.322385905Z [PLC] level=70cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:00.324639266Z [PLC] level=69cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:01.328203031Z [PLC] level=71cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:02.329638390Z [PLC] level=73cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:03.330791617Z [PLC] level=75cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:04.332421203Z [PLC] level=77cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:05.334090257Z [PLC] level=79cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:06.334862160Z [PLC] level=81cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:07.337945943Z [PLC] level=83cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:08.339555021Z [PLC] level=85cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:09.340589358Z [PLC] level=87cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:10.342522078Z [PLC] level=89cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:11.344848298Z [PLC] level=91cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:12.346945463Z [PLC] level=93cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:13.348569930Z [PLC] level=95cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:14.349904106Z [PLC] level=94cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:15.350796491Z [PLC] level=93cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:16.352471095Z [PLC] level=92cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:17.354598371Z [PLC] level=91cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:18.357372466Z [PLC] level=90cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:19.359121854Z [PLC] level=89cm | pump=0 | valve=1 | safety=1
+=== OPERATOR_wd ===
+2026-11-28T22:50:21.525195  LIVENESS  monitoring heartbeat (reg 5), stall threshold 4.0s
+2026-11-28T22:50:21.525743  LIVENESS  poll level=105 hb=11201 alarmed=False
+2026-11-28T22:50:22.527924  LIVENESS  poll level=104 hb=11202 alarmed=False
+2026-11-28T22:50:23.528826  LIVENESS  poll level=103 hb=11203 alarmed=False
+2026-11-28T22:50:24.534094  LIVENESS  poll level=102 hb=11204 alarmed=False
+2026-11-28T22:50:25.540670  LIVENESS  poll level=101 hb=11205 alarmed=False
+2026-11-28T22:50:26.547237  LIVENESS  poll level=100 hb=11206 alarmed=False
+2026-11-28T22:50:27.552479  LIVENESS  poll level=99 hb=11207 alarmed=False
+2026-11-28T22:50:28.557650  LIVENESS  poll level=98 hb=11208 alarmed=False
+2026-11-28T22:50:29.562233  LIVENESS  poll level=97 hb=11209 alarmed=False
+2026-11-28T22:50:30.568341  LIVENESS  poll level=96 hb=11210 alarmed=False
+2026-11-28T22:50:31.574380  LIVENESS  poll level=95 hb=11211 alarmed=False
+2026-11-28T22:50:32.579106  LIVENESS  poll level=95 hb=11211 alarmed=False
+2026-11-28T22:50:33.586520  LIVENESS  poll level=95 hb=11211 alarmed=False
+2026-11-28T22:50:34.593748  LIVENESS  poll level=95 hb=11211 alarmed=False
+2026-11-28T22:50:35.600014  LIVENESS  ALARM heartbeat frozen at 11211 for 4.0s (operator level=95) STALE CHANNEL
+2026-11-28T22:50:35.600405  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:36.607570  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:37.614887  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:38.622078  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:39.629917  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:40.638302  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:41.644551  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:42.648014  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:43.651548  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:44.655509  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:45.659155  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:46.663317  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:47.667977  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:48.672950  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:49.678933  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:50.684161  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:51.691179  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:52.697791  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:53.704597  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:54.709315  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:55.715950  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:56.722901  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:57.728205  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:58.734330  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:50:59.737918  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:00.741874  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:01.746052  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:02.752954  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:03.761375  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:04.765660  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:05.770207  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:06.775744  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:07.780207  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:08.781992  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:09.787700  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:10.795256  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:11.798446  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:12.802326  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:13.806664  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:14.812349  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:15.818884  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:16.826853  LIVENESS  poll level=95 hb=11211 alarmed=True
+2026-11-28T22:51:17.832946  LIVENESS  poll level=95 hb=11211 alarmed=True
+=== TANK_nowd ===
+plc-1  | 2026-11-28T22:50:35.284902959Z [PLC] level=94cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:36.285480523Z [PLC] level=93cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:37.287784528Z [PLC] level=92cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:38.289760789Z [PLC] level=91cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:39.290130656Z [PLC] level=90cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:40.292189003Z [PLC] level=89cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:41.292969207Z [PLC] level=88cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:42.293973030Z [PLC] level=87cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:43.296140897Z [PLC] level=86cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:44.297843546Z [PLC] level=85cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:45.299076042Z [PLC] level=84cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:46.301717010Z [PLC] level=83cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:47.301838133Z [PLC] level=82cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:48.303711530Z [PLC] level=81cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:49.305500264Z [PLC] level=80cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:50.307618179Z [PLC] level=79cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:51.309347796Z [PLC] level=78cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:52.310725670Z [PLC] level=77cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:53.312159849Z [PLC] level=76cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:54.313541869Z [PLC] level=75cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:55.314494963Z [PLC] level=74cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:56.317541320Z [PLC] level=73cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:57.318570016Z [PLC] level=72cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:58.320477173Z [PLC] level=71cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:50:59.322385905Z [PLC] level=70cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:00.324639266Z [PLC] level=69cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:01.328203031Z [PLC] level=71cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:02.329638390Z [PLC] level=73cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:03.330791617Z [PLC] level=75cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:04.332421203Z [PLC] level=77cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:05.334090257Z [PLC] level=79cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:06.334862160Z [PLC] level=81cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:07.337945943Z [PLC] level=83cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:08.339555021Z [PLC] level=85cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:09.340589358Z [PLC] level=87cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:10.342522078Z [PLC] level=89cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:11.344848298Z [PLC] level=91cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:12.346945463Z [PLC] level=93cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:13.348569930Z [PLC] level=95cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:14.349904106Z [PLC] level=94cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:15.350796491Z [PLC] level=93cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:16.352471095Z [PLC] level=92cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:17.354598371Z [PLC] level=91cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:18.357372466Z [PLC] level=90cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:19.359121854Z [PLC] level=89cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:20.361905937Z [PLC] level=88cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:21.365030240Z [PLC] level=87cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:22.367427800Z [PLC] level=86cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:23.370077322Z [PLC] level=85cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:24.370678865Z [PLC] level=84cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:25.373466060Z [PLC] level=83cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:26.374384086Z [PLC] level=82cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:27.376023812Z [PLC] level=81cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:28.377153082Z [PLC] level=80cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:29.378386060Z [PLC] level=79cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:30.379968474Z [PLC] level=78cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:31.381746993Z [PLC] level=77cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:32.383329503Z [PLC] level=76cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:33.385874996Z [PLC] level=75cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:34.386307455Z [PLC] level=74cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:35.390846765Z [PLC] level=73cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:36.390737607Z [PLC] level=72cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:37.392070511Z [PLC] level=71cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:38.392821940Z [PLC] level=70cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:39.393795549Z [PLC] level=69cm | pump=0 | valve=1 | safety=1
+plc-1  | 2026-11-28T22:51:40.394833964Z [PLC] level=68cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:41.396626499Z [PLC] level=67cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:42.398625657Z [PLC] level=66cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:43.400042687Z [PLC] level=65cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:44.401735791Z [PLC] level=64cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:45.403153347Z [PLC] level=63cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:46.404780808Z [PLC] level=62cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:47.404660944Z [PLC] level=61cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:48.406517533Z [PLC] level=60cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:49.406313241Z [PLC] level=59cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:50.406776716Z [PLC] level=58cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:51.410132119Z [PLC] level=57cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:52.411777624Z [PLC] level=56cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:53.412589533Z [PLC] level=55cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:54.413903365Z [PLC] level=54cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:55.416753385Z [PLC] level=53cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:56.418960592Z [PLC] level=52cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:57.421566494Z [PLC] level=51cm | pump=0 | valve=1 | safety=0
+plc-1  | 2026-11-28T22:51:58.422398670Z [PLC] level=53cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:51:59.423446777Z [PLC] level=55cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:00.424951916Z [PLC] level=57cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:01.426262207Z [PLC] level=59cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:02.428090227Z [PLC] level=61cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:03.428088766Z [PLC] level=63cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:04.430766377Z [PLC] level=65cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:05.432503930Z [PLC] level=67cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:06.433609245Z [PLC] level=69cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:07.434678406Z [PLC] level=71cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:08.436035098Z [PLC] level=73cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:09.437705012Z [PLC] level=75cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:10.440640084Z [PLC] level=77cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:11.442077351Z [PLC] level=79cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:12.443815454Z [PLC] level=81cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:13.445330347Z [PLC] level=83cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:14.446221382Z [PLC] level=85cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:15.447460263Z [PLC] level=87cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:16.448025329Z [PLC] level=89cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:17.448844029Z [PLC] level=91cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:18.449920411Z [PLC] level=93cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:19.452390173Z [PLC] level=95cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:20.453416499Z [PLC] level=97cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:21.454082167Z [PLC] level=99cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:22.455699741Z [PLC] level=101cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:23.455598508Z [PLC] level=103cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:24.456977647Z [PLC] level=105cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:25.458346392Z [PLC] level=107cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:26.461014826Z [PLC] level=109cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:27.462344304Z [PLC] level=111cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:28.463748686Z [PLC] level=113cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:29.465648537Z [PLC] level=115cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:30.466822554Z [PLC] level=117cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:31.468006842Z [PLC] level=119cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:32.468821384Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:33.471003418Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:34.472132984Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:35.474858363Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:36.476486052Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:37.478658323Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:38.478933686Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:39.480217210Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:40.482245320Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:41.483671423Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:42.484829176Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:43.486871269Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+plc-1  | 2026-11-28T22:52:44.487821609Z [PLC] level=120cm | pump=1 | valve=0 | safety=0
+=== OPERATOR_nowd ===
+2026-11-28T22:51:47.382017  LIVENESS  monitoring heartbeat (reg 5), stall threshold 4.0s
+2026-11-28T22:51:47.383514  LIVENESS  poll level=62 hb=11286 alarmed=False
+2026-11-28T22:51:48.385721  LIVENESS  poll level=61 hb=11287 alarmed=False
+2026-11-28T22:51:49.388436  LIVENESS  poll level=60 hb=11288 alarmed=False
+2026-11-28T22:51:50.391171  LIVENESS  poll level=59 hb=11289 alarmed=False
+2026-11-28T22:51:51.395708  LIVENESS  poll level=58 hb=11290 alarmed=False
+2026-11-28T22:51:52.400569  LIVENESS  poll level=57 hb=11291 alarmed=False
+2026-11-28T22:51:53.407778  LIVENESS  poll level=56 hb=11292 alarmed=False
+2026-11-28T22:51:54.411900  LIVENESS  poll level=55 hb=11293 alarmed=False
+2026-11-28T22:51:55.417714  LIVENESS  poll level=53 hb=11295 alarmed=False
+2026-11-28T22:51:56.423111  LIVENESS  poll level=52 hb=11296 alarmed=False
+2026-11-28T22:51:57.427638  LIVENESS  poll level=51 hb=11297 alarmed=False
+2026-11-28T22:51:58.431156  LIVENESS  poll level=51 hb=11297 alarmed=False
+2026-11-28T22:51:59.438305  LIVENESS  poll level=51 hb=11297 alarmed=False
+2026-11-28T22:52:00.443980  LIVENESS  poll level=51 hb=11297 alarmed=False
+2026-11-28T22:52:01.449823  LIVENESS  ALARM heartbeat frozen at 11297 for 4.0s (operator level=51) STALE CHANNEL
+2026-11-28T22:52:01.450561  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:02.456132  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:03.460967  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:04.466358  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:05.469618  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:06.475745  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:07.480889  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:08.487505  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:09.495536  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:10.502168  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:11.508365  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:12.516104  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:13.522222  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:14.529424  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:15.536758  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:16.544014  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:17.551841  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:18.558587  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:19.565470  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:20.570493  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:21.577858  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:22.585900  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:23.589222  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:24.595548  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:25.602705  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:26.610849  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:27.616585  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:28.622453  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:29.630298  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:30.635784  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:31.644462  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:32.649032  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:33.652941  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:34.658570  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:35.666133  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:36.671767  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:37.677945  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:38.683641  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:39.691100  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:40.698653  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:41.705527  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:42.712097  LIVENESS  poll level=51 hb=11297 alarmed=True
+2026-11-28T22:52:43.719469  LIVENESS  poll level=51 hb=11297 alarmed=True
+=== LATENCY ===
+=== RESULTS_FDI_CSV ===
+mode,trial,liveness_alarms,watchdog_trips,trip_level,alarm_stall_s
+naive,1,1,1,95,4.0
+naive,2,1,1,96,4.0
+naive,3,1,1,96,4.0
+naive,4,1,1,95,4.0
+naive,5,1,1,96,4.0
+naive,6,1,1,95,4.0
+naive,7,1,1,96,4.0
+naive,8,1,1,96,4.0
+naive,9,1,1,96,4.0
+naive,10,1,1,96,4.0
+naive,11,1,1,95,4.0
+naive,12,1,1,95,4.0
+naive,13,1,1,96,4.0
+naive,14,1,1,95,4.0
+naive,15,1,1,96,4.0
+adaptive,1,0,1,96,NA
+adaptive,2,0,1,96,NA
+adaptive,3,0,1,95,NA
+adaptive,4,0,1,96,NA
+adaptive,5,0,1,96,NA
+adaptive,6,0,1,96,NA
+adaptive,7,0,1,95,NA
+adaptive,8,0,1,96,NA
+adaptive,9,0,1,96,NA
+adaptive,10,0,1,96,NA
+adaptive,11,0,1,95,NA
+adaptive,12,0,1,95,NA
+adaptive,13,0,1,96,NA
+adaptive,14,0,1,95,NA
+adaptive,15,0,1,95,NA
+### END ###
+=== LATENCY_CLEAN ===
+LAT,direct,0,0.1349
+LAT,direct,1,0.1457
+LAT,direct,2,0.1368
+LAT,direct,3,0.1818
+LAT,direct,4,0.1683
+LAT,direct,5,0.1694
+LAT,direct,6,0.1952
+LAT,direct,7,0.1753
+LAT,direct,8,0.1607
+LAT,direct,9,0.1618
+LAT,firewall,0,0.2856
+LAT,firewall,1,0.2886
+LAT,firewall,2,0.3217
+LAT,firewall,3,0.3388
+LAT,firewall,4,0.2951
+LAT,firewall,5,0.3110
+LAT,firewall,6,0.2940
+LAT,firewall,7,0.2965
+LAT,firewall,8,0.3159
+LAT,firewall,9,0.2978
+LAT,mtls,0,0.3520
+LAT,mtls,1,0.3534
+LAT,mtls,2,0.3666
+LAT,mtls,3,0.3676
+LAT,mtls,4,0.3775
+LAT,mtls,5,0.3575
+LAT,mtls,6,0.3780
+LAT,mtls,7,0.3578
+LAT,mtls,8,0.3876
+LAT,mtls,9,0.4098

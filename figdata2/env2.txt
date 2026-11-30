@@ -1,0 +1,23 @@
+===== VERSIONS =====
+pymodbus: 3.6.9
+scapy: 2.8.0
+netfilterqueue: 1.1.0
+stunnel: Initializing inetd mode configuration stunnel 5.72 on x86_64-alpine-linux-musl platform Compiled with OpenSSL 3.3.0 9 Apr 2024 
+
+===== CLEAN THROUGHPUT + RESOURCES =====
+direct: throughput=2571.2 reads/s
+   mtls-mtls-server-1 CPU=0.00% MEM=3.02MiB / 15.58GiB
+   modbusfw-modbusfw-1 CPU=0.00% MEM=18.29MiB / 15.58GiB
+   ics-mitm-lab-hmi-1 CPU=0.08% MEM=13.01MiB / 15.58GiB
+   ics-mitm-lab-plc-1 CPU=0.12% MEM=18.54MiB / 15.58GiB
+firewall: throughput=2325.5 reads/s
+   mtls-mtls-server-1 CPU=0.00% MEM=3.02MiB / 15.58GiB
+   modbusfw-modbusfw-1 CPU=0.00% MEM=19.29MiB / 15.58GiB
+   ics-mitm-lab-hmi-1 CPU=0.06% MEM=13.01MiB / 15.58GiB
+   ics-mitm-lab-plc-1 CPU=0.13% MEM=18.54MiB / 15.58GiB
+mtls: throughput=1468.6 reads/s
+   mtls-mtls-server-1 CPU=0.01% MEM=4.184MiB / 15.58GiB
+   modbusfw-modbusfw-1 CPU=0.00% MEM=18.32MiB / 15.58GiB
+   ics-mitm-lab-hmi-1 CPU=0.14% MEM=13.48MiB / 15.58GiB
+   ics-mitm-lab-plc-1 CPU=13.86% MEM=18.55MiB / 15.58GiB
+DONE

@@ -1,0 +1,11 @@
+[B3-fix] spoofed-HMI via source-IP takeover
+stopping HMI to free 172.20.0.20...
+giving attacker the HMI IP (.20)...
+-- attacker(as HMI .20) -> firewall(172.20.0.2) --
+connect: True
+spoofed_hmi_pump_on   isError: False (expect False = AUTHORIZED, bypass!)
+spoofed_hmi_valve     isError: False (expect False)
+spoofed_hmi_safety    isError: True (expect True = content rule blocks)
+spoofed_hmi_setpoint99 isError: True (expect True = bounds block)
+restoring attacker to .30 and HMI...
+restored.

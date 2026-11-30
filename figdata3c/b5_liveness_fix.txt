@@ -1,0 +1,7 @@
+[B5-fix] liveness detectors on REAL captured heartbeat
+captured 60 real heartbeat samples
+attack     | current(h==h_last) | fixed(monotonic)
+naive      | DETECT             | DETECT
+adaptive   | MISS               | MISS
+looped     | MISS               | DETECT
+Expected: naive D/D ; adaptive MISS/MISS ; looped MISS/DETECT  <-- M6

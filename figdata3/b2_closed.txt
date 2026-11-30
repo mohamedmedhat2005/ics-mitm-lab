@@ -1,0 +1,2 @@
+[19:15:10] B2 close plaintext port + re-test
+SKIP b2: firewall IP not found (is modbusfw up on ics_net?)

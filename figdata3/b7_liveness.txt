@@ -1,0 +1,6 @@
+[19:15:11] B7 looped-replay detector
+unknown shorthand flag: 'T' in -T
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information

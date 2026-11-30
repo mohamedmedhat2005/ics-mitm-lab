@@ -1,0 +1,7 @@
+[B1] firewall bypass test
+-- attacker -> FIREWALL (172.20.0.2): should be BLOCKED --
+via_fw_pump_on: target=172.20.0.2 reg=1 val=1 isError=True
+via_fw_safety_latch: target=172.20.0.2 reg=4 val=1 isError=True
+via_fw_setpoint_9999: target=172.20.0.2 reg=3 val=9999 isError=True
+-- attacker -> PLC DIRECT (172.20.0.10): should SUCCEED (bypass) --
+direct_pump_on: target=172.20.0.10 reg=1 val=1 isError=False

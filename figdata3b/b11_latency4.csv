@@ -1,0 +1,48 @@
+[B11] 4-way latency
+direct=172.20.0.10 passthrough=172.20.0.5 firewall=172.20.0.2 mtls=172.20.0.3
+layer,run,ms
+direct,0,0.1886
+direct,1,0.1669
+direct,2,0.7052
+direct,3,0.1881
+direct,4,0.1818
+direct,5,0.2073
+direct,6,0.2371
+direct,7,0.2144
+direct,8,0.2257
+direct,9,0.2151
+passthrough,0,0.3426
+passthrough,1,0.3240
+passthrough,2,0.3805
+passthrough,3,0.3794
+passthrough,4,0.3295
+passthrough,5,0.2954
+passthrough,6,0.3326
+passthrough,7,0.3055
+passthrough,8,0.3264
+passthrough,9,0.3886
+firewall,0,0.3377
+firewall,1,0.3322
+firewall,2,0.3488
+firewall,3,0.3010
+firewall,4,0.3028
+firewall,5,0.3001
+firewall,6,0.3154
+firewall,7,0.3071
+firewall,8,0.3112
+firewall,9,0.3093
+mtls,0,0.3991
+mtls,1,0.3816
+mtls,2,0.4544
+mtls,3,0.3851
+mtls,4,0.3850
+mtls,5,0.4022
+mtls,6,0.3903
+mtls,7,0.3814
+mtls,8,0.3850
+mtls,9,0.3915
+# summary:
+# direct mean=0.253 std=0.152 p95=0.237 n=10
+# passthrough mean=0.340 std=0.031 p95=0.381 n=10
+# firewall mean=0.317 std=0.016 p95=0.338 n=10
+# mtls mean=0.396 std=0.021 p95=0.402 n=10

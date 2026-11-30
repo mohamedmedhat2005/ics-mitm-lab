@@ -1,0 +1,14 @@
+services:
+  dashboard:
+    build: .
+    command: python3 /app/app.py
+    volumes:
+      - ../shared:/app/shared:ro
+      - ./app.py:/app/app.py:ro
+    ports:
+      - "8080:8080"
+    networks: [lab]
+networks:
+  lab:
+    external: true
+    name: ics-mitm-lab_ics_net

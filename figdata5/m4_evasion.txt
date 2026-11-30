@@ -1,0 +1,11 @@
+[M4] crafted frames from spoofed HMI (.20)
+FC6_write_safety (control, must BLOCK): resp_fc=0x86 exception_bit=True
+FC16_range_1to4_spans_safety (evasion?): resp_fc=0x10 exception_bit=False
+FC23_write_safety_not_in_allowlist (evasion?): resp_fc=0x17 exception_bit=False
+FC6_write_safety_wrong_unit=5 (must BLOCK): resp_fc=0x86 exception_bit=True
+--- firewall log (BLOCKED lines) ---
+[22:45:57] Modbus safety firewall up :502 -> 172.20.0.10:502
+[22:46:18] BLOCKED  RATE-LIMIT BLOCKED (semantic): setpoint 70->90 jump > 15
+[00:38:37] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON) from 172.20.0.20
+[00:38:37] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON) from 172.20.0.20
+(a frame with NO 'BLOCKED' line passed = evasion)

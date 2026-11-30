@@ -1,0 +1,4 @@
+[19:15:11] B8 Zeek/Suricata on pcap
+zeek NOT installed (sudo apt install zeek)
+suricata NOT installed (sudo apt install suricata)
+Report whether either IDS flags the stealthy replay (expected: no).

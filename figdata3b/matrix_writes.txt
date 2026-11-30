@@ -1,0 +1,21 @@
+===== ABLATION: malicious writes x path =====
+blocked=True means defense stopped it; blocked=False means it got through
+--- A: DIRECT to PLC (no firewall) ---
+A_direct|pump_on|blocked=False
+A_direct|valve|blocked=False
+A_direct|safety_latch|blocked=False
+A_direct|setpoint_in_90|blocked=False
+A_direct|setpoint_out_9999|blocked=False
+--- B: via FIREWALL as attacker .30 (unauthorized) ---
+B_fw_attacker|pump_on|blocked=True
+B_fw_attacker|valve|blocked=True
+B_fw_attacker|safety_latch|blocked=True
+B_fw_attacker|setpoint_in_90|blocked=True
+B_fw_attacker|setpoint_out_9999|blocked=True
+--- C: via FIREWALL as spoofed HMI .20 + KEY present ---
+C_fw_spoofedHMI|pump_on|blocked=False
+C_fw_spoofedHMI|valve|blocked=False
+C_fw_spoofedHMI|safety_latch|blocked=True
+C_fw_spoofedHMI|setpoint_in_90|blocked=False
+C_fw_spoofedHMI|setpoint_out_9999|blocked=True
+restored.

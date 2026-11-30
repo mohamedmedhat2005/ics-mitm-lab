@@ -1,0 +1,7 @@
+services:
+  plc:
+    cap_add:
+      - NET_ADMIN
+  hmi:
+    cap_add:
+      - NET_ADMIN

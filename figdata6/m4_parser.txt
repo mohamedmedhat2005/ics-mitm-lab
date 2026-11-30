@@ -1,0 +1,10 @@
+[M4-parser] malformed MBAP, TCP segmentation, multiple PDUs
+malformed_len: firewall did not crash (connection handled)
+firewall_alive_after_malformed: True
+segmented_safety_write: resp_fc=0x86 exception=True (expect blocked)
+two_pdus_sent: got 20 resp bytes (firewall parses each frame)
+--- firewall BLOCKED log ---
+[00:44:14] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+[00:44:14] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+[01:09:05] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+[01:09:05] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20

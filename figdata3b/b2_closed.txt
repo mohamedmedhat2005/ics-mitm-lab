@@ -1,0 +1,11 @@
+[B2] close plaintext PLC port to all but firewall/mtls-server
+allow only FWIP=172.20.0.2 mtls-server=172.20.0.4
+sh: 1: iptables: not found
+sh: 1: iptables: not found
+sh: 1: iptables: not found
+sh: 1: iptables: not found
+iptables NOT available (skip)
+-- attacker -> PLC direct should now FAIL --
+direct_after_lock: target=172.20.0.10 reg=1 val=1 isError=False
+-- HMI -> firewall should still WORK --
+hmi_via_fw_read_ok: True

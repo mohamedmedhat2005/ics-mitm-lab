@@ -1,0 +1,7 @@
+[M3] host rule: drop direct PLC:502 except from firewall
+rule applied
+-- attacker -> PLC .10 direct (expect FAIL) --
+direct_connect_after_close: True
+-- HMI -> firewall still works (expect True) --
+via_fw_ok: True
+rule removed

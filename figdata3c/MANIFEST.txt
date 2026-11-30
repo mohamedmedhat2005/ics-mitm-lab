@@ -1,0 +1,4 @@
+b5_liveness_fix.txt
+b6_soak.txt
+b8_metrics.txt
+=== run_v3 done Sun Nov 29 09:47:50 PM UTC 2026 ===

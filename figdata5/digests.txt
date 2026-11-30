@@ -1,0 +1,12 @@
+[P2] image digests
+REPOSITORY              TAG        DIGEST                                                                    IMAGE ID       CREATED         SIZE
+modbusfw-ids            latest     <none>                                                                    176511b57491   5 hours ago     175MB
+modbusfw-plc            latest     <none>                                                                    964b587378b6   5 hours ago     137MB
+modbusfw-hmi            latest     <none>                                                                    a4998797965a   5 hours ago     137MB
+modbusfw-modbusfw       latest     <none>                                                                    e5db5e2b27d1   4 days ago      119MB
+mtls-mtls-client        latest     <none>                                                                    458f92f8be98   7 days ago      8.05MB
+mtls-mtls-server        latest     <none>                                                                    a771e0377652   7 days ago      8.05MB
+ics-mitm-lab-ids        latest     <none>                                                                    df3b6fa79d79   7 days ago      175MB
+ics-mitm-lab-plc        latest     <none>                                                                    8ee0de3a201f   7 days ago      137MB
+ics-mitm-lab-attacker   latest     <none>                                                                    f65c6a291707   7 days ago      493MB
+ics-mitm-lab-hmi        latest     <none>                                                                    5b54e3524dbd   2 weeks ago     137MB
