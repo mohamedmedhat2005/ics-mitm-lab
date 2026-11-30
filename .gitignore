@@ -1,0 +1,9 @@
+# secrets (self-signed, regenerated at build) + backups
+mtls/certs/*-key.pem
+mtls/certs/server.pem
+mtls/certs/client.pem
+mtls/certs/*.csr
+mtls/certs/*.srl
+*.bak
+*.bak2
+*.bak3
