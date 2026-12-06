@@ -1,0 +1,54 @@
+Sensor-noise sensitivity study  (process ripple +/- 2.5 cm, noise N(0, sigma))
+Detectors: VAR = flat-line/variance | CUR = heartbeat h==h_last | MON = heartbeat monotonic(+1) | HMAC = authenticated heartbeat
+
+----------------------------------------------------------------------
+ sigma | attacker          | VAR         | CUR     | MON     | HMAC   
+----------------------------------------------------------------------
+   0.0 | benign (control)  | ok          | ok      | ok      | ok     
+   0.0 | frozen replay     | DETECT      | DETECT  | DETECT  | DETECT 
+   0.0 | looped replay     | MISS        | MISS    | DETECT  | DETECT 
+   0.0 | adaptive replay   | MISS        | MISS    | MISS    | DETECT 
+----------------------------------------------------------------------
+ sigma | attacker          | VAR         | CUR     | MON     | HMAC   
+----------------------------------------------------------------------
+   0.5 | benign (control)  | ok          | ok      | ok      | ok     
+   0.5 | frozen replay     | DETECT      | DETECT  | DETECT  | DETECT 
+   0.5 | looped replay     | MISS        | MISS    | DETECT  | DETECT 
+   0.5 | adaptive replay   | MISS        | MISS    | MISS    | DETECT 
+----------------------------------------------------------------------
+ sigma | attacker          | VAR         | CUR     | MON     | HMAC   
+----------------------------------------------------------------------
+   1.0 | benign (control)  | ok          | ok      | ok      | ok     
+   1.0 | frozen replay     | DETECT      | DETECT  | DETECT  | DETECT 
+   1.0 | looped replay     | MISS        | MISS    | DETECT  | DETECT 
+   1.0 | adaptive replay   | MISS        | MISS    | MISS    | DETECT 
+----------------------------------------------------------------------
+ sigma | attacker          | VAR         | CUR     | MON     | HMAC   
+----------------------------------------------------------------------
+   2.0 | benign (control)  | ok          | ok      | ok      | ok     
+   2.0 | frozen replay     | DETECT      | DETECT  | DETECT  | DETECT 
+   2.0 | looped replay     | MISS        | MISS    | DETECT  | DETECT 
+   2.0 | adaptive replay   | MISS        | MISS    | MISS    | DETECT 
+----------------------------------------------------------------------
+ sigma | attacker          | VAR         | CUR     | MON     | HMAC   
+----------------------------------------------------------------------
+   3.0 | benign (control)  | ok          | ok      | ok      | ok     
+   3.0 | frozen replay     | DETECT      | DETECT  | DETECT  | DETECT 
+   3.0 | looped replay     | MISS        | MISS    | DETECT  | DETECT 
+   3.0 | adaptive replay   | MISS        | MISS    | MISS    | DETECT 
+----------------------------------------------------------------------
+
+Reading of the result (stable across every noise level tested):
+  - The variance / flat-line detector catches only the FROZEN replay and MISSES
+    the LOOPED replay, because the looped stream carries the real process ripple
+    and sensor noise and therefore looks live. It never false-alarms on benign.
+  - The monotonic heartbeat check additionally catches the LOOPED replay (the
+    replayed counter block breaks the +1 rule at every loop boundary).
+  - Only the HMAC-authenticated heartbeat catches the ADAPTIVE forger, which
+    reproduces both a plausible noisy level and a correct +1 counter.
+  => Under realistic Gaussian sensor noise a variance/flat-line detector is NOT
+     sufficient (it misses the looped replay at every sigma), so the
+     authenticated-heartbeat liveness check is justified rather than redundant.
+     This is a model-based sensitivity analysis that complements, and does not
+     replace, the physics-watermarking line of work [22]-[24].
+

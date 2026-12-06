@@ -1,9 +1,13 @@
-# secrets (self-signed, regenerated at build) + backups
-mtls/certs/*-key.pem
-mtls/certs/server.pem
-mtls/certs/client.pem
-mtls/certs/*.csr
-mtls/certs/*.srl
-*.bak
-*.bak2
-*.bak3
+__pycache__/
+*.pyc
+*.log
+*.out
+logs/
+*.pcap
+*.key
+*.pem
+*.crt
+*.csr
+.venv/
+venv/
+.env

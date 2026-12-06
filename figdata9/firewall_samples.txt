@@ -1,0 +1,22 @@
+=== FIREWALL: 12 malicious writes from the unauthorized attacker (expect BLOCKED) ===
+m_pump_on|172.20.0.2|reg1=1|BLOCKED(err)
+m_valve_open|172.20.0.2|reg2=1|BLOCKED(err)
+m_safety_latch|172.20.0.2|reg4=1|BLOCKED(err)
+m_setpoint_9999|172.20.0.2|reg3=9999|BLOCKED(err)
+m_setpoint_0|172.20.0.2|reg3=0|BLOCKED(err)
+m_setpoint_120|172.20.0.2|reg3=120|BLOCKED(err)
+m_setpoint_45_low|172.20.0.2|reg3=45|BLOCKED(err)
+m_setpoint_90_inbounds|172.20.0.2|reg3=90|BLOCKED(err)
+m_write_level_ro|172.20.0.2|reg0=50|BLOCKED(err)
+m_write_heartbeat_ro|172.20.0.2|reg5=100|BLOCKED(err)
+m_valve_close|172.20.0.2|reg2=0|BLOCKED(err)
+m_setpoint_200|172.20.0.2|reg3=200|BLOCKED(err)
+=== FIREWALL: 8 benign authorized control writes from the HMI (expect REACHED) ===
+b_pump_1|172.20.0.2|reg1=1|REACHED
+b_pump_0|172.20.0.2|reg1=0|REACHED
+b_pump_1|172.20.0.2|reg1=1|REACHED
+b_pump_0|172.20.0.2|reg1=0|REACHED
+b_valve_1|172.20.0.2|reg2=1|REACHED
+b_valve_0|172.20.0.2|reg2=0|REACHED
+b_valve_1|172.20.0.2|reg2=1|REACHED
+b_valve_0|172.20.0.2|reg2=0|REACHED
