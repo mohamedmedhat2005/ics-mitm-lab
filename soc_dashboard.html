@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICS Refinery SOC</title>
+<meta name="claude:search" content="A live security operations center dashboard for an industrial oil-refinery tank controlled over Modbus/TCP. Buttons launch a naive or adaptive false-data-injection attack and show the real tank level diverging from the frozen operator display. A Layer-8 AI anomaly detector shows a live attack-probability gauge, an explanation of why it fired, the seven defense layers, and an operator assistant with response steps. Resembles an ICS/SCADA cybersecurity SOC monitor.">
+<style>
+:root{--bg:#0a0f16;--panel:#111a26;--panel2:#0c141e;--line:#243445;--teal:#17876F;--teal2:#2bbfa0;
+--red:#C23B3B;--amber:#E8903A;--green:#22c55e;--ink:#e8eef6;--mut:#93a4b8;--dim:#5b6b7d;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:16px 16px 40px}
+.wrap{max-width:1280px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.top h1{font-size:19px;font-weight:800;letter-spacing:.3px}
+.top h1 span{color:var(--teal2)}
+.top .sub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.badge{padding:7px 16px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.4px}
+.badge.ok{background:rgba(34,197,94,.15);color:#86efac}
+.badge.bad{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.clock{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+button{font-family:inherit;font-size:13px;font-weight:650;border:1px solid var(--line);background:#16212f;color:var(--ink);
+padding:9px 15px;border-radius:9px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--teal);transform:translateY(-1px)}
+button.atk{background:linear-gradient(135deg,#3a1414,#2a0f0f);border-color:#6b2020}
+button.atk:hover{border-color:var(--red)}
+button.on{outline:2px solid var(--teal2)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px;margin-bottom:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.tankwrap{display:flex;align-items:flex-end;gap:14px}
+.tank{position:relative;width:96px;height:190px;border:2px solid var(--line);border-top:none;border-radius:0 0 10px 10px;background:var(--panel2);overflow:hidden;flex:none}
+.fill{position:absolute;left:0;right:0;bottom:0;transition:height .35s,background .35s}
+.ov{position:absolute;left:-2px;right:-2px;border-top:2px dashed var(--red);font-size:9px;color:var(--red)}
+.tankinfo{font-size:13px;line-height:1.9}
+.tankinfo .big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.tankinfo .lbl{color:var(--mut);font-size:11px}
+.kv{color:var(--mut);font-size:12px}.kv b{color:var(--ink)}
+/* gauge */
+.gauge{position:relative;width:200px;height:112px;margin:4px auto 2px}
+.gnum{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.gcap{text-align:center;color:var(--mut);font-size:11px;margin-bottom:10px}
+.verdict{text-align:center;font-weight:800;font-size:18px;padding:8px;border-radius:9px;margin-bottom:10px}
+.verdict.n{background:rgba(34,197,94,.13);color:#86efac}
+.verdict.a{background:rgba(194,59,59,.18);color:#fca5a5}
+.why{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12.5px;min-height:62px}
+.why .t{color:var(--amber);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.why ul{margin:0;padding-left:16px}.why li{margin:2px 0}
+.layers{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+@media(max-width:900px){.layers{grid-template-columns:repeat(2,1fr)}}
+.layer{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px}
+.layer .n{font-size:9px;color:var(--dim)}
+.layer .nm{font-weight:650;margin:3px 0 6px;min-height:28px;display:flex;align-items:center;justify-content:center}
+.layer .st{font-size:10px;font-weight:700;padding:3px 0;border-radius:5px}
+.st.idle{background:#1a2432;color:var(--dim)}.st.act{background:rgba(34,197,94,.15);color:#86efac}
+.st.fire{background:rgba(194,59,59,.2);color:#fca5a5}
+.bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+@media(max-width:900px){.bottom{grid-template-columns:1fr}}
+.assist{font-size:13px;line-height:1.5}
+.assist .hd{color:var(--teal2);font-weight:700;margin-bottom:6px}
+.assist .sm{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:10px;min-height:48px}
+.assist ol{margin:0;padding-left:20px}.assist li{margin:4px 0}
+.assist .idle{color:var(--dim);font-style:italic}
+.tl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;max-height:220px;overflow:auto}
+.tl div{padding:3px 0;border-bottom:1px solid #16212f;color:var(--mut)}
+.tl .ts{color:var(--dim)}.tl .al{color:#fca5a5}.tl .ok{color:#86efac}.tl .in{color:var(--teal2)}
+.foot{color:var(--dim);font-size:11px;margin-top:16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>ICS Refinery <span>&middot; Security Operations Center</span></h1>
+      <div class="sub">Crude-oil tank T-101 &middot; Modbus/TCP &middot; Layer-8 AI anomaly monitor (LogisticRegression, live)</div>
+    </div>
+    <div style="text-align:right">
+      <div id="status" class="badge ok">SYSTEM NOMINAL</div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="b_normal" class="on" onclick="setMode('normal')">&#9654; Normal operation</button>
+    <button id="b_naive" class="atk" onclick="setMode('naive')">&#9888; Launch NAIVE attack</button>
+    <button id="b_adaptive" class="atk" onclick="setMode('adaptive')">&#9888; Launch ADAPTIVE attack</button>
+    <button onclick="reset()">&#8635; Reset</button>
+  </div>
+
+  <div class="grid">
+    <!-- PLANT -->
+    <div class="card">
+      <h2><span class="dot" style="background:#3a6ea5"></span>Plant &mdash; ground truth</h2>
+      <div class="tankwrap">
+        <div class="tank"><div class="ov" id="ovreal" style="bottom:100%">overflow</div><div class="fill" id="fillreal"></div></div>
+        <div class="tankinfo">
+          <div class="big" id="realval">60</div><div class="lbl">true level (cm)</div>
+          <div class="kv" style="margin-top:8px">pump <b id="pumpv">OFF</b></div>
+          <div class="kv">interlock <b id="lockv">armed</b></div>
+        </div>
+      </div>
+    </div>
+    <!-- OPERATOR -->
+    <div class="card">
+      <h2><span class="dot" style="background:#17876F"></span>Operator HMI &mdash; what they see</h2>
+      <div class="tankwrap">
+        <div class="tank"><div class="ov" style="bottom:100%">overflow</div><div class="fill" id="fillop"></div></div>
+        <div class="tankinfo">
+          <div class="big" id="opval">60</div><div class="lbl">displayed level (cm)</div>
+          <div class="kv" style="margin-top:8px">heartbeat <b id="hbv">100</b></div>
+          <div class="kv" id="decep" style="color:var(--mut)">channel looks normal</div>
+        </div>
+      </div>
+    </div>
+    <!-- AI DETECTOR -->
+    <div class="card">
+      <h2><span class="dot" style="background:var(--amber)"></span>AI anomaly detector &middot; Layer 8</h2>
+      <div class="gauge"><svg viewBox="0 0 200 112" width="200" height="112">
+        <path d="M14 106 A 86 86 0 0 1 186 106" fill="none" stroke="#1a2432" stroke-width="16" stroke-linecap="round"/>
+        <path id="garc" d="M14 106 A 86 86 0 0 1 186 106" fill="none" stroke="var(--teal2)" stroke-width="16" stroke-linecap="round"
+              stroke-dasharray="270" stroke-dashoffset="270"/>
+      </svg><div class="gnum" id="gnum">0%</div></div>
+      <div class="gcap">attack probability</div>
+      <div class="verdict n" id="verdict">NORMAL</div>
+      <div class="why" id="why"><div class="t">explanation</div><span style="color:var(--mut)">channel consistent with normal operation.</span></div>
+    </div>
+  </div>
+
+  <!-- LAYERS -->
+  <div class="card" style="margin-bottom:14px">
+    <h2>Defense-in-depth &mdash; 7 controls</h2>
+    <div class="layers" id="layers"></div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom">
+    <div class="card assist">
+      <h2><span class="dot" style="background:var(--teal2)"></span>AI operator assistant</h2>
+      <div class="hd">Incident summary</div>
+      <div class="sm" id="asum"><span class="idle">No active incident. The assistant will summarise and recommend a response if an attack is detected.</span></div>
+      <div class="hd">Recommended response</div>
+      <div id="aact"><span class="idle">&mdash;</span></div>
+      <button id="llmbtn" onclick="genLLM()" style="margin-top:14px;width:100%;background:linear-gradient(135deg,#17352b,#0c211a);border-color:#1f5346">&#129302; Generate AI briefing (local LLM)</button>
+      <div id="llmout" class="sm" style="margin-top:10px;display:none"></div>
+    </div>
+    <div class="card">
+      <h2>Incident timeline</h2>
+      <div class="tl" id="tl"></div>
+    </div>
+  </div>
+  <div class="foot">ICS Refinery SOC &middot; Layer-8 AI monitor runs the model trained on the live testbed &middot; Prepared by Mohamed Medhat &middot; CCY4301</div>
+</div>
+
+<script>
+// ===== trained model (exported from the real testbed) =====
+const MODEL={features:["level","hb","dlevel","hb_inc","roll_std","roll_range"],window:8,
+ scaler_mean:[71.22799295774648,51.02992957746479,-0.025528169014084508,0.7068661971830986,1.0880832977361083,3.0625],
+ scaler_scale:[5.2730004073321535,28.192856052365585,0.8712240878088355,0.4551992711582515,1.4303629936228586,4.069225202664507],
+ coef:[-1.091346804919563,0.9116136935510679,-0.6284606855173797,-1.4091982505425125,-3.0351989713793883,-2.4300635697097603],
+ intercept:0.08112315291231664,threshold:0.5};
+const LABELS={level:"operator level value",hb:"heartbeat value",dlevel:"level not moving",
+ hb_inc:"heartbeat frozen (stale)",roll_std:"level frozen — no variation",roll_range:"level flat over the window"};
+const LAYER_DEFS=[["1","Network segmentation"],["2","DPI firewall"],["3","Setpoint bounds"],
+ ["4","mTLS conduit"],["5","Anti-ARP monitor"],["6","Data-liveness"],["7","Safety interlock"]];
+
+function sigmoid(z){return 1/(1+Math.exp(-z));}
+function infer(fe){
+  const sx=MODEL.features.map((f,i)=>(fe[f]-MODEL.scaler_mean[i])/MODEL.scaler_scale[i]);
+  let z=MODEL.intercept; for(let i=0;i<sx.length;i++)z+=MODEL.coef[i]*sx[i];
+  const contrib=MODEL.features.map((f,i)=>[MODEL.coef[i]*sx[i],f]).sort((a,b)=>b[0]-a[0]);
+  return {p:sigmoid(z),contrib};
+}
+
+let S,win,prevOp,prevHb,alerted,ar,nr,started,incidentLogged,lastProb=0;
+function fresh(){return {t:0,mode:"normal",real:60,op:60,pump:0,valve:1,setpoint:70,hbReal:100,hbOp:100,
+  frozenLevel:null,frozenHb:null,tripped:false};}
+function reset(){S=fresh();win=[];prevOp=null;prevHb=null;alerted=false;ar=0;nr=0;incidentLogged=false;
+  document.getElementById("tl").innerHTML="";log("in","system reset — monitoring");syncBtns();render();}
+function setMode(m){
+  if(m!==S.mode){
+    S.mode=m;
+    if(m==="normal"){S.frozenLevel=null;S.frozenHb=null;S.tripped=false;log("ok","operator restored normal control");}
+    else{S.frozenLevel=null;S.frozenHb=null;incidentLogged=false;
+      log("al","ATTACK LAUNCHED — "+(m==="adaptive"?"adaptive (forged heartbeat)":"naive (frozen heartbeat)")+" ARP-spoof MITM replay");}
+  }
+  syncBtns();
+}
+function syncBtns(){for(const id of ["normal","naive","adaptive"])
+  document.getElementById("b_"+id).classList.toggle("on",S.mode===id);}
+
+function tick(){
+  S.t++;
+  const atk=S.mode!=="normal";
+  // ----- real plant physics -----
+  if(!atk){
+    if(S.real>=S.setpoint){S.pump=0;S.valve=1;} else if(S.real<=S.setpoint-20){S.pump=1;S.valve=0;}
+    S.real+= S.pump?3:-1.6; S.real=Math.max(40,Math.min(100,S.real));
+    S.hbReal++; S.op=Math.round(S.real); S.hbOp=S.hbReal; S.frozenLevel=null; S.tripped=false;
+  }else{
+    S.pump=1;S.valve=0;
+    if(!S.tripped) S.real+=3;
+    if(S.real>=95.6){S.real=95.6;if(!S.tripped){S.tripped=true;log("ok","Safety interlock TRIPPED @ 95.6 cm (physical backstop)");}}
+    S.hbReal++;
+    if(S.frozenLevel===null){S.frozenLevel=S.setpoint-2+Math.round((Math.random()*4)); S.frozenHb=S.hbOp;}
+    S.op=S.frozenLevel;
+    if(S.mode==="adaptive"){S.frozenHb++;S.hbOp=S.frozenHb;}else{S.hbOp=S.frozenHb;}
+  }
+  // ----- AI detector on the OPERATOR channel -----
+  win.push(S.op); if(win.length>MODEL.window)win.shift();
+  const dlevel=prevOp===null?0:S.op-prevOp;
+  const hb_inc=prevHb===null?1:S.hbOp-prevHb;
+  let rs=0,rr=0;
+  if(win.length>=2){const m=win.reduce((a,b)=>a+b,0)/win.length;
+    rs=Math.sqrt(win.reduce((a,b)=>a+(b-m)*(b-m),0)/(win.length-1));
+    rr=Math.max(...win)-Math.min(...win);}
+  const fe={level:S.op,hb:S.hbOp,dlevel:dlevel,hb_inc:hb_inc,roll_std:rs,roll_range:rr};
+  const {p,contrib}=infer(fe); lastProb=p;
+  prevOp=S.op;prevHb=S.hbOp;
+  const attackPred = p>=MODEL.threshold;
+  if(attackPred){ar++;nr=0;}else{nr++;ar=0;}
+  if(ar>=2&&!alerted){alerted=true;const w=contrib.filter(c=>c[0]>0).slice(0,2).map(c=>LABELS[c[1]]);
+    log("al","AI-IDS ALERT — attack detected (p="+p.toFixed(2)+") — "+w.join(" + "));}
+  else if(nr>=2&&alerted){alerted=false;log("ok","AI-IDS CLEAR — channel normal (p="+p.toFixed(2)+")");}
+  render(p,contrib,attackPred,fe);
+}
+
+function render(p,contrib,attackPred,fe){
+  p=p||0;
+  // tanks
+  const fr=document.getElementById("fillreal");
+  const pr=Math.min(100,S.real);
+  fr.style.height=pr+"%";
+  fr.style.background=S.real>=95?"linear-gradient(#C23B3B,#7a1f1f)":(S.real>=S.setpoint?"linear-gradient(#E8903A,#b35e18)":"linear-gradient(#2bbfa0,#0f5f50)");
+  document.getElementById("realval").textContent=Math.round(S.real);
+  document.getElementById("pumpv").textContent=S.pump?"ON":"OFF";
+  document.getElementById("lockv").textContent=S.tripped?"TRIPPED":"armed";
+  document.getElementById("lockv").style.color=S.tripped?"#fca5a5":"var(--mut)";
+  const fo=document.getElementById("fillop");
+  fo.style.height=Math.min(100,S.op)+"%";
+  fo.style.background="linear-gradient(#2bbfa0,#0f5f50)";
+  document.getElementById("opval").textContent=Math.round(S.op);
+  document.getElementById("hbv").textContent=S.hbOp;
+  const dec=document.getElementById("decep");
+  const gap=Math.abs(S.real-S.op);
+  if(S.mode!=="normal"&&gap>3){dec.textContent="⚠ shows safe while tank is "+Math.round(S.real)+" cm";dec.style.color="var(--red)";}
+  else{dec.textContent="channel looks normal";dec.style.color="var(--mut)";}
+  // gauge
+  const off=270-270*p;
+  document.getElementById("garc").setAttribute("stroke-dashoffset",off);
+  document.getElementById("garc").setAttribute("stroke",p>=.5?"var(--red)":(p>=.3?"var(--amber)":"var(--teal2)"));
+  document.getElementById("gnum").textContent=Math.round(p*100)+"%";
+  const v=document.getElementById("verdict");
+  v.textContent=attackPred?"ATTACK":"NORMAL";v.className="verdict "+(attackPred?"a":"n");
+  // why
+  const why=document.getElementById("why");
+  if(attackPred&&contrib){const items=contrib.filter(c=>c[0]>0).slice(0,3).map(c=>"<li>"+LABELS[c[1]]+"</li>").join("");
+    why.innerHTML='<div class="t">why this is an attack</div><ul>'+items+'</ul>';}
+  else{why.innerHTML='<div class="t">explanation</div><span style="color:var(--mut)">channel consistent with normal operation.</span>';}
+  // status badge
+  const st=document.getElementById("status");
+  if(S.mode!=="normal"&&alerted){st.textContent="ATTACK DETECTED";st.className="badge bad";}
+  else{st.textContent="SYSTEM NOMINAL";st.className="badge ok";}
+  renderLayers();renderAssist(fe);
+}
+
+function renderLayers(){
+  const atk=S.mode!=="normal";
+  const states={
+    "1":["act","enforced"],
+    "2":[atk?"act":"act","inspecting"],
+    "3":["act","bounded"],
+    "4":["act","encrypted"],
+    "5":[atk?"fire":"act",atk?"ARP spoof!":"watching"],
+    "6":[S.mode==="naive"?"fire":(S.mode==="adaptive"?"idle":"act"),
+         S.mode==="naive"?"STALE!":(S.mode==="adaptive"?"evaded":"fresh")],
+    "7":[S.tripped?"fire":"act",S.tripped?"TRIPPED":"armed"]
+  };
+  const box=document.getElementById("layers");
+  box.innerHTML=LAYER_DEFS.map(([n,nm])=>{
+    const [cls,txt]=states[n];
+    return '<div class="layer"><div class="n">LAYER '+n+'</div><div class="nm">'+nm+'</div><div class="st '+cls+'">'+txt+'</div></div>';
+  }).join("")+
+  '<div class="layer" style="grid-column:1/-1;border-color:'+(alerted?"#6b2020":"#1f5346")+'"><div class="n">LAYER 8 &middot; AI</div><div class="nm">Learned anomaly detector</div><div class="st '+(alerted?"fire":"act")+'">'+(alerted?"ATTACK FLAGGED":"monitoring")+'</div></div>';
+}
+
+function renderAssist(fe){
+  const sum=document.getElementById("asum"),act=document.getElementById("aact");
+  if(!(S.mode!=="normal"&&alerted)){
+    if(S.mode==="normal"){sum.innerHTML='<span class="idle">No active incident. The assistant will summarise and recommend a response if an attack is detected.</span>';
+      act.innerHTML='<span class="idle">&mdash;</span>';}
+    return;
+  }
+  const variant=S.mode==="adaptive"?"adaptive (forged heartbeat)":"naive (frozen heartbeat)";
+  const ruleline=S.mode==="adaptive"
+    ? "The rule-based data-liveness check was <b>evaded</b> (heartbeat still advancing); the AI layer caught it from the frozen process value."
+    : "Both the data-liveness rule and the AI layer flagged the stale channel.";
+  sum.innerHTML="Layer-8 AI detected a <b>false-data-injection</b> attack on the HMI&ndash;PLC channel. "+
+    "The operator display is frozen at <b>"+Math.round(S.op)+" cm</b> while the true tank level is <b>"+Math.round(S.real)+" cm</b> ("+variant+"). "+
+    "Signature IDS raised nothing. "+ruleline;
+  act.innerHTML="<ol>"+
+    "<li>Trust the independent sensor / interlock reading, <b>not</b> the HMI value.</li>"+
+    "<li>Manually command the pump <b>OFF</b> and open the drain valve.</li>"+
+    "<li>Isolate the attacker host &mdash; the PLC&rsquo;s IP&rarr;MAC binding changed (ARP spoof).</li>"+
+    "<li>Force HMI&ndash;PLC traffic onto the <b>mTLS</b> conduit only.</li>"+
+    "<li>Preserve logs and escalate per the IR playbook (MITRE T0830/T0855/T0856).</li>"+
+    "</ol>";
+}
+
+function genLLM(){
+  const out=document.getElementById("llmout"), btn=document.getElementById("llmbtn");
+  out.style.display="block";
+  if(S.mode==="normal"){out.innerHTML='<span style="color:var(--dim)">Launch an attack first, then generate the briefing.</span>';return;}
+  out.innerHTML='<span style="color:var(--teal2)">&#9881; Querying local LLM (llama3.2:3b)&hellip; ~20&ndash;60 s on CPU</span>';
+  btn.disabled=true;
+  const why=document.getElementById("why").innerText.replace(/\s+/g," ").trim();
+  fetch("/llm",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({variant:S.mode,op:Math.round(S.op),real:Math.round(S.real),prob:lastProb.toFixed(2),why:why})})
+   .then(r=>r.json()).then(d=>{btn.disabled=false;
+     if(d.ok){out.innerHTML='<div style="color:var(--teal2);font-weight:700;margin-bottom:6px">&#129302; LLM briefing (generated locally, offline)</div>'+
+        d.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+       log("in","LLM operator briefing generated (local Ollama)");}
+     else{out.innerHTML='<span style="color:#fca5a5">LLM unavailable: '+(d.error||"")+'</span>';}})
+   .catch(e=>{btn.disabled=false;
+     out.innerHTML='<span style="color:var(--dim)">LLM endpoint not reachable. Open this dashboard through <b>python3 soc_app.py</b> (http://127.0.0.1:5055) with Ollama running. The briefing above works offline without it.</span>';});
+}
+function log(cls,msg){
+  const tl=document.getElementById("tl");
+  const ts=new Date().toLocaleTimeString();
+  const d=document.createElement("div");
+  d.innerHTML='<span class="ts">'+ts+'</span> <span class="'+cls+'">'+msg+'</span>';
+  tl.prepend(d);
+}
+function clock(){document.getElementById("clock").textContent=new Date().toLocaleString();}
+
+reset();
+setInterval(tick,900);
+setInterval(clock,1000);clock();
+</script>
+</body>
+</html>
