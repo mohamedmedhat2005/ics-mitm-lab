@@ -1,0 +1,47 @@
+Phase 2.7 step 2: ML EVAL EXTRAS  (seed 42 | rebuilt, no leakage)
+==============================================================================
+
+[2.1] PRECISION-RECALL AUC (average precision) + Brier, held-out
+  LogisticRegression   PR-AUC(AP) 0.7770 | Brier 0.1263 | ROC-AUC(log) 0.8982 | calib isotonic
+  RandomForest         PR-AUC(AP) 0.8864 | Brier 0.0834 | ROC-AUC(log) 0.9505 | calib isotonic
+  XGBoost              PR-AUC(AP) 0.8696 | Brier 0.0895 | ROC-AUC(log) 0.9415 | calib isotonic
+  (held-out prevalence attack = 0.353; AP baseline = prevalence)
+
+[2.2] CALIBRATION CURVE (deployed XGBoost, held-out, 10 bins)
+  Brier(held-out) = 0.0895  (val Brier isotonic 0.0956)
+  bin_mean_pred -> observed_freq:
+     0.001 -> 0.009
+     0.145 -> 1.000
+     0.211 -> 0.202
+     0.483 -> 0.461
+     0.579 -> 0.619
+     0.633 -> 0.730
+     0.873 -> 0.948
+     1.000 -> 1.000
+
+[2.3] McNEMAR exact test: cross-channel vs learned ML detector (same 30 full-stack trials)
+  contingency (ML,cross): n11=7 n10=0 n01=23 n00=0  (n=30)
+  discordant: ML-only-correct b=0, cross-only-correct c=23
+  McNemar exact 2-sided p = 2.384e-07  | continuity-corrected chi2 = 21.043 (df=1)
+  => cross-channel detects strictly more (23 trials the ML missed, 0 the reverse); difference is significant.
+
+[2.4a] TRIAL-LEVEL bootstrap 95% CI (n=30 full-stack headline rates, B=10000)
+  ML alarm K1          7/30=0.233  boot[0.100,0.400]  (CP[0.099,0.423])
+  cross-channel K1     30/30=1.000  boot[1.000,1.000]  (CP[0.884,1.000])
+  interlock trip       30/30=1.000  boot[1.000,1.000]  (CP[0.884,1.000])
+  overflow>=100cm      0/30=0.000  boot[0.000,0.000]  (CP[0.000,0.116])
+  liveness alarm       0/30=0.000  boot[0.000,0.000]  (CP[0.000,0.116])
+
+[2.4b] RECORDING-LEVEL bootstrap 95% CI (held-out attack recall @5% FP, B=5000)
+  LogisticRegression   recall 0.552  recording-boot[0.360,0.742]
+  RandomForest         recall 0.645  recording-boot[0.522,0.770]
+  XGBoost              recall 0.542  recording-boot[0.398,0.685]
+
+[2.5] DETECTION LATENCY median / P95 / P99 (seconds)
+  learned ML (when alarmed)    median 10.0 | P95 28.6 | P99 32.9  (n=7)
+  cross-channel                median 4.0 | P95 5.0 | P99 5.0  (n=30)
+  interlock trip (physical)    median 18.3 | P95 21.6 | P99 22.0  (n=30)
+
+hyperparameters -> figdata13/extras/hyperparams.md
+==============================================================================
+written to figdata13/extras/ml_extras.log

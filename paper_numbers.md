@@ -199,6 +199,26 @@ threshold TAU = SENSOR_MARGIN = 5 cm (not fit to attack data).
   "any on-path MITM" to "full host / sensor-path compromise" (forge reg6 at source)
 
 ================================================================================
+## 14. STATISTICAL EXTRAS (step 2)   SOURCE: figdata13/extras/ml_extras.log (+ hyperparams.md)
+14a Held-out PR-AUC (average precision) | Brier (prevalence 0.353):
+  - RandomForest  PR-AUC 0.886 | Brier 0.083
+  - XGBoost       PR-AUC 0.870 | Brier 0.090   (deployed)
+  - LogisticReg   PR-AUC 0.777 | Brier 0.126
+14b Deployed XGBoost calibration (held-out): Brier 0.0895 (val isotonic 0.0956) -> calibration holds out-of-sample
+    (one sparse bin 0.145->1.000 low-count; curve otherwise ~diagonal)
+14c McNemar exact (cross-channel vs learned ML, same 30 trials): contingency n11=7,n10=0,n01=23,n00=0
+    -> b=0 / c=23 discordant ; exact 2-sided p = 2.38e-7 ; cont-corrected chi2 = 21.04 (df=1)
+    => cross-channel detects strictly more (23 ML-missed caught, 0 reverse); significant
+14d Trial-level bootstrap 95% CI (n=30, B=10000) agrees with Clopper-Pearson:
+    ML 7/30 boot[0.100,0.400] (CP[0.099,0.423]) ; cross & interlock 30/30 boot[1,1]
+14e Recording-level bootstrap 95% CI, held-out recall @5% FP (B=5000; wider than row-level, correct):
+    RF 0.645 [0.522,0.770] ; XGB 0.542 [0.398,0.685] ; LR 0.552 [0.360,0.742]
+14f Detection latency median / P95 / P99 (s):
+    learned ML (when alarmed, n=7)  10.0 / 28.6 / 32.9   <- P99 exceeds 22s overflow => NOT time-critical
+    cross-channel (n=30)            4.0 / 5.0 / 5.0
+    interlock trip physical (n=30)  18.3 / 21.6 / 22.0    <- the hard real-time backstop
+
+================================================================================
 ## NOTES FOR THE PAPER
 - 30/30 proportions have CP lower bound ~0.884, not 1.0 (small n) — keep the CI in the paper.
 - Keep every (NEG) line; they are load-bearing for the honesty of the layered-defense claim.
