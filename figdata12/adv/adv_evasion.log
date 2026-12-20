@@ -1,0 +1,32 @@
+Phase 2.7 adversarial evasion | XGBoost full @ 5% FP K=1 | 2026-12-20 18:32:44
+
+deployed XGBoost: calibration=isotonic thr=0.633
+
+===== PART A: white-box-style evasion (deployed model) =====
+  [deployed] clean recall 1017/1875=0.542 (FP 0.044) -> under evasion 0/1875=0.000 CI[0.000,0.002]
+    per-type recall  clean -> evasion:
+      low_slow     0.873 -> 0.000  CI[0.000,0.010]
+      noise_match  0.766 -> 0.000  CI[0.000,0.010]
+      poll_sync    0.389 -> 0.000  CI[0.000,0.009]
+      multi_reg    0.566 -> 0.000  CI[0.000,0.010]
+      hb_perfect   0.166 -> 0.000  CI[0.000,0.009]
+    knobs needed to evade (median 2.0): {0: 93, 1: 521, 2: 1249, 3: 12}
+
+===== PART B: adversarial training =====
+  core attack rows 3198, detected 2164; generating best-evasion vectors
+  adversarial-augmented core: 8846 -> 11010 rows (+2164 adv label-1)
+  retrained XGBoost: calibration=isotonic thr=0.684
+  [adv_trained] clean recall 910/1875=0.485 (FP 0.043) -> under evasion 626/1875=0.334 CI[0.313,0.356]
+    per-type recall  clean -> evasion:
+      low_slow     0.938 -> 0.710  CI[0.660,0.757]
+      noise_match  0.772 -> 0.225  CI[0.183,0.272]
+      poll_sync    0.284 -> 0.284  CI[0.240,0.331]
+      multi_reg    0.426 -> 0.426  CI[0.376,0.478]
+      hb_perfect   0.066 -> 0.056  CI[0.036,0.084]
+    knobs needed to evade (median 0.0): {0: 951, 1: 298}
+
+===== BEFORE / AFTER adversarial training (held-out) =====
+  clean recall : 0.542 -> 0.485 | clean FP: 0.044 -> 0.043
+  evasion recall: 0.000 -> 0.334  (higher = more robust)
+
+written to figdata12/adv/
