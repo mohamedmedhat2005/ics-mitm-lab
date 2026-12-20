@@ -1,0 +1,9 @@
+# Phase 2.7 collection override: keep the HMI container up as a stable netns host
+# (the baked control loop crashes on PLC unreachability and has no restart policy).
+# The resilient operator loop analysis/phase27/hmi_ctl.py is launched into it instead.
+services:
+  hmi:
+    command: sleep infinity
+    restart: unless-stopped
+  plc:
+    restart: unless-stopped

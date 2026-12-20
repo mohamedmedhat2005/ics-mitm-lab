@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/test/ics-mitm-lab/analysis/phase27/live_detectors.py", line 86, in <module>
+    reg0, reg1, reg2, reg3, reg4, reg5, reg6 = r[0], r[1], r[2], r[3], r[4], r[5], r[6]
+                                               ~^^^
+IndexError: list index out of range
