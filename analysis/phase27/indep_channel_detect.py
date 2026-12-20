@@ -23,13 +23,13 @@ live campaign would be statistically redundant.
 
 Outputs: figdata12/indep/indep_results.{log,json}. Every number traces to this log.
 """
-import os, json
+import os, sys, json
 import numpy as np
 import pandas as pd
 from scipy.stats import beta
 
-OUT = "figdata12/fullstack"
-DST = "figdata12/indep"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "figdata12/fullstack"
+DST = sys.argv[2] if len(sys.argv) > 2 else "figdata12/indep"
 LEARN = 8.0            # attack starts after the 8 s learn phase; t<LEARN is benign
 TAU = 5.0             # SENSOR_MARGIN (cm) from shared/config.py -- principled, not fit to attack
 BAND = 25.0          # overfill band (cm) above setpoint; benign g_level-setpoint reached +23

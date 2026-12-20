@@ -25,7 +25,7 @@ e2 = _load("e2", "eval_light2.py")
 
 FEAT = el.FEAT_FULL
 clopper_pearson = el.clopper_pearson
-OUT = "figdata12/fullstack"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "figdata12/fullstack"
 LEARN = 8.0
 FP_TARGET = 0.05
 DEPLOY_PARAMS = {"n_estimators": 300, "max_depth": 2, "learning_rate": 0.1,
