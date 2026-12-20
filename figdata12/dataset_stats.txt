@@ -1,34 +1,37 @@
-=== train : 49 recordings, 5761 rows ===
-  class balance: label1(attack)=2318  label0(benign)=3443  (40.2% / 59.8%)
+=== train : 109 recordings, 12617 rows ===
+  class balance: label1(attack)=4558  label0(benign)=8059  (36.1% / 63.9%)
   kind    type         recs   rows     l1     l0
-  attack  hb_perfect      5    661    481    180
-  attack  low_slow        5    605    430    175
-  attack  multi_reg       5    647    491    156
-  attack  noise_match     5    591    417    174
-  attack  poll_sync       5    664    499    165
-  benign  baseline        5    590      0    590
-  benign  netem           4    462      0    462
-  benign  operator        5    650      0    650
-  benign  restart         5    282      0    282
-  benign  setpoint        5    609      0    609
+  attack  hb_perfect     10   1323   1006    317
+  attack  low_slow       10   1188    856    332
+  attack  multi_reg      10   1273    934    339
+  attack  noise_match    10   1173    824    349
+  attack  poll_sync      10   1265    938    327
+  benign  baseline       10   1220      0   1220
+  benign  drain          10   1134      0   1134
+  benign  netem           9   1081      0   1081
+  benign  operator       10   1212      0   1212
+  benign  restart        10    564      0    564
+  benign  setpoint       10   1184      0   1184
 
-=== heldout : 20 recordings, 2439 rows ===
-  class balance: label1(attack)=891  label0(benign)=1548  (36.5% / 63.5%)
+=== heldout : 44 recordings, 5314 rows ===
+  class balance: label1(attack)=1875  label0(benign)=3439  (35.3% / 64.7%)
   kind    type         recs   rows     l1     l0
-  attack  hb_perfect      2    239    170     69
-  attack  low_slow        2    253    184     69
-  attack  multi_reg       2    236    178     58
-  attack  noise_match     2    250    164     86
-  attack  poll_sync       2    255    195     60
-  benign  baseline        2    255      0    255
-  benign  netem           2    268      0    268
-  benign  operator        2    246      0    246
-  benign  restart         2    153      0    153
-  benign  setpoint        2    284      0    284
+  attack  hb_perfect      4    522    392    130
+  attack  low_slow        4    491    355    136
+  attack  multi_reg       4    500    373    127
+  attack  noise_match     4    505    364    141
+  attack  poll_sync       4    511    391    120
+  benign  baseline        4    484      0    484
+  benign  drain           4    477      0    477
+  benign  netem           4    540      0    540
+  benign  operator        4    512      0    512
+  benign  restart         4    240      0    240
+  benign  setpoint        4    532      0    532
 
 
-NOTE (negative result): train benign_netem has 4 recordings not 5. The first netem
-recording (benign_netem_1, 09:36:28) failed to produce a CSV -- collect.sh line 69 reported
-"No such file or directory" creating the output file (collector exited before creating it,
-during the first tc/netem perturbation). Recorded honestly; not re-run. Benign netem still
-has 4 train + 2 heldout recordings. Source: figdata12/collection.out lines 11-12.
+NOTE (negative result, carried over): benign netem has 9 train recordings not 10. The very
+first netem recording (benign_netem_1, 2026-12-20 09:36) failed to produce a CSV (collector
+exited during the first tc/netem perturbation; figdata12/collection.out lines 11-12). Not
+re-run. Held-out netem is complete (4/4). Expansion added netem reps 6-10 (5) to the original
+4 -> 9. Everything else is complete (attacks 10/4 each; benign 10/4 each; new `drain`
+diversity 10/4).

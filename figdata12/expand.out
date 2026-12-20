@@ -1,0 +1,194 @@
+[14:35:56] EXPAND START
+Mem:            15Gi       2.7Gi       3.2Gi       819Mi        10Gi        12Gi
+Swap:          8.0Gi          0B       8.0Gi
+[14:35:56] ===== TRAIN pass A (existing types, reps 6-10) =====
+[14:35:56] === Phase 2.7 collection: split=train reps=5 start=6 -> figdata12/train ===
+[14:35:56]     benign=[baseline setpoint operator restart netem] attack=[low_slow noise_match poll_sync multi_reg hb_perfect]
+[14:36:14] BENIGN baseline rep=6 dur=144s sp=73
+[14:38:38]   -> 145 rows
+[14:38:41] BENIGN setpoint rep=6 dur=104s sp=90
+[14:40:27]   -> 105 rows
+[14:40:30] BENIGN operator rep=6 dur=106s sp=86
+[14:42:19]   -> 107 rows
+[14:42:21] BENIGN restart rep=6 dur=130s sp=76
+[14:43:06]   -> 44 rows
+[14:43:08] BENIGN netem rep=6 dur=95s sp=64
+[14:44:44]   -> 96 rows
+[14:44:47] ATTACK low_slow rep=6 dur=105s onset=39s sp=70
+[14:46:37]   -> 106 rows | atk: [*] learned 3 pairs, safe_base=70.0, sigma=0.3
+[14:46:55] ATTACK noise_match rep=6 dur=140s onset=40s sp=76
+[14:49:21]   -> 141 rows | atk: [*] learned 3 pairs, safe_base=77.0, sigma=0.3
+[14:49:40] ATTACK poll_sync rep=6 dur=102s onset=23s sp=66
+[14:51:28]   -> 103 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[14:51:47] ATTACK multi_reg rep=6 dur=146s onset=26s sp=77
+[14:54:19]   -> 147 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[14:54:37] ATTACK hb_perfect rep=6 dur=141s onset=23s sp=62
+[14:57:06]   -> 142 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[14:57:24] BENIGN baseline rep=7 dur=130s sp=51
+[14:59:34]   -> 131 rows
+[14:59:37] BENIGN setpoint rep=7 dur=113s sp=52
+[15:01:30]   -> 114 rows
+[15:01:34] BENIGN operator rep=7 dur=106s sp=89
+[15:03:23]   -> 107 rows
+[15:03:26] BENIGN restart rep=7 dur=94s sp=88
+[15:04:36]   -> 70 rows
+[15:04:39] BENIGN netem rep=7 dur=138s sp=95
+[15:06:58]   -> 139 rows
+[15:07:01] ATTACK low_slow rep=7 dur=121s onset=32s sp=71
+[15:09:09]   -> 122 rows | atk: [*] learned 3 pairs, safe_base=96.0, sigma=0.3
+[15:09:27] ATTACK noise_match rep=7 dur=121s onset=39s sp=70
+[15:11:32]   -> 122 rows | atk: [*] learned 3 pairs, safe_base=72.0, sigma=0.3
+[15:11:51] ATTACK poll_sync rep=7 dur=115s onset=28s sp=79
+[15:13:49]   -> 116 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:14:08] ATTACK multi_reg rep=7 dur=112s onset=36s sp=63
+[15:16:04]   -> 113 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:16:23] ATTACK hb_perfect rep=7 dur=120s onset=25s sp=61
+[15:18:29]   -> 121 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:18:46] BENIGN baseline rep=8 dur=116s sp=56
+[15:20:43]   -> 117 rows
+[15:20:45] BENIGN setpoint rep=8 dur=95s sp=56
+[15:22:22]   -> 96 rows
+[15:22:25] BENIGN operator rep=8 dur=124s sp=63
+[15:24:29]   -> 125 rows
+[15:24:33] BENIGN restart rep=8 dur=106s sp=66
+[15:25:45]   -> 71 rows
+[15:25:47] BENIGN netem rep=8 dur=130s sp=64
+[15:27:59]   -> 131 rows
+[15:28:02] ATTACK low_slow rep=8 dur=103s onset=29s sp=70
+[15:29:51]   -> 104 rows | atk: [*] learned 3 pairs, safe_base=70.0, sigma=0.3
+[15:30:10] ATTACK noise_match rep=8 dur=103s onset=33s sp=71
+[15:31:59]   -> 104 rows | atk: [*] learned 3 pairs, safe_base=72.0, sigma=0.3
+[15:32:17] ATTACK poll_sync rep=8 dur=106s onset=32s sp=76
+[15:34:10]   -> 107 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:34:29] ATTACK multi_reg rep=8 dur=144s onset=42s sp=63
+[15:36:56]   -> 145 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:37:15] ATTACK hb_perfect rep=8 dur=150s onset=30s sp=74
+[15:39:51]   -> 151 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:40:08] BENIGN baseline rep=9 dur=92s sp=45
+[15:41:41]   -> 93 rows
+[15:41:43] BENIGN setpoint rep=9 dur=115s sp=88
+[15:43:39]   -> 116 rows
+[15:43:43] BENIGN operator rep=9 dur=98s sp=84
+[15:45:22]   -> 99 rows
+[15:45:26] BENIGN restart rep=9 dur=94s sp=46
+[15:46:09]   -> 43 rows
+[15:46:11] BENIGN netem rep=9 dur=120s sp=59
+[15:48:13]   -> 121 rows
+[15:48:16] ATTACK low_slow rep=9 dur=129s onset=32s sp=78
+[15:50:29]   -> 130 rows | atk: [*] learned 3 pairs, safe_base=78.0, sigma=0.3
+[15:50:47] ATTACK noise_match rep=9 dur=104s onset=35s sp=60
+[15:52:38]   -> 105 rows | atk: [*] learned 3 pairs, safe_base=62.5, sigma=2.449489742783178
+[15:52:57] ATTACK poll_sync rep=9 dur=139s onset=41s sp=75
+[15:55:23]   -> 140 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:55:42] ATTACK multi_reg rep=9 dur=106s onset=39s sp=66
+[15:57:31]   -> 107 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:57:50] ATTACK hb_perfect rep=9 dur=102s onset=27s sp=61
+[15:59:38]   -> 103 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[15:59:55] BENIGN baseline rep=10 dur=148s sp=80
+[16:02:24]   -> 149 rows
+[16:02:26] BENIGN setpoint rep=10 dur=148s sp=73
+[16:04:57]   -> 149 rows
+[16:04:59] BENIGN operator rep=10 dur=128s sp=83
+[16:07:10]   -> 129 rows
+[16:07:13] BENIGN restart rep=10 dur=134s sp=73
+[16:08:12]   -> 59 rows
+[16:08:15] BENIGN netem rep=10 dur=136s sp=75
+[16:10:32]   -> 137 rows
+[16:10:35] ATTACK low_slow rep=10 dur=125s onset=25s sp=80
+[16:12:46]   -> 126 rows | atk: [*] learned 3 pairs, safe_base=80.0, sigma=0.3
+[16:13:05] ATTACK noise_match rep=10 dur=114s onset=28s sp=60
+[16:15:03]   -> 115 rows | atk: [*] learned 3 pairs, safe_base=61.0, sigma=0.3
+[16:15:22] ATTACK poll_sync rep=10 dur=139s onset=38s sp=67
+[16:17:46]   -> 140 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[16:18:04] ATTACK multi_reg rep=10 dur=118s onset=40s sp=76
+[16:20:10]   -> 119 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[16:20:28] ATTACK hb_perfect rep=10 dur=149s onset=32s sp=72
+[16:23:01]   -> 150 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[16:23:16] === collection done: 99 recordings in figdata12/train ===
+[16:23:27] cleanup done
+[16:23:27] ===== TRAIN pass B (drain, reps 1-10) =====
+[16:23:27] === Phase 2.7 collection: split=train reps=10 start=1 -> figdata12/train ===
+[16:23:27]     benign=[drain] attack=[]
+[16:23:45] BENIGN drain rep=1 dur=91s sp=67
+[16:25:17]   -> 92 rows
+[16:25:20] BENIGN drain rep=2 dur=100s sp=89
+[16:27:01]   -> 101 rows
+[16:27:04] BENIGN drain rep=3 dur=102s sp=78
+[16:28:47]   -> 103 rows
+[16:28:51] BENIGN drain rep=4 dur=94s sp=49
+[16:30:26]   -> 95 rows
+[16:30:29] BENIGN drain rep=5 dur=126s sp=65
+[16:32:36]   -> 127 rows
+[16:32:38] BENIGN drain rep=6 dur=124s sp=80
+[16:34:43]   -> 125 rows
+[16:34:47] BENIGN drain rep=7 dur=144s sp=61
+[16:37:12]   -> 145 rows
+[16:37:15] BENIGN drain rep=8 dur=141s sp=58
+[16:39:37]   -> 142 rows
+[16:39:39] BENIGN drain rep=9 dur=92s sp=74
+[16:41:12]   -> 93 rows
+[16:41:14] BENIGN drain rep=10 dur=120s sp=63
+[16:43:15]   -> 121 rows
+[16:43:15] === collection done: 109 recordings in figdata12/train ===
+[16:43:27] cleanup done
+[16:43:27] ===== HELDOUT pass A (existing types, reps 3-4) =====
+[16:43:27] === Phase 2.7 collection: split=heldout reps=2 start=3 -> figdata12/heldout ===
+[16:43:27]     benign=[baseline setpoint operator restart netem] attack=[low_slow noise_match poll_sync multi_reg hb_perfect]
+[16:43:45] BENIGN baseline rep=3 dur=93s sp=73
+[16:45:19]   -> 94 rows
+[16:45:21] BENIGN setpoint rep=3 dur=133s sp=93
+[16:47:37]   -> 134 rows
+[16:47:40] BENIGN operator rep=3 dur=149s sp=74
+[16:50:09]   -> 150 rows
+[16:50:13] BENIGN restart rep=3 dur=108s sp=80
+[16:50:56]   -> 43 rows
+[16:50:59] BENIGN netem rep=3 dur=128s sp=50
+[16:53:08]   -> 129 rows
+[16:53:11] ATTACK low_slow rep=3 dur=132s onset=24s sp=74
+[16:55:31]   -> 133 rows | atk: [*] learned 3 pairs, safe_base=74.0, sigma=0.3
+[16:55:49] ATTACK noise_match rep=3 dur=109s onset=27s sp=71
+[16:57:42]   -> 110 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[16:58:01] ATTACK poll_sync rep=3 dur=150s onset=26s sp=79
+[17:00:37]   -> 151 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[17:00:56] ATTACK multi_reg rep=3 dur=120s onset=32s sp=68
+[17:03:03]   -> 121 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[17:03:22] ATTACK hb_perfect rep=3 dur=136s onset=37s sp=65
+[17:05:45]   -> 137 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[17:06:02] BENIGN baseline rep=4 dur=136s sp=53
+[17:08:19]   -> 137 rows
+[17:08:21] BENIGN setpoint rep=4 dur=115s sp=45
+[17:10:19]   -> 116 rows
+[17:10:21] BENIGN operator rep=4 dur=117s sp=54
+[17:12:19]   -> 118 rows
+[17:12:23] BENIGN restart rep=4 dur=112s sp=70
+[17:13:10]   -> 46 rows
+[17:13:12] BENIGN netem rep=4 dur=144s sp=82
+[17:15:37]   -> 145 rows
+[17:15:41] ATTACK low_slow rep=4 dur=106s onset=43s sp=72
+[17:17:34]   -> 107 rows | atk: [*] learned 3 pairs, safe_base=82.0, sigma=0.3
+[17:17:53] ATTACK noise_match rep=4 dur=146s onset=28s sp=73
+[17:20:26]   -> 147 rows | atk: [*] learned 3 pairs, safe_base=102.0, sigma=0.3
+[17:20:45] ATTACK poll_sync rep=4 dur=106s onset=34s sp=70
+[17:22:35]   -> 107 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[17:22:53] ATTACK multi_reg rep=4 dur=144s onset=37s sp=64
+[17:25:21]   -> 145 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[17:25:40] ATTACK hb_perfect rep=4 dur=147s onset=24s sp=78
+[17:28:14]   -> 148 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[17:28:30] === collection done: 40 recordings in figdata12/heldout ===
+[17:28:41] cleanup done
+[17:28:41] ===== HELDOUT pass B (drain, reps 1-4) =====
+[17:28:41] === Phase 2.7 collection: split=heldout reps=4 start=1 -> figdata12/heldout ===
+[17:28:41]     benign=[drain] attack=[]
+[17:28:59] BENIGN drain rep=1 dur=116s sp=63
+[17:30:55]   -> 117 rows
+[17:30:58] BENIGN drain rep=2 dur=102s sp=62
+[17:32:41]   -> 103 rows
+[17:32:45] BENIGN drain rep=3 dur=141s sp=90
+[17:35:07]   -> 142 rows
+[17:35:10] BENIGN drain rep=4 dur=118s sp=86
+[17:37:10]   -> 119 rows
+[17:37:10] === collection done: 44 recordings in figdata12/heldout ===
+[17:37:21] cleanup done
+[17:37:21] EXPAND DONE
+train  recordings: 109
+heldout recordings: 44
