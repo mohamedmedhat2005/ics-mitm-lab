@@ -1,0 +1,37 @@
+Phase 2.7 Part D -- INDEPENDENT-CHANNEL detection
+source: figdata12/fullstack (same n=30 live full-stack campaign as Part C)
+cross-channel threshold TAU=5 cm (SENSOR_MARGIN); overfill BAND=setpoint+25 cm
+
+===== INDEPENDENT-CHANNEL DETECTION on the 30 attack trials (CP 95%) =====
+  cross-channel residual alarm (K=1)        30/30  = 1.000  CI95[0.884,1.000]
+  cross-channel residual alarm (K=2)        30/30  = 1.000  CI95[0.884,1.000]
+  overfill invariant alarm (K=1) [secondary]  13/30  = 0.433  CI95[0.255,0.626]
+  overfill invariant alarm (K=2) [secondary]  10/30  = 0.333  CI95[0.173,0.528]
+
+===== FALSE POSITIVES =====
+  cross-channel FP in benign pre-attack window   0/30  = 0.000  CI95[0.000,0.116]
+  (240 pre-attack samples pooled: benign residual mean 0.35, max 2 cm << TAU 5)
+
+===== TIMING =====
+  cross-channel detection latency (K=1): median 4.0s, max 5.0s after attack onset (n=30)
+  interlock trip time: median 18.3s, max 22.0s
+  cross-channel alarm fired BEFORE the interlock trip on 30/30 trials (earlier detection, not the time-critical layer -- interlock still the hard backstop).
+
+===== PART-A STYLE EVASION of the cross-channel detector =====
+  attacker EVADES x-chan AND stays stealthy   0/30  = 0.000  CI95[0.000,0.116]
+  to evade, the attacker must SHOW the operator an overshoot of median 18.0 cm (max 30.0) above setpoint,
+  i.e. he must reveal the real near-overflow level to the operator -> the lie is exposed.
+  A network MITM cannot forge the off-path reading, so there is no knob that lowers the
+  residual without un-hiding the attack. Evasion of the independent channel is impossible.
+
+===== BEFORE vs AFTER (same 30 live attack trials) =====
+  BEFORE: ML on HMI channel (K=1)            7/30  = 0.233  CI95[0.099,0.423]
+  AFTER:  cross-channel residual (K=1)      30/30  = 1.000  CI95[0.884,1.000]
+  under coherent-MITM evasion:
+      BEFORE: ML detection (Part A evasion)   0/30  = 0.000  CI95[0.000,0.116]
+      AFTER:  cross-channel detection       30/30  = 1.000  CI95[0.884,1.000]
+
+LIMITATION (unchanged, stated honestly): the independent channel assumes the ids node's
+direct PLC read is trustworthy. The bar rises from 'any on-path MITM' to 'full host / sensor-path compromise' (forge reg6 at the source) -- the standing compromised-host limit.
+
+per-trial table + summary -> figdata12/indep/indep_results.{log,json}
