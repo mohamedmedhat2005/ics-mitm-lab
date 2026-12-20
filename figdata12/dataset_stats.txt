@@ -1,0 +1,34 @@
+=== train : 49 recordings, 5761 rows ===
+  class balance: label1(attack)=2318  label0(benign)=3443  (40.2% / 59.8%)
+  kind    type         recs   rows     l1     l0
+  attack  hb_perfect      5    661    481    180
+  attack  low_slow        5    605    430    175
+  attack  multi_reg       5    647    491    156
+  attack  noise_match     5    591    417    174
+  attack  poll_sync       5    664    499    165
+  benign  baseline        5    590      0    590
+  benign  netem           4    462      0    462
+  benign  operator        5    650      0    650
+  benign  restart         5    282      0    282
+  benign  setpoint        5    609      0    609
+
+=== heldout : 20 recordings, 2439 rows ===
+  class balance: label1(attack)=891  label0(benign)=1548  (36.5% / 63.5%)
+  kind    type         recs   rows     l1     l0
+  attack  hb_perfect      2    239    170     69
+  attack  low_slow        2    253    184     69
+  attack  multi_reg       2    236    178     58
+  attack  noise_match     2    250    164     86
+  attack  poll_sync       2    255    195     60
+  benign  baseline        2    255      0    255
+  benign  netem           2    268      0    268
+  benign  operator        2    246      0    246
+  benign  restart         2    153      0    153
+  benign  setpoint        2    284      0    284
+
+
+NOTE (negative result): train benign_netem has 4 recordings not 5. The first netem
+recording (benign_netem_1, 09:36:28) failed to produce a CSV -- collect.sh line 69 reported
+"No such file or directory" creating the output file (collector exited before creating it,
+during the first tc/netem perturbation). Recorded honestly; not re-run. Benign netem still
+has 4 train + 2 heldout recordings. Source: figdata12/collection.out lines 11-12.
