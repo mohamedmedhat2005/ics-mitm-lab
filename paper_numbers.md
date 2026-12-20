@@ -115,11 +115,12 @@ threshold on validation benign at 1% & 5% FP; final numbers ONCE on held-out. No
   - XGBoost             0.852 +/- 0.179  (held-out AUC 0.942)  <- best generalization, deployed
   - GroupKFold cv AUC: XGB 0.930+/-0.031, RF 0.932+/-0.037, LR 0.878+/-0.018
 
-9b. Held-out per-class @ 5% FP, K=1 (recall & FP logged; precision/F1 DERIVED from recall/FP
-    and held-out counts attack=1875 benign=3439):
-  - RandomForest: attack recall 0.647 [0.625,0.669], precision 0.871, F1 0.743; benign recall 0.948 (FP 0.052)
-  - XGBoost:      attack recall 0.542 [0.520,0.565], precision 0.871, F1 0.668; benign recall 0.956 (FP 0.044)
-  - LogisticReg:  attack recall 0.552 [0.529,0.575], precision 0.749, F1 0.636; benign recall 0.899 (FP 0.101)
+9b. Held-out per-class @ 5% FP, K=1. EXACT confusion counts (held-out scored rows = 5313 of 5314;
+    engineer drops 1 row; attack support 1875, benign support 3438).
+    SOURCE: figdata13/integrity/integrity_checks.log [1a] (counts) + figdata12/models2/results2.json
+  - XGBoost:      TP=1017 FP=152 FN=858 TN=3286 | recall 0.542 [0.520,0.565], precision 0.870, F1 0.668; benign recall 0.956 (FP-rate 0.044)
+  - RandomForest: TP=1213 FP=180 FN=662 TN=3258 | recall 0.647 [0.625,0.669], precision 0.871, F1 0.742; benign recall 0.948 (FP-rate 0.052)
+  - LogisticReg:  recall 0.552 [0.529,0.575], precision 0.749, F1 0.636; benign recall 0.899 (FP-rate 0.101)
   - (NEG) true calibrated recall is ~0.55-0.65, NOT 1.000; the old "all 1.000" was an F1-max-threshold artifact
 
 9c. Per-attack-type recall, held-out @ 5% FP, K=1 (CP CIs):

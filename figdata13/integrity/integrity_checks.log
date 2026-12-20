@@ -1,0 +1,39 @@
+Phase 2.7 step-1 DATA-INTEGRITY CHECKS  (source: figdata12/, no new runs)
+==============================================================================
+
+[1a] CONFUSION MATRIX, held-out, 5% FP operating point, K=1
+     source: figdata12/models2/results2.json -> full.models.<m>.operating_points.fp5.k_sweep.K1
+  XGBoost:  TP=1017  FP=152  FN=858  TN=3286   (attack n=1875, benign n=3438, total=5313)
+      recall=0.5424  precision=0.8700 (stored 0.8700)  FP-rate=0.0442  benign-recall=0.9558
+  RandomForest:  TP=1213  FP=180  FN=662  TN=3258   (attack n=1875, benign n=3438, total=5313)
+      recall=0.6469  precision=0.8708 (stored 0.8708)  FP-rate=0.0524  benign-recall=0.9476
+
+[1b] LORO: n_recordings vs auc_n
+     stored: n_recordings=109  auc_n=50
+     raw train recordings: 109 total | two-class(0&1)=50 | benign-only(0)=59 | attack-only(1)=0
+     EXPLANATION: loro_cv loops ALL 109 recordings (strict LORO, eval_light.py:160).
+     AUC needs BOTH classes in the held-out recording; it is skipped (continue) for a
+     single-class recording. Attack recordings carry a benign learn-phase prefix -> two-class
+     -> 50 AUC-defined folds (=auc_n). The 59 pure-benign recordings are
+     single-class -> AUC undefined there (still trained on every other fold, still F1-scored).
+     => auc_n=50 is NOT a subsample; it is the count of AUC-defined folds. No fix needed.
+
+[1c] NO-LEAKAGE: Part-B adversarial examples vs held-out eval set
+     train recordings: 109 | held-out recordings: 44
+     filename collisions (EXPECTED, rep numbers reused across two independent runs): 43
+     CONTENT md5 intersection(train, held-out) = 0 files -> DISJOINT (no duplicated recording)
+     spot-check 'attack_hb_perfect_1.csv': train rows=122 md5=1968f5ae | held-out rows=125 md5=715a7b50  -> different content
+     adv_evasion.py:175 loads train and held-out from separate dirs.
+     adv_evasion.py:194-197: adversarial vectors come from yc==1 (TRAIN *core* attack rows) only.
+     adv_evasion.py:199-202: retrain on augmented TRAIN core; evaluate() runs on Xho (held-out).
+     => held-out file CONTENT is disjoint from train; adversarial examples derive only from
+        train core; held-out never trained on. NO LEAKAGE. CONFIRMED.
+
+[1d] LATENCY: single-row vs batched throughput are two measurements
+  XGBoost: single-row predict() x200 -> p50 0.3450 ms (p95 0.4284, p99 0.6387); batch predict() whole held-out x5 -> 1348694 rows/s
+  RandomForest: single-row predict() x200 -> p50 74.3773 ms (p95 75.4956, p99 75.9430); batch predict() whole held-out x5 -> 65700 rows/s
+     code: eval_light.py measure_latency() times one-row predict 200x (lat list) AND the whole-
+     set predict 5x (throughput). Distinct loops -> distinct metrics. CONFIRMED.
+
+==============================================================================
+written to figdata13/integrity/integrity_checks.log
