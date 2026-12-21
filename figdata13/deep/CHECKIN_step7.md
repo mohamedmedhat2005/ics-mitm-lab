@@ -220,9 +220,15 @@ never affected: `figdata13/deep/review/paper_numbers_audit.md`,
 `figdata13/deep/review/seed42_val_split_check.md`). The broken first attempt is archived at
 `figdata13/deep/review/broken_val_split_bug/` and excluded from every table below.
 
-3-seed (42, 1, 7) mean±sd, FIXED code only:
+3-seed (42, 1, 7) mean±sd, FIXED code only. **Column definition, made explicit (review
+follow-up -- the earlier "evasion rate" label was ambiguous)**: the last column is
+`evasion.attack_recall_among_baseline_detected.rate` from each results.json, i.e. **the
+fraction of baseline-detected attack windows that are STILL DETECTED after the knob
+attack** -- a DETECTION RECALL under attack, NOT an attacker success rate. **Higher = MORE
+robust** (fewer windows evaded by the attacker); **lower = LESS robust** (more windows
+evaded). Renamed below to avoid re-introducing the ambiguity:
 
-| | LORO AUC (mean-per-fold) | held-out AUC | recall@5%FP | evasion rate (baseline-cond.) |
+| | LORO AUC (mean-per-fold) | held-out AUC | recall@5%FP | post-attack detection recall, baseline-cond. (higher = more robust) |
 |---|---|---|---|---|
 | CNN  | 0.684 ± 0.108 | 0.943 ± 0.010 | 0.401 ± 0.103 | 0.035 ± 0.050 |
 | GRU  | 0.529 ± 0.119 | 0.915 ± 0.007 | 0.459 ± 0.168 | 0.377 ± 0.198 |
@@ -243,7 +249,7 @@ stated bar, this result **does not count** as a stable, seed-independent finding
 earlier "GRU's low_slow is robustly undetectable by evasion" conclusion (gradient-masking
 section above) must be scoped to seed=42 (and partially seed=1), not generalized. noise_match
 is similarly unstable and trends toward LESS robustness at seed=7 (0% survive). More broadly,
-LORO AUC, held-out AUC, recall@5%FP, and evasion rate all have wide spreads across seeds
+LORO AUC, held-out AUC, recall@5%FP, and post-attack detection recall all have wide spreads across seeds
 (sd comparable to or larger than many of the means) -- this is itself a finding: the deep
 models' headline numbers at seed=42 are not representative of a stable expected performance,
 they are one draw from a highly seed-sensitive training process.
@@ -338,6 +344,48 @@ further work (e.g. a calibrator without hard clipping, or regularizing against a
 training range).
 Source: `figdata13/deep/review/posthoc_calibration.{log,json}`,
 `figdata13/deep/review/posthoc_calibration_auc_change_explained.md`.
+
+## Does the isotonic edge-clipping effect also hit the DEPLOYED XGBoost detector? (pre-push check)
+
+The deployed XGBoost's headline paper numbers (held-out AUC, recall@1%/5% FP, confusion
+counts) were already confirmed to come from **the CALIBRATED score**, not raw: eval_light2.py's
+main() computes `p_ho = cal.proba(Xho)` (the isotonic-calibrated held-out score) and reports
+AUC/thresholds/recall from that -- not from the base XGBoost model's raw `predict_proba`.
+This is correct, intended behavior (the deployed detector IS the calibrated one), but it
+means the same `IsotonicRegression(out_of_bounds="clip")` mechanism identified for the deep
+models is structurally present here too. Reconstructed deterministically (same deployed
+params, seed=42) and compared raw vs calibrated:
+
+- **Determinism**: reconstructed calibrated held-out AUC = 0.9415298817141748, matching the
+  stored/paper number exactly.
+- **Held-out AUC**: raw=0.943532, calibrated=0.941530 -- **not unchanged** (differs by
+  0.0020). Calibration DID change the held-out ranking here too, via the same mechanism
+  (29/5313 = 0.55% of held-out points fall outside the validation sample's observed raw-score
+  range and get clipped to the isotonic boundary value).
+- **Held-out Brier**: raw=0.0954, calibrated=0.0895 -- **calibration HELPS held-out Brier**
+  for XGBoost (unlike 7/9 of the deep-model cases, where it hurt).
+- **Recall@1%/5% FP, raw vs calibrated**:
+
+  | target | raw thr | raw held-out FP | raw recall | calibrated thr | calibrated held-out FP | calibrated recall |
+  |---|---|---|---|---|---|---|
+  | 1% | 0.9410 | 0.0015 | 0.3445 | 0.6335 | 0.0064 | 0.3531 |
+  | 5% | 0.8826 | 0.0177 | 0.4624 | 0.6335 | 0.0442 | 0.5424 |
+
+  The RAW threshold badly UNDERSHOOTS both nominal FP targets (0.15% vs 1% target; 1.77% vs
+  5% target) -- i.e. the raw (uncalibrated) XGBoost score is itself poorly scaled relative to
+  the FP targets. The CALIBRATED threshold lands much closer to both nominal targets (0.64%
+  vs 1%; 4.42% vs 5%) and has HIGHER recall at both. **Net effect for XGBoost: calibration is
+  beneficial here** -- it is affected by the same out-of-sample edge-clipping phenomenon as
+  the deep models (the AUC did measurably change, 0.9435 -> 0.9415, confirming the mechanism
+  is general, not deep-learning-specific), but at only 0.55% of held-out points affected (vs
+  a much larger, unquantified fraction in several of the deep-model cases) the net effect on
+  calibration quality and threshold accuracy is positive rather than negative.
+
+**No number is changed as a result of this check.** The existing paper figure (0.9415
+calibrated held-out AUC) is confirmed correct and intentional -- it is the number the
+deployed detector actually produces, reconstructed exactly. This check adds the raw-vs-
+calibrated comparison as new diagnostic context, it does not revise anything silently.
+Source: `figdata13/deep/review/xgb_calibration_audit.{log,json}`.
 
 ## Step 7 review round: CLOSED
 

@@ -1,0 +1,11 @@
+reconstructing XGBoost (deployed params, seed=42) -- row-level split, NOT subject to the group-ID windowing bug (already confirmed in paper_numbers_audit.md)
+calibration chosen: isotonic (val briers: {'sigmoid': 0.11890675872564316, 'isotonic': 0.09564577788114548})
+determinism: reconstructed CALIBRATED held-out AUC=0.9415298817141748 vs stored=0.9415298817141748 -> MATCH (the stored/paper number IS the calibrated one)
+held-out AUC: raw=0.943532 calibrated=0.941530 unchanged=False (calibration DID change ranking -- same edge-clipping risk as the deep models)
+val Brier: raw=0.1151 calibrated=0.0956
+held-out Brier: raw=0.0954 calibrated=0.0895 (calibration HELPS held-out Brier)
+val raw-score range: [0.0000, 0.9997] | held-out points outside this range: 29/5313 (0.55%) -- these are clipped to the isotonic boundary value, the mechanism identified for the deep models
+[fp1] RAW:        thr=0.9410 held-out_fp=0.0015 recall=0.3445 confusion(TN,FP,FN,TP)=3433,5,1229,646
+[fp1] CALIBRATED: thr=0.6335 held-out_fp=0.0064 recall=0.3531 confusion(TN,FP,FN,TP)=3416,22,1213,662
+[fp5] RAW:        thr=0.8826 held-out_fp=0.0177 recall=0.4624 confusion(TN,FP,FN,TP)=3377,61,1008,867
+[fp5] CALIBRATED: thr=0.6335 held-out_fp=0.0442 recall=0.5424 confusion(TN,FP,FN,TP)=3286,152,858,1017

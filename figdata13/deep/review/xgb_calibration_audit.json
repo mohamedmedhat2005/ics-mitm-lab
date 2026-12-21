@@ -1,0 +1,88 @@
+{
+  "calibration_kind": "isotonic",
+  "val_briers": {
+    "sigmoid": 0.11890675872564316,
+    "isotonic": 0.09564577788114548
+  },
+  "heldout_auc_raw": 0.9435315105681598,
+  "heldout_auc_calibrated": 0.9415298817141748,
+  "heldout_auc_unchanged": false,
+  "stored_heldout_auc": 0.9415298817141748,
+  "determinism_match": true,
+  "val_brier_raw": 0.11510515213012695,
+  "val_brier_calibrated": 0.09564577788114548,
+  "heldout_brier_raw": 0.09539389610290527,
+  "heldout_brier_calibrated": 0.08950898051261902,
+  "val_raw_score_range": [
+    3.7059487567603355e-06,
+    0.999747097492218
+  ],
+  "heldout_points_out_of_val_range": 29,
+  "heldout_n": 5313,
+  "targets": {
+    "fp1": {
+      "raw": {
+        "threshold": 0.9410383701324463,
+        "heldout_fp": 0.0014543339150668994,
+        "recall": 0.34453333333333336,
+        "confusion": [
+          [
+            3433,
+            5
+          ],
+          [
+            1229,
+            646
+          ]
+        ]
+      },
+      "calibrated": {
+        "threshold": 0.6334842443466187,
+        "heldout_fp": 0.006399069226294357,
+        "recall": 0.35306666666666664,
+        "confusion": [
+          [
+            3416,
+            22
+          ],
+          [
+            1213,
+            662
+          ]
+        ]
+      }
+    },
+    "fp5": {
+      "raw": {
+        "threshold": 0.8826213479042053,
+        "heldout_fp": 0.017742873763816173,
+        "recall": 0.4624,
+        "confusion": [
+          [
+            3377,
+            61
+          ],
+          [
+            1008,
+            867
+          ]
+        ]
+      },
+      "calibrated": {
+        "threshold": 0.6334841847419739,
+        "heldout_fp": 0.04421175101803374,
+        "recall": 0.5424,
+        "confusion": [
+          [
+            3286,
+            152
+          ],
+          [
+            858,
+            1017
+          ]
+        ]
+      }
+    }
+  }
+}
