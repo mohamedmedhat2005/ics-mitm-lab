@@ -101,6 +101,15 @@ where PGD and the discrete attack agree and robustness is highest):
   collapses to 0% once bounds are unconstrained -- the model IS attackable in principle,
   just not within physically-plausible knob ranges. This rules out total masking: an
   unbounded attack DOES reach ~100% evasion as expected of a non-masked gradient.
+  **Finer sweep** (13 intermediate budget levels, same subsample): survival stays >=70%
+  out to "extra"=60 (extra = units of level/hb range added symmetrically beyond the
+  physical bounds) and only collapses sharply between extra=60 and extra=80 (0.70 ->
+  0.117); the 50%-survival crossover is at **extra=80**. The physical (feasible) attacker
+  budget is extra=0 by definition, and the mean physical level range width itself is only
+  ~8.3 units, so the crossover is roughly **10x the physical range's own width** --
+  robustness is not a thin margin right at the boundary, it holds comfortably beyond the
+  realistic attacker's reach (up to ~7x) before collapsing.
+  Source: `figdata13/deep/review/budget_sweep_fine.{log,json}` (commit 36ca6fa).
 - *Gradient-free cross-checks* at the physical budget: random search (500 samples/combo)
   59/60 survive, SPSA (zeroth-order gradient estimate) 60/60 survive, PGD (true gradient)
   59/60 survive. No gradient-free method outperforms PGD -> **no evidence of masking**.
