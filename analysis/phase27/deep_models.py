@@ -436,7 +436,11 @@ def main():
     core_m, val_m, _ = el.stratified_core_val(train, FEAT)
     # map row-level core/val masks to window-level: a window's group (recording) determines it
     val_recs = set(train.loc[val_m, "recording"])
-    is_val_w = np.isin(gtr_w, list(val_recs))
+    # gtr_w group ids are prefixed "train_<rec>" (group-ID fix); val_recs are bare -- must
+    # prefix the same way before comparing, or is_val_w is silently all-False (0 val windows,
+    # which breaks threshold_at_fp's fallback-to-0.5 path for every fp target).
+    val_recs_prefixed = {f"train_{r}" for r in val_recs}
+    is_val_w = np.isin(gtr_w, list(val_recs_prefixed))
     Xc, yc = Xtr_w[~is_val_w], ytr_w[~is_val_w]
     Xv, yv = Xtr_w[is_val_w], ytr_w[is_val_w]
     log(f"core windows {len(Xc)} / val windows {len(Xv)} (val recs n={len(val_recs)})")
