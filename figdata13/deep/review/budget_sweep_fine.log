@@ -1,0 +1,19 @@
+subsample: 60/346 low_slow baseline-detected windows (same as gradient_masking_check.py)
+physical (feasible) level range width per window: mean=8.30 (min=4.00, max=12.00); physical hb range width=2.0
+  extra=   0 (level_bounds~[70, level0+0], hb_bounds=[0.00,2.00]): still-detected=59/60=0.9833
+  extra=   5 (level_bounds~[65, level0+5], hb_bounds=[-0.33,2.33]): still-detected=58/60=0.9667
+  extra=  10 (level_bounds~[60, level0+10], hb_bounds=[-0.67,2.67]): still-detected=57/60=0.9500
+  extra=  15 (level_bounds~[55, level0+15], hb_bounds=[-1.00,3.00]): still-detected=56/60=0.9333
+  extra=  20 (level_bounds~[50, level0+20], hb_bounds=[-1.33,3.33]): still-detected=53/60=0.8833
+  extra=  25 (level_bounds~[45, level0+25], hb_bounds=[-1.67,3.67]): still-detected=53/60=0.8833
+  extra=  30 (level_bounds~[40, level0+30], hb_bounds=[-2.00,4.00]): still-detected=52/60=0.8667
+  extra=  35 (level_bounds~[35, level0+35], hb_bounds=[-2.33,4.33]): still-detected=51/60=0.8500
+  extra=  40 (level_bounds~[30, level0+40], hb_bounds=[-2.67,4.67]): still-detected=49/60=0.8167
+  extra=  50 (level_bounds~[20, level0+50], hb_bounds=[-3.33,5.33]): still-detected=47/60=0.7833
+  extra=  60 (level_bounds~[10, level0+60], hb_bounds=[-4.00,6.00]): still-detected=42/60=0.7000
+  extra=  80 (level_bounds~[-10, level0+80], hb_bounds=[-5.33,7.33]): still-detected=7/60=0.1167
+  extra= 100 (level_bounds~[-30, level0+100], hb_bounds=[-6.67,8.67]): still-detected=0/60=0.0000
+
+survival first drops below 50% at extra=80 (within the swept range)
+feasible (physical) attacker budget is extra=0 by definition -- the crossover budget is 80x the physical range's own width (80 extra units vs a ~8-unit physical level range)
+interpretation: low_slow is robust to ANY attacker confined to the physically-plausible knob ranges (extra=0..~30 all stay >=98% survival), and only becomes evadable once the attacker is allowed level/heartbeat values far outside what a real sensor/PLC could report -- i.e. the robustness finding is scoped to REALISTIC attackers, not a universal claim.

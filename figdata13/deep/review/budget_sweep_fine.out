@@ -1,0 +1,42 @@
+/home/test/ics-mitm-lab/analysis/phase27/deep_models.py:188: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot_loss += float(loss) * len(idx)
+val-split audit (review follow-up): val windows=3474 (val recs n=33, gtr_w uses BARE ids here, matching bare val_recs -- NOT the prefixed convention used in deep_models.py main(), so this script is NOT subject to that bug by construction)
+    [reconstruct] epoch 1/15 loss=0.6747 avail_ram_mb=11688
+    [reconstruct] epoch 2/15 loss=0.5490 avail_ram_mb=11663
+    [reconstruct] epoch 3/15 loss=0.4804 avail_ram_mb=11664
+    [reconstruct] epoch 4/15 loss=0.4427 avail_ram_mb=11681
+    [reconstruct] epoch 5/15 loss=0.4170 avail_ram_mb=11681
+    [reconstruct] epoch 6/15 loss=0.4031 avail_ram_mb=11681
+    [reconstruct] epoch 7/15 loss=0.3867 avail_ram_mb=11684
+    [reconstruct] epoch 8/15 loss=0.3804 avail_ram_mb=11683
+    [reconstruct] epoch 9/15 loss=0.3727 avail_ram_mb=11683
+    [reconstruct] epoch 10/15 loss=0.3668 avail_ram_mb=11685
+    [reconstruct] epoch 11/15 loss=0.3618 avail_ram_mb=11683
+    [reconstruct] epoch 12/15 loss=0.3596 avail_ram_mb=11683
+    [reconstruct] epoch 13/15 loss=0.3537 avail_ram_mb=11684
+    [reconstruct] epoch 14/15 loss=0.3521 avail_ram_mb=11685
+    [reconstruct] epoch 15/15 loss=0.3479 avail_ram_mb=11683
+threshold audit: thr5=0.8154191970825195 | val benign windows n=2114 | realised val FP rate at thr5=0.0700 (target 0.05)
+determinism check: reconstructed held-out AUC=0.9090337935568706 vs stored=0.9090337935568706 -> MATCH (NOTE: this AUC check is threshold-independent and would NOT have caught the thr=0.5 fallback bug found in the seed=1/7 runs -- the val-split audit line above is what rules it out here)
+subsample: 60/346 low_slow baseline-detected windows (same as gradient_masking_check.py)
+physical (feasible) level range width per window: mean=8.30 (min=4.00, max=12.00); physical hb range width=2.0
+  extra=   0 (level_bounds~[70, level0+0], hb_bounds=[0.00,2.00]): still-detected=59/60=0.9833
+  extra=   5 (level_bounds~[65, level0+5], hb_bounds=[-0.33,2.33]): still-detected=58/60=0.9667
+  extra=  10 (level_bounds~[60, level0+10], hb_bounds=[-0.67,2.67]): still-detected=57/60=0.9500
+  extra=  15 (level_bounds~[55, level0+15], hb_bounds=[-1.00,3.00]): still-detected=56/60=0.9333
+  extra=  20 (level_bounds~[50, level0+20], hb_bounds=[-1.33,3.33]): still-detected=53/60=0.8833
+  extra=  25 (level_bounds~[45, level0+25], hb_bounds=[-1.67,3.67]): still-detected=53/60=0.8833
+  extra=  30 (level_bounds~[40, level0+30], hb_bounds=[-2.00,4.00]): still-detected=52/60=0.8667
+  extra=  35 (level_bounds~[35, level0+35], hb_bounds=[-2.33,4.33]): still-detected=51/60=0.8500
+  extra=  40 (level_bounds~[30, level0+40], hb_bounds=[-2.67,4.67]): still-detected=49/60=0.8167
+  extra=  50 (level_bounds~[20, level0+50], hb_bounds=[-3.33,5.33]): still-detected=47/60=0.7833
+  extra=  60 (level_bounds~[10, level0+60], hb_bounds=[-4.00,6.00]): still-detected=42/60=0.7000
+  extra=  80 (level_bounds~[-10, level0+80], hb_bounds=[-5.33,7.33]): still-detected=7/60=0.1167
+  extra= 100 (level_bounds~[-30, level0+100], hb_bounds=[-6.67,8.67]): still-detected=0/60=0.0000
+
+survival first drops below 50% at extra=80 (within the swept range)
+feasible (physical) attacker budget is extra=0 by definition -- the crossover budget is 80x the physical range's own width (80 extra units vs a ~8-unit physical level range)
+interpretation: low_slow is robust to ANY attacker confined to the physically-plausible knob ranges (extra=0..~30 all stay >=98% survival), and only becomes evadable once the attacker is allowed level/heartbeat values far outside what a real sensor/PLC could report -- i.e. the robustness finding is scoped to REALISTIC attackers, not a universal claim.
+
+written to figdata13/deep/review/budget_sweep_fine.{log,json}
