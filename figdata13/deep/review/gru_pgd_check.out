@@ -1,0 +1,31 @@
+/home/test/ics-mitm-lab/analysis/phase27/deep_models.py:188: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot_loss += float(loss) * len(idx)
+    [reconstruct] epoch 1/15 loss=0.6747 avail_ram_mb=12182
+    [reconstruct] epoch 2/15 loss=0.5490 avail_ram_mb=12175
+    [reconstruct] epoch 3/15 loss=0.4804 avail_ram_mb=12178
+    [reconstruct] epoch 4/15 loss=0.4427 avail_ram_mb=12189
+    [reconstruct] epoch 5/15 loss=0.4170 avail_ram_mb=12182
+    [reconstruct] epoch 6/15 loss=0.4031 avail_ram_mb=12182
+    [reconstruct] epoch 7/15 loss=0.3867 avail_ram_mb=12185
+    [reconstruct] epoch 8/15 loss=0.3804 avail_ram_mb=12178
+    [reconstruct] epoch 9/15 loss=0.3727 avail_ram_mb=12179
+    [reconstruct] epoch 10/15 loss=0.3668 avail_ram_mb=12180
+    [reconstruct] epoch 11/15 loss=0.3618 avail_ram_mb=12174
+    [reconstruct] epoch 12/15 loss=0.3596 avail_ram_mb=12179
+    [reconstruct] epoch 13/15 loss=0.3537 avail_ram_mb=12177
+    [reconstruct] epoch 14/15 loss=0.3521 avail_ram_mb=12174
+    [reconstruct] epoch 15/15 loss=0.3479 avail_ram_mb=12173
+determinism check: reconstructed held-out AUC=0.9090337935568706 vs stored=0.9090337935568706 -> MATCH
+
+NOTE: the 64.6% baseline-detected evasion-survival figure reported earlier for GRU is UNVERIFIED pending this check and must not be cited as a robustness result until this stronger attack also fails to evade it.
+
+===== low_slow: 346 baseline-detected attack windows =====
+  PGD evasion: 341/346 STILL detected after stronger attack (recall_after_pgd=0.9855491329479769) | 341/346 windows hit the iteration budget on every restart without evading
+  convergence diagnostic: mean logit moved by -0.1188415868433914 (optimizer effect size) to a mean final logit of 2.0270645697337355 -- a delta near 0 would indicate the gradient carried no usable signal (gradient masking); a large negative delta that still ends above the decision boundary indicates the optimizer DID converge but the model's decision surface is genuinely far from the attacker-reachable region.
+
+===== noise_match: 364 baseline-detected attack windows =====
+  PGD evasion: 106/364 STILL detected after stronger attack (recall_after_pgd=0.29120879120879123) | 106/364 windows hit the iteration budget on every restart without evading
+  convergence diagnostic: mean logit moved by -0.09697372241989598 (optimizer effect size) to a mean final logit of 1.8049531422473573 -- a delta near 0 would indicate the gradient carried no usable signal (gradient masking); a large negative delta that still ends above the decision boundary indicates the optimizer DID converge but the model's decision surface is genuinely far from the attacker-reachable region.
+
+written to figdata13/deep/review/gru_pgd_check.{log,json}
