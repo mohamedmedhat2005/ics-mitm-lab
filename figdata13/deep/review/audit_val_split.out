@@ -1,0 +1,46 @@
+/home/test/ics-mitm-lab/analysis/phase27/deep_models.py:188: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot_loss += float(loss) * len(idx)
+===== auditing val split as used by gru_pgd_check.py / gradient_masking_check.py =====
+gru_pgd_check.reconstruct_gru: gtr_w sample ids (bare, no split_tag) e.g. [np.str_('attack_hb_perfect_1'), np.str_('attack_hb_perfect_10')]
+gru_pgd_check.reconstruct_gru: val_recs sample (bare) e.g. ['attack_hb_perfect_1', 'attack_hb_perfect_5']
+gru_pgd_check.reconstruct_gru: core windows=8162 val windows=3474 (val recs n=33, val benign windows=2114)
+    [audit-gru_pgd_check.reconstruct_gru] epoch 1/15 loss=0.6747 avail_ram_mb=11807
+    [audit-gru_pgd_check.reconstruct_gru] epoch 2/15 loss=0.5490 avail_ram_mb=11820
+    [audit-gru_pgd_check.reconstruct_gru] epoch 3/15 loss=0.4804 avail_ram_mb=11834
+    [audit-gru_pgd_check.reconstruct_gru] epoch 4/15 loss=0.4427 avail_ram_mb=11830
+    [audit-gru_pgd_check.reconstruct_gru] epoch 5/15 loss=0.4170 avail_ram_mb=11832
+    [audit-gru_pgd_check.reconstruct_gru] epoch 6/15 loss=0.4031 avail_ram_mb=11829
+    [audit-gru_pgd_check.reconstruct_gru] epoch 7/15 loss=0.3867 avail_ram_mb=11804
+    [audit-gru_pgd_check.reconstruct_gru] epoch 8/15 loss=0.3804 avail_ram_mb=11828
+    [audit-gru_pgd_check.reconstruct_gru] epoch 9/15 loss=0.3727 avail_ram_mb=11831
+    [audit-gru_pgd_check.reconstruct_gru] epoch 10/15 loss=0.3668 avail_ram_mb=11834
+    [audit-gru_pgd_check.reconstruct_gru] epoch 11/15 loss=0.3618 avail_ram_mb=11832
+    [audit-gru_pgd_check.reconstruct_gru] epoch 12/15 loss=0.3596 avail_ram_mb=11842
+    [audit-gru_pgd_check.reconstruct_gru] epoch 13/15 loss=0.3537 avail_ram_mb=11829
+    [audit-gru_pgd_check.reconstruct_gru] epoch 14/15 loss=0.3521 avail_ram_mb=11822
+    [audit-gru_pgd_check.reconstruct_gru] epoch 15/15 loss=0.3479 avail_ram_mb=11834
+gru_pgd_check.reconstruct_gru: thr5=0.8154191970825195 | val_benign_n=2114 | realised_val_fp=0.07000946073793755 | USED_0.5_FALLBACK=False
+gradient_masking_check.cnn_reconstruction: gtr_w sample ids (bare, no split_tag) e.g. [np.str_('attack_hb_perfect_1'), np.str_('attack_hb_perfect_10')]
+gradient_masking_check.cnn_reconstruction: val_recs sample (bare) e.g. ['attack_hb_perfect_1', 'attack_hb_perfect_5']
+gradient_masking_check.cnn_reconstruction: core windows=8162 val windows=3474 (val recs n=33, val benign windows=2114)
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 1/15 loss=1.0145 avail_ram_mb=11832
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 2/15 loss=0.3656 avail_ram_mb=11849
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 3/15 loss=0.3687 avail_ram_mb=11848
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 4/15 loss=0.3383 avail_ram_mb=11846
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 5/15 loss=0.3504 avail_ram_mb=11851
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 6/15 loss=0.3448 avail_ram_mb=11850
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 7/15 loss=0.3402 avail_ram_mb=11849
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 8/15 loss=0.3203 avail_ram_mb=11847
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 9/15 loss=0.3358 avail_ram_mb=11847
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 10/15 loss=0.3314 avail_ram_mb=11839
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 11/15 loss=0.2998 avail_ram_mb=11821
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 12/15 loss=0.3107 avail_ram_mb=11789
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 13/15 loss=0.3078 avail_ram_mb=11774
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 14/15 loss=0.2986 avail_ram_mb=11776
+    [audit-gradient_masking_check.cnn_reconstruction] epoch 15/15 loss=0.2979 avail_ram_mb=11776
+gradient_masking_check.cnn_reconstruction: thr5=0.9079831838607788 | val_benign_n=2114 | realised_val_fp=0.050141911069063384 | USED_0.5_FALLBACK=False
+
+VERDICT: NEITHER script hit the 0.5 fallback -- the item-4 PGD check and the gradient_masking_check.py masking verdict (budget sweep / SPSA / transfer) remain VALID as reported
+
+written to figdata13/deep/review/audit_val_split.{log,json}
