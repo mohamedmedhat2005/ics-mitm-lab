@@ -118,16 +118,21 @@ where PGD and the discrete attack agree and robustness is highest):
   a small, likely noise-level rate, not the broad "transfer succeeds where PGD fails"
   pattern that would indicate masking.
 
-**Conclusion**: low_slow robustness under physically-bounded attacks is genuine (not
-masked) -- corroborated by three independent methods (unbounded-budget sweep, gradient-free
-search, cross-model transfer). The ~65% combined evasion-survival figure for GRU can now be
-reported with this caveat removed, but must be presented **per type**: low_slow is robustly
-undetectable by evasion within physical bounds (0.986 survival, three ways verified);
-noise_match is only partially robust and gets WEAKER under a stronger attacker (0.352 ->
-0.291 survival) -- the combined 65% figure averages a near-ceiling type with a
-partially-breakable one and should not be quoted as one number without this breakdown.
+**Conclusion (SEED=42 ONLY -- see the 3-seed section below for why this does not
+generalize)**: for this one training run, low_slow robustness under physically-bounded
+attacks is genuine (not masked) -- corroborated by three independent methods (unbounded-budget
+sweep, gradient-free search, cross-model transfer). The ~65% combined evasion-survival figure
+for GRU at seed=42 can be reported with the masking caveat removed, but must be presented
+**per type**: low_slow is robustly undetectable by evasion within physical bounds at this seed
+(0.986 survival, three ways verified); noise_match is only partially robust and gets WEAKER
+under a stronger attacker (0.352 -> 0.291 survival) at this seed.
+**However, the 3-seed run (item 6, below) shows low_slow survival collapses to 0.380 at
+seed=7** -- so despite the masking checks ruling out a PGD-specific artifact, the underlying
+robustness itself is NOT stable across different training runs, and the "low_slow is robustly
+undetectable" framing must not be generalized beyond seed=42.
 Source: `figdata13/deep/review/gru_pgd_check.{log,json}` (commit dfe2c45),
-`figdata13/deep/review/gradient_masking_check.{log,json}` (commit b0e9fe6).
+`figdata13/deep/review/gradient_masking_check.{log,json}` (commit b0e9fe6),
+`figdata13/deep/review/budget_sweep_fine.{log,json}` (commit 36ca6fa).
 
 ## Leakage and group-ID hygiene (item 1 + follow-up)
 
@@ -203,27 +208,63 @@ Source: commits 87eee6e (CNN), 13cc6c1 (GRU), eec3f50 (LSTM).
    pooled LORO re-runs, PGD check): available RAM stayed >=11 GB throughout (15Gi total +
    8Gi swap never touched).
 
+## 3-seed robustness (item 6, COMPLETE)
+
+GRU/LSTM/CNN each re-run at 2 additional seeds (1, 7) beyond the original seed=42, with the
+SAME hyperparameters. **A bug was found and fixed mid-way**: the group-ID `split_tag` fix
+(item 1 follow-up) broke the val-split mapping in `deep_models.py main()` for any run made
+with it (prefixed group ids compared against bare `val_recs`), which silently fell back to
+an uncalibrated threshold=0.5 for the first seed=1/7 attempt. Fixed in commit `cd86193`
+(root cause, audit, and confirmation that seed=42 and all non-deep_models.py scripts were
+never affected: `figdata13/deep/review/paper_numbers_audit.md`,
+`figdata13/deep/review/seed42_val_split_check.md`). The broken first attempt is archived at
+`figdata13/deep/review/broken_val_split_bug/` and excluded from every table below.
+
+3-seed (42, 1, 7) mean±sd, FIXED code only:
+
+| | LORO AUC (mean-per-fold) | held-out AUC | recall@5%FP | evasion rate (baseline-cond.) |
+|---|---|---|---|---|
+| CNN  | 0.684 ± 0.108 | 0.943 ± 0.010 | 0.401 ± 0.103 | 0.035 ± 0.050 |
+| GRU  | 0.529 ± 0.119 | 0.915 ± 0.007 | 0.459 ± 0.168 | 0.377 ± 0.198 |
+| LSTM | 0.570 ± 0.141 | 0.926 ± 0.017 | 0.392 ± 0.006 | 0.153 ± 0.216 |
+
+**GRU per-type evasion survival, all 3 seeds (the result only counts if it holds on all
+3, per explicit instruction)**:
+
+| seed | low_slow recall | noise_match recall |
+|---|---|---|
+| 42 | 341/346 = 0.986 | 128/364 = 0.352 |
+| 1  | 104/104 = 1.000 |  20/94  = 0.213 |
+| 7  |  70/184 = 0.380 |   0/143 = 0.000 |
+
+**NEGATIVE FINDING**: low_slow near-ceiling robustness does **NOT** hold across all 3 seeds
+-- near-total at seeds 42 and 1 (0.986, 1.000) but collapses to 0.380 at seed=7. By the
+stated bar, this result **does not count** as a stable, seed-independent finding -- the
+earlier "GRU's low_slow is robustly undetectable by evasion" conclusion (gradient-masking
+section above) must be scoped to seed=42 (and partially seed=1), not generalized. noise_match
+is similarly unstable and trends toward LESS robustness at seed=7 (0% survive). More broadly,
+LORO AUC, held-out AUC, recall@5%FP, and evasion rate all have wide spreads across seeds
+(sd comparable to or larger than many of the means) -- this is itself a finding: the deep
+models' headline numbers at seed=42 are not representative of a stable expected performance,
+they are one draw from a highly seed-sensitive training process.
+Source: `figdata13/deep/{cnn,gru,lstm}_seed{1,7}_results.json`, commit `06c564c`.
+
 ## What was NOT done (documented, not hidden)
 
-- **3-seed robustness runs (item 6) are IN PROGRESS, not yet complete** as of this version
-  of the file -- GRU, LSTM and CNN are each being re-run at 2 additional seeds (1, 7) beyond
-  the existing seed=42, sequentially in the background
-  (`analysis/phase27/run_seeds.sh` -> `figdata13/deep/{cnn,gru,lstm}_seed{1,7}_results.json`).
-  This file will be updated with mean±sd across all 3 seeds once that finishes.
-- The GRU evasion finding (item 4) is corroborated by a stronger attack but still comes
-  from a SINGLE seed (42) until the item-6 runs land.
 - No post-hoc probability calibration (isotonic/sigmoid) was added to the deep models --
   unrelated to the FP-rate drift (see item 3), this is a genuine remaining difference from
-  XGBoost's pipeline.
+  XGBoost's pipeline. (Addressed as a separate follow-up: see "post-hoc calibration" section.)
 - Architecture/hyperparameter search was a small 3-candidate hidden-size sweep per model
   (8/16/32), not an extensive search.
+- The gradient-masking checks (budget sweep, SPSA, transfer attack) were run only at seed=42
+  -- given the 3-seed instability just found, they have not been repeated at seeds 1/7.
 
 ## Commit log for this round (supersedes the earlier, inaccurate "3 commits" count)
 
-Original 4 commits (1 Dec 21, before this review):
+Original 4 commits (21 Dec, before this review):
 `1717c9d` (CNN), `0a26912` (GRU), `4405c81` (LSTM), `c2a7109` (original check-in).
 
-Review-round commits (this file's basis), in order:
+Review-round commits, in order:
 `cf85f41` leakage check (item 1) | `e9e6341` force-add leakage log |
 `785d68e` FP wording + CP CIs (item 3) |
 `87eee6e` CNN corrected evasion methodology (items 2+5) |
@@ -232,9 +273,87 @@ Review-round commits (this file's basis), in order:
 `eec3f50` LSTM corrected evasion methodology (items 2+5) |
 `f0843fe` fair LORO comparison + Wilcoxon (item 2) |
 `875c20c` pooled LORO AUC (follow-up) |
-`dfe2c45` GRU PGD stronger-attack check (item 4).
+`dfe2c45` GRU PGD stronger-attack check (item 4) |
+`b0e9fe6` monotone worst-case evasion + gradient-masking checks (follow-up items 1+2) |
+`1d242c2` bootstrap CI + Holm correction for LORO comparison (follow-up item 3) |
+`4bc5071` CHECKIN update: monotone worst-case + masking verdict |
+`cd86193` val-split bugfix (found during item-6 seed aggregation) |
+`033d618` archive broken seed=1/7 results (negative finding, excluded from tables) |
+`4c20592`/`1cba974` audit: item-4 PGD/masking checks NOT affected by the bugfix |
+`18ecfd6` paper-wide audit: bug confined to deep_models.py, no other script affected |
+`c5be314` confirm seed=42 never affected |
+`36ca6fa`/`424702c` finer budget-sweep curve + 50% crossover (follow-up item 5) |
+`06c564c` final 3-seed robustness results (item 6) |
+this commit: CHECKIN consolidation, closing step 7's review round.
 
-Item 6 (3-seed runs) and this consolidation commit remain to land.
+## Post-hoc calibration (follow-up, NOT in scope of the original review items -- COMPLETE)
 
-source: figdata13/deep/{cnn,gru,lstm}_results.json, figdata13/deep/{cnn,gru,lstm}.log,
-figdata13/deep/review/{leakage_check,fair_loro_compare,pooled_loro,gru_pgd_check}.{log,json}
+Temperature scaling + isotonic calibration fit on the validation split only (no retraining),
+selected per model/seed by validation Brier, with a tie-aware threshold re-selection
+(descending scan over actual achieved val scores, not an interpolated quantile), for all 3
+archs x 3 seeds (9 reconstructions, all determinism-matched). XGBoost untouched (already
+isotonic-calibrated in its own pipeline, out of scope here).
+
+**Isotonic won on validation Brier in 9/9 cases** (never temperature scaling):
+
+| arch/seed | val Brier raw->chosen | held-out Brier raw->chosen | fp5 held-out FP before->after | fp5 held-out recall before->after |
+|---|---|---|---|---|
+| cnn/42  | 0.1231->0.1003 | 0.0848->0.0888 | 0.0003->0.0118 | 0.320->0.350 |
+| cnn/1   | 0.0960->0.0896 | 0.0932->0.0932 | 0.0700->0.0700 | 0.547->0.524 |
+| cnn/7   | 0.1201->0.0956 | 0.0773->0.0870 | 0.0171->0.0250 | 0.337->0.369 |
+| gru/42  | 0.1244->0.1037 | 0.1058->0.1145 | 0.0654->0.0404 | 0.387->0.291 |
+| gru/1   | 0.0982->0.0913 | 0.0939->0.0913 | 0.1305->0.0062 | **0.690->0.173** |
+| gru/7   | 0.1101->0.0888 | 0.0935->0.1184 | 0.0473->0.0230 | 0.299->0.276 |
+| lstm/42 | 0.1177->0.0990 | 0.1013->0.1046 | 0.0437->0.0398 | 0.393->0.370 |
+| lstm/1  | 0.1004->0.0934 | 0.1024->0.1028 | 0.0697->0.0549 | 0.385->0.344 |
+| lstm/7  | 0.1082->0.0916 | 0.0810->0.0853 | 0.0312->0.0085 | 0.400->0.347 |
+
+Validation Brier improves in all 9 cases (calibration does what it is supposed to do ON the
+split it was fit on). **Held-out Brier improves in only 1/9** (gru/1: 0.0939->0.0913), is
+essentially unchanged in 1/9 (cnn/1: 0.0932->0.0932), and gets WORSE in 7/9 (cnn/42, cnn/7,
+gru/42, gru/7, lstm/42, lstm/1, lstm/7) -- post-hoc calibration fit on val does NOT reliably
+generalize to held-out Brier; if anything it more often hurts than helps.
+
+**NEGATIVE FINDING -- held-out AUC changed after calibration in 9/9 cases**, which should be
+mathematically impossible for a monotonic transform. Root cause (confirmed by direct
+reproduction, not speculation): the chosen calibrator is `IsotonicRegression(out_of_bounds=
+"clip")` in every case, and `clip` maps any held-out raw score ABOVE/BELOW the validation
+split's observed max/min to the SAME boundary calibrated value -- collapsing distinct,
+correctly-ordered held-out scores into ties whenever held-out probabilities fall outside the
+(smaller) validation sample's observed range, which happens routinely given the two splits
+are different recordings. This changes AUC and can shift recall substantially: GRU seed=1 at
+the 5% FP target is the worst case, held-out recall collapsing from 0.690 to 0.173 (val FP
+was badly overshooting target before calibration at 0.1305 vs the 0.05 target, so some
+correction was expected, but the AFTER threshold overshoots in the OPPOSITE direction,
+val_fp=0.0015 -- a symptom of the same out-of-sample instability, not a clean fix).
+Full mechanism and a minimal reproduction: `figdata13/deep/review/posthoc_calibration_auc_change_explained.md`.
+
+**Conclusion**: post-hoc calibration on this dataset is not a safe, ranking-preserving
+operation out of sample for the deep models -- it improves validation-set calibration
+(Brier) as expected, but its effect on held-out metrics (Brier, AUC, recall@target) is
+inconsistent (sometimes better, sometimes much worse) and driven partly by an isotonic
+edge-clipping artifact rather than purely by better threshold placement. This should not be
+adopted as a blanket fix for the earlier-reported FP-rate threshold drift (item 3) without
+further work (e.g. a calibrator without hard clipping, or regularizing against a wider
+training range).
+Source: `figdata13/deep/review/posthoc_calibration.{log,json}`,
+`figdata13/deep/review/posthoc_calibration_auc_change_explained.md`.
+
+## Step 7 review round: CLOSED
+
+All 7 original review items (leakage, fair LORO comparison, FP wording, GRU evasion sanity
+check, evasion reporting methodology, 3-seed robustness, commit-count fix) plus 6 follow-ups
+(pooled LORO, group-ID fix, monotone worst-case + masking checks, bootstrap CI/Holm
+correction, paper-wide bug audit, post-hoc calibration) are closed as of this commit. All
+numbers in this file come from a script run in this session with raw logs under
+`figdata13/deep/` and `figdata13/deep/review/`; every negative/unstable finding (CNN's
+statistically-indistinguishable-from-XGBoost LORO performance, the seed-42-only GRU
+evasion-robustness finding, the 3-seed instability, the val-split bug) is kept, not
+smoothed over. **Repository remains unpushed pending the user's review**, per the standing
+instruction for this round.
+
+source: figdata13/deep/{cnn,gru,lstm}{,_seed1,_seed7}_results.json,
+figdata13/deep/{cnn,gru,lstm}{,_seed1,_seed7}.log,
+figdata13/deep/review/{leakage_check,fair_loro_compare,pooled_loro,gru_pgd_check,
+gradient_masking_check,budget_sweep_fine,audit_val_split,posthoc_calibration}.{log,json},
+figdata13/deep/review/{paper_numbers_audit,seed42_val_split_check}.md
