@@ -75,17 +75,29 @@ def reconstruct_gru():
     is_val_w = np.isin(gtr_w, list(val_recs))
     Xc, yc = Xtr_w[~is_val_w], ytr_w[~is_val_w]
     Xv, yv = Xtr_w[is_val_w], ytr_w[is_val_w]
+    log(f"val-split audit (review follow-up): val windows={len(Xv)} (val recs n={len(val_recs)}, "
+        f"gtr_w uses BARE ids here, matching bare val_recs -- NOT the prefixed convention used "
+        f"in deep_models.py main(), so this script is NOT subject to that bug by construction)")
+    if len(Xv) == 0 or (yv == 0).sum() == 0:
+        raise RuntimeError(f"val split produced {len(Xv)} windows ({(yv==0).sum()} benign) -- "
+                            f"cannot compute a real threshold; refusing the silent 0.5 fallback")
     det, aborted, _ = dm.fit_torch("gru", Xc, yc, hidden=hidden, epochs=15, tag="reconstruct",
                                     ram_guard=True)
     pv_benign = det.proba(Xv)[yv == 0]
     thr5 = e2.threshold_at_fp(pv_benign, 0.05)
+    realised_val_fp = float((pv_benign >= thr5).mean())
+    log(f"threshold audit: thr5={thr5} | val benign windows n={len(pv_benign)} | "
+        f"realised val FP rate at thr5={realised_val_fp:.4f} (target 0.05)")
     p_ho = det.proba(Xho_w)
     from sklearn.metrics import roc_auc_score
     recon_auc = float(roc_auc_score(yho_w, p_ho)) if len(set(yho_w)) > 1 else None
     stored_auc = stored["heldout_auc"]
     match = (recon_auc is not None and abs(recon_auc - stored_auc) < 1e-3)
     log(f"determinism check: reconstructed held-out AUC={recon_auc} vs stored={stored_auc} "
-        f"-> {'MATCH' if match else 'MISMATCH -- results below are NOT validated against the original run'}")
+        f"-> {'MATCH' if match else 'MISMATCH -- results below are NOT validated against the original run'} "
+        f"(NOTE: this AUC check is threshold-independent and would NOT have caught the thr=0.5 "
+        f"fallback bug found in the seed=1/7 runs -- the val-split audit line above is what rules "
+        f"it out here)")
     return det, thr5, Xho_w, yho_w, aho_w, match
 
 

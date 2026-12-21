@@ -178,6 +178,15 @@ def main():
     val_recs = set(train.loc[val_m, "recording"])
     is_val_w = np.isin(gtr_w, list(val_recs))
     Xc, yc = Xtr_w[~is_val_w], ytr_w[~is_val_w]
+    Xv_cnn, yv_cnn = Xtr_w[is_val_w], ytr_w[is_val_w]
+    log(f"val-split audit (review follow-up): val windows={len(Xv_cnn)} (val recs n={len(val_recs)}, "
+        f"gtr_w uses BARE ids here, matching bare val_recs -- NOT the prefixed convention used "
+        f"in deep_models.py main(), so this script is NOT subject to that bug by construction). "
+        f"NOTE: this CNN reconstruction never computes its own calibrated threshold -- the "
+        f"transfer attack below uses the GRU's thr5 as a proxy cutoff on CNN's probability scale "
+        f"('CNN's score dropped below thr5'), which is a known simplification, not a genuine "
+        f"CNN-calibrated threshold; it only needs CNN's score to decrease, not to cross a "
+        f"CNN-specific operating point.")
     det_cnn, aborted_cnn, _ = dm.fit_torch("cnn", Xc, yc, hidden=hidden_cnn, epochs=15,
                                             tag="reconstruct-cnn", ram_guard=True)
     from sklearn.metrics import roc_auc_score
@@ -185,7 +194,9 @@ def main():
     recon_auc_cnn = float(roc_auc_score(yho, p_ho_cnn)) if len(set(yho)) > 1 else None
     match_cnn = recon_auc_cnn is not None and abs(recon_auc_cnn - stored_cnn["heldout_auc"]) < 1e-3
     log(f"CNN determinism check: reconstructed={recon_auc_cnn} vs stored={stored_cnn['heldout_auc']} "
-        f"-> {'MATCH' if match_cnn else 'MISMATCH'}")
+        f"-> {'MATCH' if match_cnn else 'MISMATCH'} "
+        f"(NOTE: threshold-independent, would not have caught the thr=0.5 fallback bug; "
+        f"the val-split audit line above is what rules it out here)")
     results["cnn_determinism_match"] = match_cnn
 
     # ---------- 1. MONOTONE WORST CASE ----------

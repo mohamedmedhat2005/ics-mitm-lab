@@ -444,6 +444,15 @@ def main():
     Xc, yc = Xtr_w[~is_val_w], ytr_w[~is_val_w]
     Xv, yv = Xtr_w[is_val_w], ytr_w[is_val_w]
     log(f"core windows {len(Xc)} / val windows {len(Xv)} (val recs n={len(val_recs)})")
+    # review follow-up: no silent threshold fallback -- an empty/degenerate val split means
+    # the final fit trained on MORE windows than the protocol intends (core should be ~70% of
+    # train, not ~100%) AND there is no real benign distribution to calibrate a threshold from.
+    # Both held-out AUC (different training set) and the threshold (no fallback-to-0.5) must be
+    # refused in that case rather than silently producing numbers that look normal.
+    if len(Xv) == 0 or int((yv == 0).sum()) == 0:
+        raise RuntimeError(f"val split produced {len(Xv)} windows ({int((yv==0).sum())} benign) "
+                            f"out of {len(val_recs)} val recordings -- refusing to fit/calibrate "
+                            f"on a broken core/val split instead of silently falling back")
     det, aborted, reason = fit_torch(args.arch, Xc, yc, hidden=best["hidden"],
                                       epochs=args.final_epochs, tag="final")
     if aborted:
@@ -458,6 +467,9 @@ def main():
     auc_ho = auc_safe(yho_w, p_ho)
     log(f"held-out AUC: {auc_ho}")
     results["heldout_auc"] = auc_ho
+    results["val_split_audit"] = {"core_windows": int(len(Xc)), "val_windows": int(len(Xv)),
+                                   "val_recordings": int(len(val_recs)),
+                                   "val_benign_windows": int((yv == 0).sum())}
 
     ops = {}
     pred5 = None
@@ -470,7 +482,10 @@ def main():
         P, R, F, S = precision_recall_fscore_support(yho_w, pred, labels=[0, 1], zero_division=0)
         atk = yho_w == 1; ben = yho_w == 0
         k_atk = int(pred[atk].sum()); n_atk = int(atk.sum())
+        realised_val_fp = float((pv_benign >= thr).mean())
         rec = {"threshold": thr,
+               "val_benign_n": int(len(pv_benign)),
+               "realised_val_fp": realised_val_fp,
                "per_class": {"benign": {"precision": float(P[0]), "recall": float(R[0]),
                                         "f1": float(F[0]), "support": int(S[0])},
                             "attack": {"precision": float(P[1]), "recall": float(R[1]),
@@ -480,7 +495,8 @@ def main():
                "heldout_fp_rate": float(pred[ben].mean()),
                "per_attack_type_recall": per_type_recall(pred, yho_w, aho_w)}
         ops[f"fp{int(fp*100)}"] = rec
-        log(f"[FP target {int(fp*100)}%] thr={thr:.4f} attack_recall={rec['attack_recall']['rate']:.3f} "
+        log(f"[FP target {int(fp*100)}%] thr={thr:.4f} val_benign_n={len(pv_benign)} "
+            f"realised_val_fp={realised_val_fp:.4f} attack_recall={rec['attack_recall']['rate']:.3f} "
             f"CI{_ci(rec['attack_recall']['ci95'])} heldout_fp={rec['heldout_fp_rate']:.3f}")
         for at, d in rec["per_attack_type_recall"].items():
             r = f"{d['recall']:.3f}" if d["recall"] is not None else "NA"
