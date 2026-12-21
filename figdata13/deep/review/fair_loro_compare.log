@@ -1,0 +1,12 @@
+Phase 2.7 step 7 REVIEW item 2: fair LORO comparison (matched 50 folds)
+======================================================================
+two-class fold recording-id sets: cnn=50 gru=50 lstm=50 | common to all three: 50
+using 50 recordings common to all three deep models' LORO folds
+
+retraining XGBoost LORO matched to these recordings (window-aligned test rows)...
+XGBoost matched-fold AUC computed for 50/50 recordings
+
+XGBoost (matched, n=50): median=0.9495 IQR=[0.7806198387317932, 0.9888640073778834] mean=0.8518+/-0.1834
+cnn    (matched, n=50): median=0.9796 IQR=[0.3679648065259271, 0.9988168301459441] mean=0.7135+/-0.3752 | Wilcoxon XGBoost vs cnn: W=435.0 p=1.17e-01
+gru    (matched, n=50): median=0.0714 IQR=[0.008459223777941538, 0.9629130966952264] mean=0.4156+/-0.4529 | Wilcoxon XGBoost vs gru: W=61.0 p=6.47e-08
+lstm   (matched, n=50): median=0.8371 IQR=[0.11913919413919413, 0.9938242651657286] mean=0.6390+/-0.4045 | Wilcoxon XGBoost vs lstm: W=295.0 p=2.65e-03

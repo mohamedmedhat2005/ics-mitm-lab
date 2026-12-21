@@ -1,0 +1,106 @@
+{
+  "n_folds": 50,
+  "recordings": [
+    "attack_hb_perfect_1",
+    "attack_hb_perfect_10",
+    "attack_hb_perfect_2",
+    "attack_hb_perfect_3",
+    "attack_hb_perfect_4",
+    "attack_hb_perfect_5",
+    "attack_hb_perfect_6",
+    "attack_hb_perfect_7",
+    "attack_hb_perfect_8",
+    "attack_hb_perfect_9",
+    "attack_low_slow_1",
+    "attack_low_slow_10",
+    "attack_low_slow_2",
+    "attack_low_slow_3",
+    "attack_low_slow_4",
+    "attack_low_slow_5",
+    "attack_low_slow_6",
+    "attack_low_slow_7",
+    "attack_low_slow_8",
+    "attack_low_slow_9",
+    "attack_multi_reg_1",
+    "attack_multi_reg_10",
+    "attack_multi_reg_2",
+    "attack_multi_reg_3",
+    "attack_multi_reg_4",
+    "attack_multi_reg_5",
+    "attack_multi_reg_6",
+    "attack_multi_reg_7",
+    "attack_multi_reg_8",
+    "attack_multi_reg_9",
+    "attack_noise_match_1",
+    "attack_noise_match_10",
+    "attack_noise_match_2",
+    "attack_noise_match_3",
+    "attack_noise_match_4",
+    "attack_noise_match_5",
+    "attack_noise_match_6",
+    "attack_noise_match_7",
+    "attack_noise_match_8",
+    "attack_noise_match_9",
+    "attack_poll_sync_1",
+    "attack_poll_sync_10",
+    "attack_poll_sync_2",
+    "attack_poll_sync_3",
+    "attack_poll_sync_4",
+    "attack_poll_sync_5",
+    "attack_poll_sync_6",
+    "attack_poll_sync_7",
+    "attack_poll_sync_8",
+    "attack_poll_sync_9"
+  ],
+  "xgboost": {
+    "median": 0.9494922554133081,
+    "iqr": [
+      0.7806198387317932,
+      0.9888640073778834
+    ],
+    "mean": 0.8518142623215746,
+    "sd": 0.18340768745746933
+  },
+  "cnn": {
+    "median": 0.9796407028586414,
+    "iqr": [
+      0.3679648065259271,
+      0.9988168301459441
+    ],
+    "mean": 0.7134762174936087,
+    "sd": 0.3751845206044126
+  },
+  "wilcoxon_xgboost_vs_cnn": {
+    "statistic": 435.0,
+    "p_value": 0.11658937084041285,
+    "n_pairs": 50
+  },
+  "gru": {
+    "median": 0.07140211640211641,
+    "iqr": [
+      0.008459223777941538,
+      0.9629130966952264
+    ],
+    "mean": 0.41560839538280925,
+    "sd": 0.45293269263493463
+  },
+  "wilcoxon_xgboost_vs_gru": {
+    "statistic": 61.0,
+    "p_value": 6.473637765071737e-08,
+    "n_pairs": 50
+  },
+  "lstm": {
+    "median": 0.8371352855366673,
+    "iqr": [
+      0.11913919413919413,
+      0.9938242651657286
+    ],
+    "mean": 0.6389804670600318,
+    "sd": 0.40452340641739665
+  },
+  "wilcoxon_xgboost_vs_lstm": {
+    "statistic": 295.0,
+    "p_value": 0.0026543443862279393,
+    "n_pairs": 50
+  }
+}
