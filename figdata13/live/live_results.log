@@ -1,0 +1,29 @@
+Phase 2.7 step 3: LIVE real-time cross-channel + ML evaluation
+======================================================================
+attack trials: 30  benign trials: 10  impairment trials: 5
+
+ATTACK PHASE (n=30):
+  cross-channel detection: 30/30 = 1.000  CP95% [0.884, 1.000]
+  live XGBoost detection: 0/30 = 0.000  CP95% [0.000, 0.116]
+  interlock trip: 30/30 = 1.000  CP95% [0.884, 1.000]
+  mean peak level (cm): 95.6  max: 97.0
+  cross-channel latency (s): n=30 median=3.00 P95=5.00 P99=22.75 max=30.00
+  ML latency (s): NOT OBSERVED in any attack trial (n=0)
+  interlock trip latency (s): n=30 median=10.50 P95=12.00 P99=29.04 max=36.00
+
+BENIGN PHASE (n=10):
+  cross-channel false alarms: 0/10 = 0.000  CP95% [0.000, 0.308]
+  ML false alarms: 0/10 = 0.000  CP95% [0.000, 0.308]
+
+IMPAIRMENT (netem 30ms/10ms/2%loss) PHASE (n=5):
+  cross-channel false alarms: 0/5 = 0.000  CP95% [0.000, 0.522]
+  ML false alarms: 0/5 = 0.000  CP95% [0.000, 0.522]
+
+LIVE DETECTOR RESOURCE USAGE (all trials, n=45):
+  CPU%% max per trial: mean 276.7 max 374.0
+  RSS MB max per trial: mean 214 max 214
+  ticks per trial: mean 45.0 min 45 (expected ~45 at 1Hz/45s -- lower means missed reads, a negative result to flag)
+  read-timing skew (median |truth_read - operator_sample| per trial, s): mean 0.322 max 0.563
+
+
+source: figdata13/live/live_metrics.csv, figdata13/live/summary_*.json, figdata13/live/ticks_*.csv

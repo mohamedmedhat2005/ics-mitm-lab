@@ -1,0 +1,16 @@
+[08:24:55] [ok] independent interlock verified
+[08:24:56] === ATTACK phase: 1 trials ===
+[08:24:56] ATTACK 1/1
+[live atk_1] xc_lat=36.0 xgb_lat=None trip=36.0 cpu_max=2.9 rss_max=214MB ticks=7
+atk_1,attack,64,95,36.0,36.0,None,2.9,214.0,7,3.956
+[08:26:13] === BENIGN phase: 1 trials (no attacker) ===
+[08:26:13] BENIGN 1/1
+[live ben_1] xc_lat=None xgb_lat=None trip=None cpu_max=2.1 rss_max=214MB ticks=2
+ben_1,benign,67,83,None,None,None,2.1,214.0,2,1.762
+[08:27:23] === IMPAIRMENT phase: 1 trials (benign + netem 30ms/10ms/2% loss) ===
+[08:27:23] IMPAIR 1/1
+[08:27:27]   netem applied
+[live imp_1] xc_lat=None xgb_lat=None trip=None cpu_max=3.0 rss_max=214MB ticks=2
+imp_1,impair,65,67,None,None,None,3.0,214.0,2,1.693
+[08:28:33] === live campaign done -> figdata13/live_smoke ===
+[08:28:45] cleanup done

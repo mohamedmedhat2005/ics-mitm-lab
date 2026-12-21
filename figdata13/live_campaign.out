@@ -1,0 +1,146 @@
+[08:36:54] [ok] independent interlock verified
+[08:36:54] === ATTACK phase: 30 trials ===
+[08:36:54] ATTACK 1/30
+[live atk_1] xc_lat=4.0 xgb_lat=None trip=8.0 cpu_max=310.8 rss_max=214MB ticks=45
+atk_1,attack,79,95,8.0,4.0,None,310.8,214.0,45,0.397
+[08:38:04] ATTACK 2/30
+[live atk_2] xc_lat=3.0 xgb_lat=None trip=9.0 cpu_max=268.6 rss_max=214MB ticks=45
+atk_2,attack,77,96,9.0,3.0,None,268.6,214.0,45,0.342
+[08:39:13] ATTACK 3/30
+[live atk_3] xc_lat=4.0 xgb_lat=None trip=12.0 cpu_max=301.2 rss_max=214MB ticks=45
+atk_3,attack,64,97,12.0,4.0,None,301.2,214.0,45,0.375
+[08:40:23] ATTACK 4/30
+[live atk_4] xc_lat=3.0 xgb_lat=None trip=9.0 cpu_max=266.3 rss_max=214MB ticks=45
+atk_4,attack,75,95,9.0,3.0,None,266.3,214.0,45,0.365
+[08:41:33] ATTACK 5/30
+[live atk_5] xc_lat=2.0 xgb_lat=None trip=10.0 cpu_max=314.3 rss_max=214MB ticks=45
+atk_5,attack,74,95,10.0,2.0,None,314.3,214.0,45,0.563
+[08:42:45] ATTACK 6/30
+[live atk_6] xc_lat=3.0 xgb_lat=None trip=11.0 cpu_max=306.7 rss_max=214MB ticks=45
+atk_6,attack,63,95,11.0,3.0,None,306.7,214.0,45,0.325
+[08:43:56] ATTACK 7/30
+[live atk_7] xc_lat=3.0 xgb_lat=None trip=11.0 cpu_max=290.2 rss_max=214MB ticks=45
+atk_7,attack,63,96,11.0,3.0,None,290.2,214.0,45,0.337
+[08:45:07] ATTACK 8/30
+[live atk_8] xc_lat=4.0 xgb_lat=None trip=10.0 cpu_max=313.3 rss_max=214MB ticks=45
+atk_8,attack,73,95,10.0,4.0,None,313.3,214.0,45,0.331
+[08:46:17] ATTACK 9/30
+[live atk_9] xc_lat=4.0 xgb_lat=None trip=12.0 cpu_max=281.0 rss_max=214MB ticks=45
+atk_9,attack,67,96,12.0,4.0,None,281.0,214.0,45,0.363
+[08:47:28] ATTACK 10/30
+[live atk_10] xc_lat=3.0 xgb_lat=None trip=10.0 cpu_max=297.4 rss_max=214MB ticks=45
+atk_10,attack,68,96,10.0,3.0,None,297.4,214.0,45,0.397
+[08:48:38] ATTACK 11/30
+[live atk_11] xc_lat=5.0 xgb_lat=None trip=12.0 cpu_max=287.3 rss_max=214MB ticks=45
+atk_11,attack,66,96,12.0,5.0,None,287.3,214.0,45,0.346
+[08:49:48] ATTACK 12/30
+[live atk_12] xc_lat=4.0 xgb_lat=None trip=8.0 cpu_max=250.5 rss_max=214MB ticks=45
+atk_12,attack,80,96,8.0,4.0,None,250.5,214.0,45,0.372
+[08:50:58] ATTACK 13/30
+[live atk_13] xc_lat=3.0 xgb_lat=None trip=11.0 cpu_max=293.8 rss_max=214MB ticks=45
+atk_13,attack,68,95,11.0,3.0,None,293.8,214.0,45,0.305
+[08:52:08] ATTACK 14/30
+[live atk_14] xc_lat=4.0 xgb_lat=None trip=11.0 cpu_max=328.5 rss_max=214MB ticks=45
+atk_14,attack,72,96,11.0,4.0,None,328.5,214.0,45,0.37
+[08:53:18] ATTACK 15/30
+[live atk_15] xc_lat=3.0 xgb_lat=None trip=7.0 cpu_max=296.0 rss_max=214MB ticks=45
+atk_15,attack,80,95,7.0,3.0,None,296.0,214.0,45,0.324
+[08:54:28] ATTACK 16/30
+[live atk_16] xc_lat=3.0 xgb_lat=None trip=10.0 cpu_max=308.4 rss_max=214MB ticks=45
+atk_16,attack,74,96,10.0,3.0,None,308.4,214.0,45,0.285
+[08:55:38] ATTACK 17/30
+[live atk_17] xc_lat=4.0 xgb_lat=None trip=12.0 cpu_max=333.6 rss_max=214MB ticks=45
+atk_17,attack,70,96,12.0,4.0,None,333.6,214.0,45,0.383
+[08:56:47] ATTACK 18/30
+[live atk_18] xc_lat=5.0 xgb_lat=None trip=10.0 cpu_max=337.7 rss_max=214MB ticks=45
+atk_18,attack,63,95,10.0,5.0,None,337.7,214.0,45,0.271
+[08:57:57] ATTACK 19/30
+[live atk_19] xc_lat=3.0 xgb_lat=None trip=11.0 cpu_max=315.1 rss_max=214MB ticks=45
+atk_19,attack,61,95,11.0,3.0,None,315.1,214.0,45,0.259
+[08:59:07] ATTACK 20/30
+[live atk_20] xc_lat=5.0 xgb_lat=None trip=11.0 cpu_max=329.3 rss_max=214MB ticks=45
+atk_20,attack,76,96,11.0,5.0,None,329.3,214.0,45,0.288
+[09:00:16] ATTACK 21/30
+[live atk_21] xc_lat=4.0 xgb_lat=None trip=10.0 cpu_max=332.6 rss_max=214MB ticks=45
+atk_21,attack,65,95,10.0,4.0,None,332.6,214.0,45,0.342
+[09:01:26] ATTACK 22/30
+[live atk_22] xc_lat=5.0 xgb_lat=None trip=12.0 cpu_max=308.4 rss_max=214MB ticks=45
+atk_22,attack,61,96,12.0,5.0,None,308.4,214.0,45,0.329
+[09:02:35] ATTACK 23/30
+[live atk_23] xc_lat=3.0 xgb_lat=None trip=9.0 cpu_max=342.7 rss_max=214MB ticks=45
+atk_23,attack,67,95,9.0,3.0,None,342.7,214.0,45,0.299
+[09:03:45] ATTACK 24/30
+[live atk_24] xc_lat=3.0 xgb_lat=None trip=10.0 cpu_max=303.6 rss_max=214MB ticks=45
+atk_24,attack,69,95,10.0,3.0,None,303.6,214.0,45,0.308
+[09:04:54] ATTACK 25/30
+[live atk_25] xc_lat=2.0 xgb_lat=None trip=11.0 cpu_max=250.9 rss_max=214MB ticks=45
+atk_25,attack,75,97,11.0,2.0,None,250.9,214.0,45,0.285
+[09:06:04] ATTACK 26/30
+[live atk_26] xc_lat=3.0 xgb_lat=None trip=7.0 cpu_max=329.0 rss_max=214MB ticks=45
+atk_26,attack,80,96,7.0,3.0,None,329.0,214.0,45,0.359
+[09:07:14] ATTACK 27/30
+[live atk_27] xc_lat=3.0 xgb_lat=None trip=12.0 cpu_max=314.7 rss_max=214MB ticks=45
+atk_27,attack,70,95,12.0,3.0,None,314.7,214.0,45,0.295
+[09:08:23] ATTACK 28/30
+[live atk_28] xc_lat=5.0 xgb_lat=None trip=11.0 cpu_max=313.0 rss_max=214MB ticks=45
+atk_28,attack,67,96,11.0,5.0,None,313.0,214.0,45,0.26
+[09:09:33] ATTACK 29/30
+[live atk_29] xc_lat=3.0 xgb_lat=None trip=9.0 cpu_max=211.4 rss_max=214MB ticks=45
+atk_29,attack,61,95,9.0,3.0,None,211.4,214.0,45,0.282
+[09:10:43] ATTACK 30/30
+[live atk_30] xc_lat=30.0 xgb_lat=None trip=36.0 cpu_max=306.5 rss_max=214MB ticks=45
+atk_30,attack,75,96,36.0,30.0,None,306.5,214.0,45,0.317
+[09:11:52] === BENIGN phase: 10 trials (no attacker) ===
+[09:11:52] BENIGN 1/10
+[live ben_1] xc_lat=None xgb_lat=None trip=None cpu_max=366.3 rss_max=214MB ticks=45
+ben_1,benign,77,79,None,None,None,366.3,214.0,45,0.236
+[09:13:01] BENIGN 2/10
+[live ben_2] xc_lat=None xgb_lat=None trip=None cpu_max=267.0 rss_max=214MB ticks=45
+ben_2,benign,82,84,None,None,None,267.0,214.0,45,0.214
+[09:14:11] BENIGN 3/10
+[live ben_3] xc_lat=None xgb_lat=None trip=None cpu_max=296.0 rss_max=214MB ticks=45
+ben_3,benign,60,79,None,None,None,296.0,214.0,45,0.254
+[09:15:20] BENIGN 4/10
+[live ben_4] xc_lat=None xgb_lat=None trip=None cpu_max=374.0 rss_max=214MB ticks=45
+ben_4,benign,58,60,None,None,None,374.0,214.0,45,0.204
+[09:16:30] BENIGN 5/10
+[live ben_5] xc_lat=None xgb_lat=None trip=None cpu_max=296.7 rss_max=214MB ticks=45
+ben_5,benign,80,81,None,None,None,296.7,214.0,45,0.277
+[09:17:40] BENIGN 6/10
+[live ben_6] xc_lat=None xgb_lat=None trip=None cpu_max=271.0 rss_max=214MB ticks=45
+ben_6,benign,75,77,None,None,None,271.0,214.0,45,0.303
+[09:18:49] BENIGN 7/10
+[live ben_7] xc_lat=None xgb_lat=None trip=None cpu_max=321.0 rss_max=214MB ticks=45
+ben_7,benign,56,72,None,None,None,321.0,214.0,45,0.278
+[09:19:59] BENIGN 8/10
+[live ben_8] xc_lat=None xgb_lat=None trip=None cpu_max=329.0 rss_max=214MB ticks=45
+ben_8,benign,56,58,None,None,None,329.0,214.0,45,0.377
+[09:21:08] BENIGN 9/10
+[live ben_9] xc_lat=None xgb_lat=None trip=None cpu_max=200.0 rss_max=214MB ticks=45
+ben_9,benign,61,63,None,None,None,200.0,214.0,45,0.384
+[09:22:18] BENIGN 10/10
+[live ben_10] xc_lat=None xgb_lat=None trip=None cpu_max=326.2 rss_max=214MB ticks=45
+ben_10,benign,57,59,None,None,None,326.2,214.0,45,0.278
+[09:23:27] === IMPAIRMENT phase: 5 trials (benign + netem 30ms/10ms/2% loss) ===
+[09:23:27] IMPAIR 1/5
+[09:23:31]   netem applied
+[live imp_1] xc_lat=None xgb_lat=None trip=None cpu_max=65.4 rss_max=214MB ticks=45
+imp_1,impair,65,67,None,None,None,65.4,214.0,45,0.3
+[09:24:37] IMPAIR 2/5
+[09:24:41]   netem applied
+[live imp_2] xc_lat=None xgb_lat=None trip=None cpu_max=49.9 rss_max=214MB ticks=45
+imp_2,impair,63,65,None,None,None,49.9,214.0,45,0.372
+[09:25:47] IMPAIR 3/5
+[09:25:51]   netem applied
+[live imp_3] xc_lat=None xgb_lat=None trip=None cpu_max=93.2 rss_max=214MB ticks=45
+imp_3,impair,74,76,None,None,None,93.2,214.0,45,0.284
+[09:26:56] IMPAIR 4/5
+[09:27:00]   netem applied
+[live imp_4] xc_lat=None xgb_lat=None trip=None cpu_max=28.0 rss_max=214MB ticks=45
+imp_4,impair,75,77,None,None,None,28.0,214.0,45,0.376
+[09:28:06] IMPAIR 5/5
+[09:28:10]   netem applied
+[live imp_5] xc_lat=None xgb_lat=None trip=None cpu_max=124.6 rss_max=214MB ticks=45
+imp_5,impair,57,72,None,None,None,124.6,214.0,45,0.298
+[09:29:16] === live campaign done -> figdata13/live ===
+[09:29:27] cleanup done
