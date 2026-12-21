@@ -12,7 +12,8 @@ the isotonic-calibrated XGBoost). Keep ALL negatives.
 | LORO AUC (n=50/109 two-class folds) | 0.85 ± 0.18 | 0.713 ± 0.375 | 0.416 ± 0.453 | 0.639 ± 0.405 |
 | Held-out AUC | ~0.94 | **0.949** | 0.909 | 0.931 |
 | Recall @ 5% FP (held-out) | ~0.55-0.65 (RF 0.647 best) | 0.319 | 0.387 | **0.393** |
-| Held-out FP @ "5%" target | 0.050 (calibrated) | 0.0003 | 0.065 | 0.044 |
+| Held-out FP @ "1%" target (k/n, CP95%) | 22/3438=0.0064 [0.0040,0.0097] | 0/3042=0.0000 [0.0000,0.0012] | 74/3042=0.0243 [0.0191,0.0304] | 73/3042=0.0240 [0.0189,0.0301] |
+| Held-out FP @ "5%" target (k/n, CP95%) | 152/3438=0.0442 [0.0376,0.0516] | 1/3042=0.0003 [0.0000,0.0018] | 199/3042=0.0654 [0.0569,0.0748] | 133/3042=0.0437 [0.0367,0.0516] |
 | hb_perfect recall @5%FP | 0.36 (XGB, cf. earlier round) | 0/392=0.000 | 0/392=0.000 | 0/392=0.000 |
 | multi_reg recall @5%FP | n/a (not separately reported before) | 0/373=0.000 | 0/373=0.000 | **139/373=0.373** |
 | Evasion recall (Part-A, same attack) | 0.000 (fully evaded) | **0.000** | **0.250** (469/1875) | **0.000** |
@@ -26,9 +27,23 @@ the isotonic-calibrated XGBoost). Keep ALL negatives.
    XGBoost (sd 0.18). GRU's LORO AUC (0.416) is close to random; some individual
    leave-one-out folds are presumably near-degenerate for a freshly-initialized small net
    trained for only 8 epochs on ~108 recordings' worth of windows.
-3. **FP-rate calibration miss on held-out for GRU/LSTM** (observed FP overshoots the "5%"
-   target by up to 1.5x for GRU) because no isotonic/sigmoid calibration layer was applied
-   to the deep models' raw sigmoid outputs -- a real, reportable limitation, not hidden.
+3. **FP-rate THRESHOLD DRIFT between val and held-out, for every model, in BOTH directions**
+   (CORRECTED wording -- an earlier version of this check-in wrongly attributed this to a
+   "missing calibration layer"; that is not the mechanism: calibration, whether isotonic or
+   sigmoid, is a MONOTONIC transform, so a quantile-based threshold selects the identical set
+   of held-out rows whether it is set on raw or calibrated scores -- calibration cannot change
+   where a quantile falls. The real cause is that each model's benign-score DISTRIBUTION shifts
+   differently between the VAL split, used to pick the threshold, and the HELD-OUT split,
+   different recordings entirely):
+   - XGBoost @5%: observed 4.42% [3.76,5.16] -- CI contains the 5% target, drift is small.
+   - LSTM @5%: observed 4.37% [3.67,5.16] -- CI contains the 5% target, drift is small.
+   - GRU @5%: observed **6.54% [5.69,7.48]** -- CI EXCLUDES the 5% target, a real and sizeable
+     liberal drift (more false alarms than intended).
+   - CNN @5%: observed **0.03% [0.00,0.18]** -- CI excludes the 5% target on the OTHER side
+     (far too conservative; CNN's val-quantile threshold barely ever fires on held-out benign
+     windows, which also helps explain its low attack recall at the same nominal "5%" point).
+   This is reported as a genuine held-out/validation generalization-gap effect per model, not
+   as a calibration defect to be fixed by adding a calibration layer.
 4. **Evasion**: CNN and LSTM are FULLY evaded (0/1875), same as XGBoost, by the identical
    16-knob physically-bounded perturbation (median 2 knobs). GRU is the one exception:
    469/1875 (25%) of attack windows STILL triggered an alarm under evasion, concentrated in
