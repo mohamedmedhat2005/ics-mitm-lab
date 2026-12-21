@@ -45,7 +45,59 @@
     "auc_sd": 0.40452340641739665,
     "f1_mean": 0.399038234543294,
     "f1_sd": 0.44246796107135533,
-    "n_aborted_folds": 0
+    "n_aborted_folds": 0,
+    "per_fold_auc": {
+      "attack_hb_perfect_1": 0.5786363636363636,
+      "attack_hb_perfect_10": 0.08286882199925678,
+      "attack_hb_perfect_2": 0.022500000000000003,
+      "attack_hb_perfect_3": 0.04384384384384384,
+      "attack_hb_perfect_4": 0.014718614718614718,
+      "attack_hb_perfect_5": 0.007164404223227752,
+      "attack_hb_perfect_6": 0.0024213075060532684,
+      "attack_hb_perfect_7": 0.005263157894736842,
+      "attack_hb_perfect_8": 0.061111111111111116,
+      "attack_hb_perfect_9": 0.012592592592592593,
+      "attack_low_slow_1": 0.5692640692640693,
+      "attack_low_slow_10": 1.0,
+      "attack_low_slow_2": 1.0,
+      "attack_low_slow_3": 0.99921875,
+      "attack_low_slow_4": 1.0,
+      "attack_low_slow_5": 0.9992808342322905,
+      "attack_low_slow_6": 1.0,
+      "attack_low_slow_7": 0.9995114802149487,
+      "attack_low_slow_8": 0.9986486486486487,
+      "attack_low_slow_9": 1.0,
+      "attack_multi_reg_1": 0.6530825496342737,
+      "attack_multi_reg_10": 0.04011579818031431,
+      "attack_multi_reg_2": 0.9742351046698874,
+      "attack_multi_reg_3": 0.7257575757575758,
+      "attack_multi_reg_4": 0.0,
+      "attack_multi_reg_5": 0.2279503105590062,
+      "attack_multi_reg_6": 0.0019607843137254906,
+      "attack_multi_reg_7": 0.7426900584795322,
+      "attack_multi_reg_8": 0.8422459893048129,
+      "attack_multi_reg_9": 0.25970149253731345,
+      "attack_noise_match_1": 0.9982456140350877,
+      "attack_noise_match_10": 0.982252141982864,
+      "attack_noise_match_2": 0.9985795454545454,
+      "attack_noise_match_3": 0.9572081429164936,
+      "attack_noise_match_4": 0.9935897435897435,
+      "attack_noise_match_5": 0.9966261808367071,
+      "attack_noise_match_6": 0.9770967741935483,
+      "attack_noise_match_7": 0.9939024390243903,
+      "attack_noise_match_8": 0.9922619047619048,
+      "attack_noise_match_9": 0.9464882943143813,
+      "attack_poll_sync_1": 0.004340277777777778,
+      "attack_poll_sync_10": 0.8320245817685217,
+      "attack_poll_sync_2": 0.9812271062271062,
+      "attack_poll_sync_3": 0.9148301193755739,
+      "attack_poll_sync_4": 0.7904761904761904,
+      "attack_poll_sync_5": 0.7042648709315377,
+      "attack_poll_sync_6": 0.8481012658227848,
+      "attack_poll_sync_7": 0.8590441621294616,
+      "attack_poll_sync_8": 0.5235017626321974,
+      "attack_poll_sync_9": 0.7901785714285714
+    }
   },
   "heldout_auc": 0.9305814595660749,
   "operating_points": {
@@ -199,65 +251,71 @@
     }
   },
   "evasion": {
-    "attack_recall": {
+    "attack_recall_among_baseline_detected": {
       "k": 0,
-      "n": 1875,
+      "n": 736,
       "rate": 0.0,
       "ci95": [
         0.0,
-        0.0019654683080447244
+        0.004999525038779869
       ]
     },
     "per_type": {
       "low_slow": {
         "k": 0,
-        "n": 355,
+        "n": 281,
         "recall": 0.0,
         "ci95": [
           0.0,
-          0.010337407627642929
+          0.013041892662910644
         ]
       },
       "noise_match": {
         "k": 0,
-        "n": 364,
+        "n": 270,
         "recall": 0.0,
         "ci95": [
           0.0,
-          0.010083105389156894
+          0.01356960792115841
         ]
       },
       "poll_sync": {
         "k": 0,
-        "n": 391,
+        "n": 46,
         "recall": 0.0,
         "ci95": [
           0.0,
-          0.009390109284315641
+          0.0770618270519007
         ]
       },
       "multi_reg": {
         "k": 0,
-        "n": 373,
+        "n": 139,
         "recall": 0.0,
         "ci95": [
           0.0,
-          0.009841014417672642
+          0.026189644434205576
         ]
       },
       "hb_perfect": {
         "k": 0,
-        "n": 392,
-        "recall": 0.0,
+        "n": 0,
+        "recall": null,
         "ci95": [
-          0.0,
-          0.009366267457709746
-        ]
+          NaN,
+          NaN
+        ],
+        "note": "0 baseline detections -- evasion undefined, not 0.000"
       }
     },
+    "zero_baseline_detection_types": [
+      "hb_perfect"
+    ],
     "knobs_to_evade_median": 2.0,
-    "evaluated_rows": 1875,
-    "capped": false
+    "evaluated_rows": 736,
+    "capped": false,
+    "total_attack_windows": 1875,
+    "total_baseline_detected": 736
   },
-  "avail_ram_mb_end": 11968.958464
+  "avail_ram_mb_end": 11969.015808
 }
