@@ -1,0 +1,18 @@
+Phase 2.7 step 7 REVIEW: pooled LORO AUC vs mean-per-fold AUC vs held-out AUC
+======================================================================
+
+--- cnn (hidden=32) ---
+  pooled LORO AUC: 0.9245 (n=11636) | mean-per-fold AUC (recomputed): 0.7135+/-0.3752 (stored: 0.7135) | held-out AUC: 0.9485
+  held-out minus pooled-LORO gap: +0.0240 | held-out minus mean-per-fold-LORO gap: +0.2350
+
+--- gru (hidden=16) ---
+  pooled LORO AUC: 0.8896 (n=11636) | mean-per-fold AUC (recomputed): 0.4156+/-0.4529 (stored: 0.4156) | held-out AUC: 0.9090
+  held-out minus pooled-LORO gap: +0.0195 | held-out minus mean-per-fold-LORO gap: +0.4934
+
+--- lstm (hidden=32) ---
+  pooled LORO AUC: 0.8957 (n=11636) | mean-per-fold AUC (recomputed): 0.6390+/-0.4045 (stored: 0.6390) | held-out AUC: 0.9306
+  held-out minus pooled-LORO gap: +0.0348 | held-out minus mean-per-fold-LORO gap: +0.2916
+
+--- XGBoost (window-aligned LORO, all 109 recordings) ---
+  pooled LORO AUC: 0.9364 (n=11636) | mean-per-fold AUC: 0.8518+/-0.1834 (n_two_class_folds=50)
+  (for reference, the ORIGINAL un-windowed row-level XGBoost LORO from figdata12/models2/results2.json was 0.85+/-0.18 on 50/109 two-class folds)
