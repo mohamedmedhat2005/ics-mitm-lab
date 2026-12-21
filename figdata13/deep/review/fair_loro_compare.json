@@ -73,7 +73,12 @@
   "wilcoxon_xgboost_vs_cnn": {
     "statistic": 435.0,
     "p_value": 0.11658937084041285,
-    "n_pairs": 50
+    "n_pairs": 50,
+    "median_diff_xgb_minus_dl": 0.0,
+    "median_diff_ci95": [
+      -0.010388513513513498,
+      0.10914644029336684
+    ]
   },
   "gru": {
     "median": 0.07140211640211641,
@@ -87,7 +92,12 @@
   "wilcoxon_xgboost_vs_gru": {
     "statistic": 61.0,
     "p_value": 6.473637765071737e-08,
-    "n_pairs": 50
+    "n_pairs": 50,
+    "median_diff_xgb_minus_dl": 0.4715426437963994,
+    "median_diff_ci95": [
+      0.05975609756097555,
+      0.6900705052878966
+    ]
   },
   "lstm": {
     "median": 0.8371352855366673,
@@ -101,6 +111,16 @@
   "wilcoxon_xgboost_vs_lstm": {
     "statistic": 295.0,
     "p_value": 0.0026543443862279393,
-    "n_pairs": 50
+    "n_pairs": 50,
+    "median_diff_xgb_minus_dl": 0.02539372865459827,
+    "median_diff_ci95": [
+      -0.0001953124999999889,
+      0.1939620877590802
+    ]
+  },
+  "holm_adjusted_p": {
+    "gru": 1.9420913295215214e-07,
+    "lstm": 0.0053086887724558786,
+    "cnn": 0.11658937084041285
   }
 }

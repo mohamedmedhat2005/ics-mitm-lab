@@ -17,6 +17,35 @@ import os, sys, json, importlib.util
 import numpy as np
 from scipy.stats import wilcoxon
 
+SEED = 42
+
+
+def bootstrap_median_diff_ci(a, b, n_boot=10000, seed=SEED):
+    """Bootstrap 95% CI for the median of the paired difference (a - b), resampling pairs."""
+    rng = np.random.default_rng(seed)
+    a = np.asarray(a); b = np.asarray(b)
+    diff = a - b
+    n = len(diff)
+    boot_medians = np.empty(n_boot)
+    for i in range(n_boot):
+        idx = rng.integers(0, n, n)
+        boot_medians[i] = np.median(diff[idx])
+    lo, hi = np.percentile(boot_medians, [2.5, 97.5])
+    return {"median_diff": float(np.median(diff)), "ci95": [float(lo), float(hi)]}
+
+
+def holm_correction(pvals):
+    """Holm-Bonferroni step-down correction. pvals: dict name->p. Returns dict name->p_adj."""
+    items = sorted(pvals.items(), key=lambda kv: kv[1])
+    m = len(items)
+    adj = {}
+    running_max = 0.0
+    for i, (name, p) in enumerate(items):
+        val = min((m - i) * p, 1.0)
+        running_max = max(running_max, val)
+        adj[name] = running_max
+    return adj
+
 _here = os.path.dirname(__file__)
 def _load(mod, fn):
     s = importlib.util.spec_from_file_location(mod, os.path.join(_here, fn))
@@ -103,15 +132,28 @@ def main():
     log(f"\nXGBoost (matched, n={len(final_recs)}): median={results['xgboost']['median']:.4f} "
         f"IQR={results['xgboost']['iqr']} mean={results['xgboost']['mean']:.4f}+/-{results['xgboost']['sd']:.4f}")
 
+    raw_pvals = {}
     for arch in ("cnn", "gru", "lstm"):
         dl_vals = [dl_folds[arch][r] for r in final_recs]
         results[arch] = stats(dl_vals)
         stat, p = wilcoxon(xgb_vals, dl_vals, zero_method="wilcox")
+        raw_pvals[arch] = float(p)
+        boot = bootstrap_median_diff_ci(xgb_vals, dl_vals)
         results[f"wilcoxon_xgboost_vs_{arch}"] = {"statistic": float(stat), "p_value": float(p),
-                                                    "n_pairs": len(final_recs)}
+                                                    "n_pairs": len(final_recs),
+                                                    "median_diff_xgb_minus_dl": boot["median_diff"],
+                                                    "median_diff_ci95": boot["ci95"]}
         log(f"{arch:<6} (matched, n={len(final_recs)}): median={results[arch]['median']:.4f} "
             f"IQR={results[arch]['iqr']} mean={results[arch]['mean']:.4f}+/-{results[arch]['sd']:.4f} "
-            f"| Wilcoxon XGBoost vs {arch}: W={stat:.1f} p={p:.2e}")
+            f"| Wilcoxon XGBoost vs {arch}: W={stat:.1f} p={p:.2e} "
+            f"| median(XGBoost-{arch})={boot['median_diff']:.4f} CI95={boot['ci95']}")
+
+    adj = holm_correction(raw_pvals)
+    results["holm_adjusted_p"] = adj
+    log(f"\nHolm-Bonferroni correction across the 3 tests: {adj}")
+    for arch in ("cnn", "gru", "lstm"):
+        sig = "SIGNIFICANT" if adj[arch] < 0.05 else "not significant"
+        log(f"  {arch}: raw p={raw_pvals[arch]:.2e} -> Holm-adjusted p={adj[arch]:.2e} ({sig} at alpha=0.05)")
 
     json.dump(results, open(os.path.join(OUT, "fair_loro_compare.json"), "w"), indent=2)
     with open(os.path.join(OUT, "fair_loro_compare.log"), "w") as f:
