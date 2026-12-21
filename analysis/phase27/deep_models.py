@@ -66,8 +66,14 @@ def avail_mb():
 
 
 # ---------------------------------------------------------------- windows ----
-def make_windows(df, feats=FEAT, w=W):
+def make_windows(df, feats=FEAT, w=W, split_tag=None):
     """Per-recording consecutive windows, time-ordered, never crossing a recording boundary.
+    split_tag (e.g. "train"/"heldout"), if given, is prefixed onto every group id. This closes
+    a latent (never-triggered) risk flagged in the step-7 review: train and heldout recordings
+    can share a literal filename/recording-ID string (different content, two independent
+    collection runs each numbering their own reps from 1) -- harmless today because train and
+    heldout are always windowed in SEPARATE calls, but a future script that merged the frames
+    before a GroupKFold/LORO split would otherwise treat two DIFFERENT recordings as one group.
     Returns X (N,w,F) float32, y (N,), groups (N,) str, atypes (N,) str, n_recs_too_short."""
     Xs, ys, gs, ats = [], [], [], []
     too_short = 0
@@ -80,10 +86,11 @@ def make_windows(df, feats=FEAT, w=W):
         if n < w:
             too_short += 1
             continue
+        gid = f"{split_tag}_{rec}" if split_tag else rec
         for i in range(w - 1, n):
             Xs.append(vals[i - w + 1:i + 1])
             ys.append(labs[i])
-            gs.append(rec)
+            gs.append(gid)
             ats.append(at)
     X = np.stack(Xs).astype(np.float32)
     y = np.array(ys, dtype=int)
@@ -391,8 +398,10 @@ def main():
     log(f"TRAIN {len(train)} rows/{train['recording'].nunique()} recs | "
         f"HELD-OUT {len(ho)} rows/{ho['recording'].nunique()} recs")
 
-    Xtr_w, ytr_w, gtr_w, atr_w, too_short_tr = make_windows(train)
-    Xho_w, yho_w, gho_w, aho_w, too_short_ho = make_windows(ho)
+    Xtr_w, ytr_w, gtr_w, atr_w, too_short_tr = make_windows(train, split_tag="train")
+    Xho_w, yho_w, gho_w, aho_w, too_short_ho = make_windows(ho, split_tag="heldout")
+    assert not (set(gtr_w) & set(gho_w)), \
+        "train/heldout window group IDs intersect -- this must never happen"
     log(f"windows (W={W}): TRAIN {len(Xtr_w)} (from {train['recording'].nunique()-too_short_tr} "
         f"usable recs, {too_short_tr} too-short SKIPPED) | HELD-OUT {len(Xho_w)} "
         f"({ho['recording'].nunique()-too_short_ho} usable, {too_short_ho} skipped)")

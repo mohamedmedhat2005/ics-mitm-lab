@@ -12,6 +12,7 @@ Phase 2.7 step 7 REVIEW item 1: leakage check
 (c) train windows: 11636, all group ids are TRAIN recordings: PASS
     heldout windows: 4917, all group ids are HELDOUT recordings: PASS
     (no window array is ever built from a merged train+heldout frame -- each call to make_windows() takes ONE split's dataframe only, so cross-split window construction is structurally impossible, not just empirically absent)
+(d) FIX APPLIED: group IDs now prefixed by split (train_/heldout_) in make_windows(); assert in deep_models.py main() enforces set(gtr_w) & set(gho_w) == empty. Re-verified here: PASS (train ids and heldout ids share zero strings, vs 43 shared bare filenames before the fix)
 
 window stride: 1 sample (overlapping windows within a recording); W=10
 stride does not matter for train/heldout leakage since windows never cross a recording,

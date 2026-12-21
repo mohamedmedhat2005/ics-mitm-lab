@@ -62,12 +62,12 @@ log("    to remove the collision risk for any FUTURE script that might merge the
 # underlying per-recording frames actually used -- not just repeating the assumption).
 train_df = el.load_split("figdata12/train")
 ho_df = el.load_split("figdata12/heldout")
-Xtr, ytr, gtr, atr, short_tr = dm.make_windows(train_df)
-Xho, yho, gho, aho, short_ho = dm.make_windows(ho_df)
+Xtr, ytr, gtr, atr, short_tr = dm.make_windows(train_df, split_tag="train")
+Xho, yho, gho, aho, short_ho = dm.make_windows(ho_df, split_tag="heldout")
 
-# every group id in gtr must be a TRAIN recording; every group id in gho must be a HELDOUT one
-train_recs = set(train_df["recording"].unique())
-ho_recs = set(ho_df["recording"].unique())
+# every group id in gtr must be a TRAIN recording (now prefixed "train_"); same for heldout
+train_recs = set("train_" + r for r in train_df["recording"].unique())
+ho_recs = set("heldout_" + r for r in ho_df["recording"].unique())
 bad_tr = set(gtr) - train_recs
 bad_ho = set(gho) - ho_recs
 log(f"(c) train windows: {len(Xtr)}, all group ids are TRAIN recordings: "
@@ -77,6 +77,14 @@ log(f"    heldout windows: {len(Xho)}, all group ids are HELDOUT recordings: "
 log(f"    (no window array is ever built from a merged train+heldout frame -- each call to "
     f"make_windows() takes ONE split's dataframe only, so cross-split window construction is "
     f"structurally impossible, not just empirically absent)")
+
+# the fix: with split_tag prefixing, group IDs are now GLOBALLY unique, closing the (b) risk
+cross_split_assert = not (set(gtr) & set(gho))
+log(f"(d) FIX APPLIED: group IDs now prefixed by split (train_/heldout_) in make_windows(); "
+    f"assert in deep_models.py main() enforces set(gtr_w) & set(gho_w) == empty. "
+    f"Re-verified here: {'PASS' if cross_split_assert else 'FAIL'} "
+    f"(train ids and heldout ids share zero strings, vs {len(name_overlap)} shared bare "
+    f"filenames before the fix)")
 
 # window stride note
 log(f"\nwindow stride: 1 sample (overlapping windows within a recording); W={dm.W}")
