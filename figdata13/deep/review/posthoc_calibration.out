@@ -1,0 +1,240 @@
+/home/test/ics-mitm-lab/analysis/phase27/deep_models.py:188: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot_loss += float(loss) * len(idx)
+/home/test/ics-mitm-lab/analysis/phase27/posthoc_calibration.py:130: RuntimeWarning: overflow encountered in exp
+  p_v_raw = 1 / (1 + np.exp(-logits_v)); p_ho_raw = 1 / (1 + np.exp(-logits_ho))
+/home/test/ics-mitm-lab/analysis/phase27/posthoc_calibration.py:135: RuntimeWarning: overflow encountered in exp
+  p_v_temp = 1 / (1 + np.exp(-logits_v / T)); p_ho_temp = 1 / (1 + np.exp(-logits_ho / T))
+/home/test/ics-mitm-lab/analysis/phase27/posthoc_calibration.py:130: RuntimeWarning: overflow encountered in exp
+  p_v_raw = 1 / (1 + np.exp(-logits_v)); p_ho_raw = 1 / (1 + np.exp(-logits_ho))
+/home/test/ics-mitm-lab/analysis/phase27/posthoc_calibration.py:130: RuntimeWarning: overflow encountered in exp
+  p_v_raw = 1 / (1 + np.exp(-logits_v)); p_ho_raw = 1 / (1 + np.exp(-logits_ho))
+/home/test/ics-mitm-lab/analysis/phase27/posthoc_calibration.py:135: RuntimeWarning: overflow encountered in exp
+  p_v_temp = 1 / (1 + np.exp(-logits_v / T)); p_ho_temp = 1 / (1 + np.exp(-logits_ho / T))
+
+--- cnn seed=42 ---
+    [recal-cnn-42] epoch 1/15 loss=1.0145 avail_ram_mb=12161
+    [recal-cnn-42] epoch 2/15 loss=0.3656 avail_ram_mb=12155
+    [recal-cnn-42] epoch 3/15 loss=0.3687 avail_ram_mb=12154
+    [recal-cnn-42] epoch 4/15 loss=0.3383 avail_ram_mb=12150
+    [recal-cnn-42] epoch 5/15 loss=0.3504 avail_ram_mb=12159
+    [recal-cnn-42] epoch 6/15 loss=0.3448 avail_ram_mb=12153
+    [recal-cnn-42] epoch 7/15 loss=0.3402 avail_ram_mb=12150
+    [recal-cnn-42] epoch 8/15 loss=0.3203 avail_ram_mb=12148
+    [recal-cnn-42] epoch 9/15 loss=0.3358 avail_ram_mb=12151
+    [recal-cnn-42] epoch 10/15 loss=0.3314 avail_ram_mb=12147
+    [recal-cnn-42] epoch 11/15 loss=0.2998 avail_ram_mb=12145
+    [recal-cnn-42] epoch 12/15 loss=0.3107 avail_ram_mb=12147
+    [recal-cnn-42] epoch 13/15 loss=0.3078 avail_ram_mb=12142
+    [recal-cnn-42] epoch 14/15 loss=0.2986 avail_ram_mb=12140
+    [recal-cnn-42] epoch 15/15 loss=0.2979 avail_ram_mb=12135
+determinism: reconstructed held-out AUC=0.9485008985316676 vs stored=0.9485008985316676 -> MATCH
+val Brier: raw=0.1231 temp(T=1.659)=0.1173 isotonic=0.1003
+chosen by lowest val Brier: isotonic
+AUC before=0.9485008985316676 after=0.939378742055665 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.9164 val_fp=0.0104 held-out_fp=0.0000 held-out_recall=0.2880
+  [fp1] AFTER (isotonic, tie-aware): thr=1.0000 val_fp=0.0000 held-out_fp=0.0000 held-out_recall=0.0000
+  [fp5] BEFORE: thr=0.9080 val_fp=0.0501 held-out_fp=0.0003 held-out_recall=0.3195
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6736 val_fp=0.0232 held-out_fp=0.0118 held-out_recall=0.3499
+
+--- cnn seed=1 ---
+    [recal-cnn-1] epoch 1/15 loss=5.6104 avail_ram_mb=12117
+    [recal-cnn-1] epoch 2/15 loss=0.4260 avail_ram_mb=12111
+    [recal-cnn-1] epoch 3/15 loss=0.4131 avail_ram_mb=12113
+    [recal-cnn-1] epoch 4/15 loss=0.4047 avail_ram_mb=12117
+    [recal-cnn-1] epoch 5/15 loss=0.3909 avail_ram_mb=12114
+    [recal-cnn-1] epoch 6/15 loss=0.3794 avail_ram_mb=12111
+    [recal-cnn-1] epoch 7/15 loss=0.3718 avail_ram_mb=12117
+    [recal-cnn-1] epoch 8/15 loss=0.3642 avail_ram_mb=12120
+    [recal-cnn-1] epoch 9/15 loss=0.3596 avail_ram_mb=12124
+    [recal-cnn-1] epoch 10/15 loss=0.3659 avail_ram_mb=12120
+    [recal-cnn-1] epoch 11/15 loss=0.3536 avail_ram_mb=12160
+    [recal-cnn-1] epoch 12/15 loss=0.3448 avail_ram_mb=12163
+    [recal-cnn-1] epoch 13/15 loss=0.3436 avail_ram_mb=12158
+    [recal-cnn-1] epoch 14/15 loss=0.3419 avail_ram_mb=12156
+    [recal-cnn-1] epoch 15/15 loss=0.3434 avail_ram_mb=12154
+determinism: reconstructed held-out AUC=0.9282379136532983 vs stored=0.9282379136532983 -> MATCH
+val Brier: raw=0.0960 temp(T=2.813)=0.1185 isotonic=0.0896
+chosen by lowest val Brier: isotonic
+AUC before=0.9282379136532983 after=0.9188762656147271 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8285 val_fp=0.0102 held-out_fp=0.0273 held-out_recall=0.2928
+  [fp1] AFTER (isotonic, tie-aware): thr=0.8235 val_fp=0.0034 held-out_fp=0.0240 held-out_recall=0.3136
+  [fp5] BEFORE: thr=0.7674 val_fp=0.0503 held-out_fp=0.0700 held-out_recall=0.5467
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7635 val_fp=0.0339 held-out_fp=0.0700 held-out_recall=0.5243
+
+--- cnn seed=7 ---
+    [recal-cnn-7] epoch 1/15 loss=0.4828 avail_ram_mb=12137
+    [recal-cnn-7] epoch 2/15 loss=0.3587 avail_ram_mb=12142
+    [recal-cnn-7] epoch 3/15 loss=0.3439 avail_ram_mb=12139
+    [recal-cnn-7] epoch 4/15 loss=0.3291 avail_ram_mb=12151
+    [recal-cnn-7] epoch 5/15 loss=0.3377 avail_ram_mb=12149
+    [recal-cnn-7] epoch 6/15 loss=0.3397 avail_ram_mb=12148
+    [recal-cnn-7] epoch 7/15 loss=0.3217 avail_ram_mb=12151
+    [recal-cnn-7] epoch 8/15 loss=0.3254 avail_ram_mb=12149
+    [recal-cnn-7] epoch 9/15 loss=0.3051 avail_ram_mb=12151
+    [recal-cnn-7] epoch 10/15 loss=0.3130 avail_ram_mb=12148
+    [recal-cnn-7] epoch 11/15 loss=0.3004 avail_ram_mb=12148
+    [recal-cnn-7] epoch 12/15 loss=0.3063 avail_ram_mb=12155
+    [recal-cnn-7] epoch 13/15 loss=0.3105 avail_ram_mb=12151
+    [recal-cnn-7] epoch 14/15 loss=0.3162 avail_ram_mb=12151
+    [recal-cnn-7] epoch 15/15 loss=0.2976 avail_ram_mb=12152
+determinism: reconstructed held-out AUC=0.9508567170721016 vs stored=0.9508567170721016 -> MATCH
+val Brier: raw=0.1201 temp(T=1.591)=0.1139 isotonic=0.0956
+chosen by lowest val Brier: isotonic
+AUC before=0.9508567170721016 after=0.9456307692307694 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8986 val_fp=0.0103 held-out_fp=0.0069 held-out_recall=0.2827
+  [fp1] AFTER (isotonic, tie-aware): thr=0.6786 val_fp=0.0067 held-out_fp=0.0053 held-out_recall=0.2805
+  [fp5] BEFORE: thr=0.8841 val_fp=0.0500 held-out_fp=0.0171 held-out_recall=0.3371
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6686 val_fp=0.0487 held-out_fp=0.0250 held-out_recall=0.3691
+
+--- gru seed=42 ---
+    [recal-gru-42] epoch 1/15 loss=0.6747 avail_ram_mb=12113
+    [recal-gru-42] epoch 2/15 loss=0.5490 avail_ram_mb=12106
+    [recal-gru-42] epoch 3/15 loss=0.4804 avail_ram_mb=12106
+    [recal-gru-42] epoch 4/15 loss=0.4427 avail_ram_mb=12109
+    [recal-gru-42] epoch 5/15 loss=0.4170 avail_ram_mb=12104
+    [recal-gru-42] epoch 6/15 loss=0.4031 avail_ram_mb=12103
+    [recal-gru-42] epoch 7/15 loss=0.3867 avail_ram_mb=12091
+    [recal-gru-42] epoch 8/15 loss=0.3804 avail_ram_mb=12090
+    [recal-gru-42] epoch 9/15 loss=0.3727 avail_ram_mb=12143
+    [recal-gru-42] epoch 10/15 loss=0.3668 avail_ram_mb=12138
+    [recal-gru-42] epoch 11/15 loss=0.3618 avail_ram_mb=12134
+    [recal-gru-42] epoch 12/15 loss=0.3596 avail_ram_mb=12146
+    [recal-gru-42] epoch 13/15 loss=0.3537 avail_ram_mb=12140
+    [recal-gru-42] epoch 14/15 loss=0.3521 avail_ram_mb=12137
+    [recal-gru-42] epoch 15/15 loss=0.3479 avail_ram_mb=12153
+determinism: reconstructed held-out AUC=0.9090337935568706 vs stored=0.9090337935568706 -> MATCH
+val Brier: raw=0.1244 temp(T=1.132)=0.1219 isotonic=0.1037
+chosen by lowest val Brier: isotonic
+AUC before=0.9090447512601357 after=0.9016988823142669 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8509 val_fp=0.0104 held-out_fp=0.0243 held-out_recall=0.2267
+  [fp1] AFTER (isotonic, tie-aware): thr=0.6667 val_fp=0.0024 held-out_fp=0.0224 held-out_recall=0.2123
+  [fp5] BEFORE: thr=0.8154 val_fp=0.0700 held-out_fp=0.0654 held-out_recall=0.3872
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6200 val_fp=0.0298 held-out_fp=0.0404 held-out_recall=0.2907
+
+--- gru seed=1 ---
+    [recal-gru-1] epoch 1/15 loss=0.8199 avail_ram_mb=12145
+    [recal-gru-1] epoch 2/15 loss=0.6858 avail_ram_mb=12158
+    [recal-gru-1] epoch 3/15 loss=0.5872 avail_ram_mb=12148
+    [recal-gru-1] epoch 4/15 loss=0.5406 avail_ram_mb=12145
+    [recal-gru-1] epoch 5/15 loss=0.5066 avail_ram_mb=12141
+    [recal-gru-1] epoch 6/15 loss=0.4776 avail_ram_mb=12151
+    [recal-gru-1] epoch 7/15 loss=0.4582 avail_ram_mb=12146
+    [recal-gru-1] epoch 8/15 loss=0.4384 avail_ram_mb=12145
+    [recal-gru-1] epoch 9/15 loss=0.4232 avail_ram_mb=12155
+    [recal-gru-1] epoch 10/15 loss=0.4142 avail_ram_mb=12174
+    [recal-gru-1] epoch 11/15 loss=0.4021 avail_ram_mb=12168
+    [recal-gru-1] epoch 12/15 loss=0.3948 avail_ram_mb=12166
+    [recal-gru-1] epoch 13/15 loss=0.3906 avail_ram_mb=12154
+    [recal-gru-1] epoch 14/15 loss=0.3835 avail_ram_mb=12153
+    [recal-gru-1] epoch 15/15 loss=0.3757 avail_ram_mb=12151
+determinism: reconstructed held-out AUC=0.9105961867192637 vs stored=0.9105961867192637 -> MATCH
+val Brier: raw=0.0982 temp(T=0.968)=0.0979 isotonic=0.0913
+chosen by lowest val Brier: isotonic
+AUC before=0.9105954854262546 after=0.9115137409598949 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8765 val_fp=0.0102 held-out_fp=0.0102 held-out_recall=0.2016
+  [fp1] AFTER (isotonic, tie-aware): thr=0.7466 val_fp=0.0015 held-out_fp=0.0062 held-out_recall=0.1728
+  [fp5] BEFORE: thr=0.7618 val_fp=0.1268 held-out_fp=0.1305 held-out_recall=0.6901
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7466 val_fp=0.0015 held-out_fp=0.0062 held-out_recall=0.1728
+
+--- gru seed=7 ---
+    [recal-gru-7] epoch 1/15 loss=0.7783 avail_ram_mb=12156
+    [recal-gru-7] epoch 2/15 loss=0.6450 avail_ram_mb=12163
+    [recal-gru-7] epoch 3/15 loss=0.5392 avail_ram_mb=12161
+    [recal-gru-7] epoch 4/15 loss=0.4869 avail_ram_mb=12155
+    [recal-gru-7] epoch 5/15 loss=0.4590 avail_ram_mb=12150
+    [recal-gru-7] epoch 6/15 loss=0.4290 avail_ram_mb=12154
+    [recal-gru-7] epoch 7/15 loss=0.4113 avail_ram_mb=12151
+    [recal-gru-7] epoch 8/15 loss=0.3960 avail_ram_mb=12147
+    [recal-gru-7] epoch 9/15 loss=0.3812 avail_ram_mb=12144
+    [recal-gru-7] epoch 10/15 loss=0.3718 avail_ram_mb=12143
+    [recal-gru-7] epoch 11/15 loss=0.3623 avail_ram_mb=12141
+    [recal-gru-7] epoch 12/15 loss=0.3615 avail_ram_mb=12138
+    [recal-gru-7] epoch 13/15 loss=0.3492 avail_ram_mb=12153
+    [recal-gru-7] epoch 14/15 loss=0.3458 avail_ram_mb=12147
+    [recal-gru-7] epoch 15/15 loss=0.3418 avail_ram_mb=12144
+determinism: reconstructed held-out AUC=0.9250723646723646 vs stored=0.9250723646723646 -> MATCH
+val Brier: raw=0.1101 temp(T=0.919)=0.1109 isotonic=0.0888
+chosen by lowest val Brier: isotonic
+AUC before=0.9250719263642341 after=0.9082522024983564 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8506 val_fp=0.0103 held-out_fp=0.0227 held-out_recall=0.2421
+  [fp1] AFTER (isotonic, tie-aware): thr=0.8000 val_fp=0.0071 held-out_fp=0.0155 held-out_recall=0.2363
+  [fp5] BEFORE: thr=0.7999 val_fp=0.0505 held-out_fp=0.0473 held-out_recall=0.2987
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7070 val_fp=0.0152 held-out_fp=0.0230 held-out_recall=0.2757
+
+--- lstm seed=42 ---
+    [recal-lstm-42] epoch 1/15 loss=0.7419 avail_ram_mb=12162
+    [recal-lstm-42] epoch 2/15 loss=0.6067 avail_ram_mb=12161
+    [recal-lstm-42] epoch 3/15 loss=0.5250 avail_ram_mb=12159
+    [recal-lstm-42] epoch 4/15 loss=0.4773 avail_ram_mb=12158
+    [recal-lstm-42] epoch 5/15 loss=0.4413 avail_ram_mb=12156
+    [recal-lstm-42] epoch 6/15 loss=0.4208 avail_ram_mb=12158
+    [recal-lstm-42] epoch 7/15 loss=0.4045 avail_ram_mb=12133
+    [recal-lstm-42] epoch 8/15 loss=0.3911 avail_ram_mb=12145
+    [recal-lstm-42] epoch 9/15 loss=0.3812 avail_ram_mb=12152
+    [recal-lstm-42] epoch 10/15 loss=0.3665 avail_ram_mb=12138
+    [recal-lstm-42] epoch 11/15 loss=0.3552 avail_ram_mb=12138
+    [recal-lstm-42] epoch 12/15 loss=0.3507 avail_ram_mb=12146
+    [recal-lstm-42] epoch 13/15 loss=0.3434 avail_ram_mb=12151
+    [recal-lstm-42] epoch 14/15 loss=0.3311 avail_ram_mb=12151
+    [recal-lstm-42] epoch 15/15 loss=0.3243 avail_ram_mb=12150
+determinism: reconstructed held-out AUC=0.9305814595660749 vs stored=0.9305814595660749 -> MATCH
+val Brier: raw=0.1177 temp(T=1.086)=0.1163 isotonic=0.0990
+chosen by lowest val Brier: isotonic
+AUC before=0.930581459566075 after=0.9155546789392944 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8301 val_fp=0.0104 held-out_fp=0.0240 held-out_recall=0.3013
+  [fp1] AFTER (isotonic, tie-aware): thr=0.8333 val_fp=0.0005 held-out_fp=0.0164 held-out_recall=0.2928
+  [fp5] BEFORE: thr=0.8295 val_fp=0.0501 held-out_fp=0.0437 held-out_recall=0.3925
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6586 val_fp=0.0435 held-out_fp=0.0398 held-out_recall=0.3696
+
+--- lstm seed=1 ---
+    [recal-lstm-1] epoch 1/15 loss=0.7576 avail_ram_mb=12116
+    [recal-lstm-1] epoch 2/15 loss=0.6071 avail_ram_mb=12118
+    [recal-lstm-1] epoch 3/15 loss=0.5388 avail_ram_mb=12121
+    [recal-lstm-1] epoch 4/15 loss=0.4959 avail_ram_mb=12118
+    [recal-lstm-1] epoch 5/15 loss=0.4670 avail_ram_mb=12121
+    [recal-lstm-1] epoch 6/15 loss=0.4504 avail_ram_mb=12121
+    [recal-lstm-1] epoch 7/15 loss=0.4451 avail_ram_mb=12128
+    [recal-lstm-1] epoch 8/15 loss=0.4416 avail_ram_mb=12124
+    [recal-lstm-1] epoch 9/15 loss=0.4253 avail_ram_mb=12123
+    [recal-lstm-1] epoch 10/15 loss=0.4184 avail_ram_mb=12122
+    [recal-lstm-1] epoch 11/15 loss=0.4083 avail_ram_mb=12119
+    [recal-lstm-1] epoch 12/15 loss=0.3940 avail_ram_mb=12116
+    [recal-lstm-1] epoch 13/15 loss=0.3929 avail_ram_mb=12121
+    [recal-lstm-1] epoch 14/15 loss=0.3842 avail_ram_mb=12130
+    [recal-lstm-1] epoch 15/15 loss=0.3779 avail_ram_mb=12134
+determinism: reconstructed held-out AUC=0.9036386587771202 vs stored=0.9036386587771202 -> MATCH
+val Brier: raw=0.1004 temp(T=0.991)=0.1004 isotonic=0.0934
+chosen by lowest val Brier: isotonic
+AUC before=0.9036380451457375 after=0.9089249178172256 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8698 val_fp=0.0102 held-out_fp=0.0457 held-out_recall=0.3083
+  [fp1] AFTER (isotonic, tie-aware): thr=1.0000 val_fp=0.0000 held-out_fp=0.0000 held-out_recall=0.0000
+  [fp5] BEFORE: thr=0.8141 val_fp=0.0503 held-out_fp=0.0697 held-out_recall=0.3851
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7482 val_fp=0.0310 held-out_fp=0.0549 held-out_recall=0.3440
+
+--- lstm seed=7 ---
+    [recal-lstm-7] epoch 1/15 loss=0.7001 avail_ram_mb=12137
+    [recal-lstm-7] epoch 2/15 loss=0.5484 avail_ram_mb=12133
+    [recal-lstm-7] epoch 3/15 loss=0.4733 avail_ram_mb=12135
+    [recal-lstm-7] epoch 4/15 loss=0.4283 avail_ram_mb=12117
+    [recal-lstm-7] epoch 5/15 loss=0.3949 avail_ram_mb=12121
+    [recal-lstm-7] epoch 6/15 loss=0.3732 avail_ram_mb=12118
+    [recal-lstm-7] epoch 7/15 loss=0.3565 avail_ram_mb=12116
+    [recal-lstm-7] epoch 8/15 loss=0.3591 avail_ram_mb=12118
+    [recal-lstm-7] epoch 9/15 loss=0.3308 avail_ram_mb=12110
+    [recal-lstm-7] epoch 10/15 loss=0.3197 avail_ram_mb=12114
+    [recal-lstm-7] epoch 11/15 loss=0.3121 avail_ram_mb=12113
+    [recal-lstm-7] epoch 12/15 loss=0.3099 avail_ram_mb=12116
+    [recal-lstm-7] epoch 13/15 loss=0.3083 avail_ram_mb=12124
+    [recal-lstm-7] epoch 14/15 loss=0.3111 avail_ram_mb=12123
+    [recal-lstm-7] epoch 15/15 loss=0.3060 avail_ram_mb=12121
+determinism: reconstructed held-out AUC=0.944992154284462 vs stored=0.944992154284462 -> MATCH
+val Brier: raw=0.1082 temp(T=1.010)=0.1081 isotonic=0.0916
+chosen by lowest val Brier: isotonic
+AUC before=0.944992154284462 after=0.9467706333552488 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8471 val_fp=0.0103 held-out_fp=0.0056 held-out_recall=0.2789
+  [fp1] AFTER (isotonic, tie-aware): thr=0.7180 val_fp=0.0004 held-out_fp=0.0000 held-out_recall=0.2779
+  [fp5] BEFORE: thr=0.8436 val_fp=0.0500 held-out_fp=0.0312 held-out_recall=0.3995
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7180 val_fp=0.0192 held-out_fp=0.0085 held-out_recall=0.3467
+
+written to figdata13/deep/review/posthoc_calibration.{log,json}

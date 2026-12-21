@@ -1,0 +1,90 @@
+
+--- cnn seed=42 ---
+determinism: reconstructed held-out AUC=0.9485008985316676 vs stored=0.9485008985316676 -> MATCH
+val Brier: raw=0.1231 temp(T=1.659)=0.1173 isotonic=0.1003
+chosen by lowest val Brier: isotonic
+AUC before=0.9485008985316676 after=0.939378742055665 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.9164 val_fp=0.0104 held-out_fp=0.0000 held-out_recall=0.2880
+  [fp1] AFTER (isotonic, tie-aware): thr=1.0000 val_fp=0.0000 held-out_fp=0.0000 held-out_recall=0.0000
+  [fp5] BEFORE: thr=0.9080 val_fp=0.0501 held-out_fp=0.0003 held-out_recall=0.3195
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6736 val_fp=0.0232 held-out_fp=0.0118 held-out_recall=0.3499
+
+--- cnn seed=1 ---
+determinism: reconstructed held-out AUC=0.9282379136532983 vs stored=0.9282379136532983 -> MATCH
+val Brier: raw=0.0960 temp(T=2.813)=0.1185 isotonic=0.0896
+chosen by lowest val Brier: isotonic
+AUC before=0.9282379136532983 after=0.9188762656147271 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8285 val_fp=0.0102 held-out_fp=0.0273 held-out_recall=0.2928
+  [fp1] AFTER (isotonic, tie-aware): thr=0.8235 val_fp=0.0034 held-out_fp=0.0240 held-out_recall=0.3136
+  [fp5] BEFORE: thr=0.7674 val_fp=0.0503 held-out_fp=0.0700 held-out_recall=0.5467
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7635 val_fp=0.0339 held-out_fp=0.0700 held-out_recall=0.5243
+
+--- cnn seed=7 ---
+determinism: reconstructed held-out AUC=0.9508567170721016 vs stored=0.9508567170721016 -> MATCH
+val Brier: raw=0.1201 temp(T=1.591)=0.1139 isotonic=0.0956
+chosen by lowest val Brier: isotonic
+AUC before=0.9508567170721016 after=0.9456307692307694 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8986 val_fp=0.0103 held-out_fp=0.0069 held-out_recall=0.2827
+  [fp1] AFTER (isotonic, tie-aware): thr=0.6786 val_fp=0.0067 held-out_fp=0.0053 held-out_recall=0.2805
+  [fp5] BEFORE: thr=0.8841 val_fp=0.0500 held-out_fp=0.0171 held-out_recall=0.3371
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6686 val_fp=0.0487 held-out_fp=0.0250 held-out_recall=0.3691
+
+--- gru seed=42 ---
+determinism: reconstructed held-out AUC=0.9090337935568706 vs stored=0.9090337935568706 -> MATCH
+val Brier: raw=0.1244 temp(T=1.132)=0.1219 isotonic=0.1037
+chosen by lowest val Brier: isotonic
+AUC before=0.9090447512601357 after=0.9016988823142669 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8509 val_fp=0.0104 held-out_fp=0.0243 held-out_recall=0.2267
+  [fp1] AFTER (isotonic, tie-aware): thr=0.6667 val_fp=0.0024 held-out_fp=0.0224 held-out_recall=0.2123
+  [fp5] BEFORE: thr=0.8154 val_fp=0.0700 held-out_fp=0.0654 held-out_recall=0.3872
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6200 val_fp=0.0298 held-out_fp=0.0404 held-out_recall=0.2907
+
+--- gru seed=1 ---
+determinism: reconstructed held-out AUC=0.9105961867192637 vs stored=0.9105961867192637 -> MATCH
+val Brier: raw=0.0982 temp(T=0.968)=0.0979 isotonic=0.0913
+chosen by lowest val Brier: isotonic
+AUC before=0.9105954854262546 after=0.9115137409598949 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8765 val_fp=0.0102 held-out_fp=0.0102 held-out_recall=0.2016
+  [fp1] AFTER (isotonic, tie-aware): thr=0.7466 val_fp=0.0015 held-out_fp=0.0062 held-out_recall=0.1728
+  [fp5] BEFORE: thr=0.7618 val_fp=0.1268 held-out_fp=0.1305 held-out_recall=0.6901
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7466 val_fp=0.0015 held-out_fp=0.0062 held-out_recall=0.1728
+
+--- gru seed=7 ---
+determinism: reconstructed held-out AUC=0.9250723646723646 vs stored=0.9250723646723646 -> MATCH
+val Brier: raw=0.1101 temp(T=0.919)=0.1109 isotonic=0.0888
+chosen by lowest val Brier: isotonic
+AUC before=0.9250719263642341 after=0.9082522024983564 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8506 val_fp=0.0103 held-out_fp=0.0227 held-out_recall=0.2421
+  [fp1] AFTER (isotonic, tie-aware): thr=0.8000 val_fp=0.0071 held-out_fp=0.0155 held-out_recall=0.2363
+  [fp5] BEFORE: thr=0.7999 val_fp=0.0505 held-out_fp=0.0473 held-out_recall=0.2987
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7070 val_fp=0.0152 held-out_fp=0.0230 held-out_recall=0.2757
+
+--- lstm seed=42 ---
+determinism: reconstructed held-out AUC=0.9305814595660749 vs stored=0.9305814595660749 -> MATCH
+val Brier: raw=0.1177 temp(T=1.086)=0.1163 isotonic=0.0990
+chosen by lowest val Brier: isotonic
+AUC before=0.930581459566075 after=0.9155546789392944 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8301 val_fp=0.0104 held-out_fp=0.0240 held-out_recall=0.3013
+  [fp1] AFTER (isotonic, tie-aware): thr=0.8333 val_fp=0.0005 held-out_fp=0.0164 held-out_recall=0.2928
+  [fp5] BEFORE: thr=0.8295 val_fp=0.0501 held-out_fp=0.0437 held-out_recall=0.3925
+  [fp5] AFTER (isotonic, tie-aware): thr=0.6586 val_fp=0.0435 held-out_fp=0.0398 held-out_recall=0.3696
+
+--- lstm seed=1 ---
+determinism: reconstructed held-out AUC=0.9036386587771202 vs stored=0.9036386587771202 -> MATCH
+val Brier: raw=0.1004 temp(T=0.991)=0.1004 isotonic=0.0934
+chosen by lowest val Brier: isotonic
+AUC before=0.9036380451457375 after=0.9089249178172256 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8698 val_fp=0.0102 held-out_fp=0.0457 held-out_recall=0.3083
+  [fp1] AFTER (isotonic, tie-aware): thr=1.0000 val_fp=0.0000 held-out_fp=0.0000 held-out_recall=0.0000
+  [fp5] BEFORE: thr=0.8141 val_fp=0.0503 held-out_fp=0.0697 held-out_recall=0.3851
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7482 val_fp=0.0310 held-out_fp=0.0549 held-out_recall=0.3440
+
+--- lstm seed=7 ---
+determinism: reconstructed held-out AUC=0.944992154284462 vs stored=0.944992154284462 -> MATCH
+val Brier: raw=0.1082 temp(T=1.010)=0.1081 isotonic=0.0916
+chosen by lowest val Brier: isotonic
+AUC before=0.944992154284462 after=0.9467706333552488 unchanged=False (calibration is monotonic -> ranking/AUC must be identical; VIOLATED -- investigate)
+  [fp1] BEFORE: thr=0.8471 val_fp=0.0103 held-out_fp=0.0056 held-out_recall=0.2789
+  [fp1] AFTER (isotonic, tie-aware): thr=0.7180 val_fp=0.0004 held-out_fp=0.0000 held-out_recall=0.2779
+  [fp5] BEFORE: thr=0.8436 val_fp=0.0500 held-out_fp=0.0312 held-out_recall=0.3995
+  [fp5] AFTER (isotonic, tie-aware): thr=0.7180 val_fp=0.0192 held-out_fp=0.0085 held-out_recall=0.3467

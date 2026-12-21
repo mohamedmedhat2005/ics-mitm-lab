@@ -1,0 +1,434 @@
+[
+  {
+    "arch": "cnn",
+    "seed": 42,
+    "determinism_match": true,
+    "auc_before": 0.9485008985316676,
+    "auc_after": 0.939378742055665,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 1.659168004989624,
+    "val_brier_raw": 0.12311820685863495,
+    "val_brier_temp": 0.1172943040728569,
+    "val_brier_isotonic": 0.10032536834478378,
+    "val_brier_chosen": 0.10032536834478378,
+    "heldout_brier_raw": 0.08479948341846466,
+    "heldout_brier_chosen": 0.08880985528230667,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.9164042472839355,
+          "val_fp": 0.010406811731315043,
+          "heldout_fp": 0.0,
+          "heldout_recall": 0.288
+        },
+        "after": {
+          "threshold": 1.000001,
+          "val_fp": 0.0,
+          "heldout_fp": 0.0,
+          "heldout_recall": 0.0
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.9079831838607788,
+          "val_fp": 0.050141911069063384,
+          "heldout_fp": 0.0003287310979618672,
+          "heldout_recall": 0.3194666666666667
+        },
+        "after": {
+          "threshold": 0.6735599040985107,
+          "val_fp": 0.023178807947019868,
+          "heldout_fp": 0.011834319526627219,
+          "heldout_recall": 0.34986666666666666
+        }
+      }
+    }
+  },
+  {
+    "arch": "cnn",
+    "seed": 1,
+    "determinism_match": true,
+    "auc_before": 0.9282379136532983,
+    "auc_after": 0.9188762656147271,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 2.813488721847534,
+    "val_brier_raw": 0.09603788703680038,
+    "val_brier_temp": 0.11852962523698807,
+    "val_brier_isotonic": 0.08957464247941971,
+    "val_brier_chosen": 0.08957464247941971,
+    "heldout_brier_raw": 0.09324672073125839,
+    "heldout_brier_chosen": 0.09320764988660812,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8284940719604492,
+          "val_fp": 0.010159651669085631,
+          "heldout_fp": 0.027284681130834976,
+          "heldout_recall": 0.2928
+        },
+        "after": {
+          "threshold": 0.8235294818878174,
+          "val_fp": 0.003386550556361877,
+          "heldout_fp": 0.023997370151216304,
+          "heldout_recall": 0.3136
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.7673620581626892,
+          "val_fp": 0.050314465408805034,
+          "heldout_fp": 0.07001972386587771,
+          "heldout_recall": 0.5466666666666666
+        },
+        "after": {
+          "threshold": 0.7635135650634766,
+          "val_fp": 0.033865505563618774,
+          "heldout_fp": 0.07001972386587771,
+          "heldout_recall": 0.5242666666666667
+        }
+      }
+    }
+  },
+  {
+    "arch": "cnn",
+    "seed": 7,
+    "determinism_match": true,
+    "auc_before": 0.9508567170721016,
+    "auc_after": 0.9456307692307694,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 1.5913159847259521,
+    "val_brier_raw": 0.12013085186481476,
+    "val_brier_temp": 0.11390750855207443,
+    "val_brier_isotonic": 0.09560486674308777,
+    "val_brier_chosen": 0.09560486674308777,
+    "heldout_brier_raw": 0.07732401043176651,
+    "heldout_brier_chosen": 0.08698658645153046,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.898598313331604,
+          "val_fp": 0.01027244305493524,
+          "heldout_fp": 0.006903353057199211,
+          "heldout_recall": 0.2826666666666667
+        },
+        "after": {
+          "threshold": 0.6785714626312256,
+          "val_fp": 0.006699419383653417,
+          "heldout_fp": 0.005259697567389875,
+          "heldout_recall": 0.28053333333333336
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.8841261267662048,
+          "val_fp": 0.05002233139794551,
+          "heldout_fp": 0.017094017094017096,
+          "heldout_recall": 0.3370666666666667
+        },
+        "after": {
+          "threshold": 0.6685714721679688,
+          "val_fp": 0.048682447521214825,
+          "heldout_fp": 0.024983563445101907,
+          "heldout_recall": 0.36906666666666665
+        }
+      }
+    }
+  },
+  {
+    "arch": "gru",
+    "seed": 42,
+    "determinism_match": true,
+    "auc_before": 0.9090447512601357,
+    "auc_after": 0.9016988823142669,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 1.1320686340332031,
+    "val_brier_raw": 0.12436392158269882,
+    "val_brier_temp": 0.12186580896377563,
+    "val_brier_isotonic": 0.10370709002017975,
+    "val_brier_chosen": 0.10370709002017975,
+    "heldout_brier_raw": 0.10575772821903229,
+    "heldout_brier_chosen": 0.1144871935248375,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8508818745613098,
+          "val_fp": 0.010406811731315043,
+          "heldout_fp": 0.024326101249178174,
+          "heldout_recall": 0.22666666666666666
+        },
+        "after": {
+          "threshold": 0.6666666865348816,
+          "val_fp": 0.0023651844843897824,
+          "heldout_fp": 0.022353714661406968,
+          "heldout_recall": 0.21226666666666666
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.8154191970825195,
+          "val_fp": 0.07000946073793755,
+          "heldout_fp": 0.06541748849441158,
+          "heldout_recall": 0.3872
+        },
+        "after": {
+          "threshold": 0.6200140714645386,
+          "val_fp": 0.029801324503311258,
+          "heldout_fp": 0.04043392504930966,
+          "heldout_recall": 0.2906666666666667
+        }
+      }
+    }
+  },
+  {
+    "arch": "gru",
+    "seed": 1,
+    "determinism_match": true,
+    "auc_before": 0.9105954854262546,
+    "auc_after": 0.9115137409598949,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 0.9677731394767761,
+    "val_brier_raw": 0.09816987812519073,
+    "val_brier_temp": 0.09790178388357162,
+    "val_brier_isotonic": 0.09132132679224014,
+    "val_brier_chosen": 0.09132132679224014,
+    "heldout_brier_raw": 0.09387485682964325,
+    "heldout_brier_chosen": 0.09125657379627228,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8764674663543701,
+          "val_fp": 0.010159651669085631,
+          "heldout_fp": 0.010190664036817882,
+          "heldout_recall": 0.2016
+        },
+        "after": {
+          "threshold": 0.7466244101524353,
+          "val_fp": 0.001451378809869376,
+          "heldout_fp": 0.006245890861275477,
+          "heldout_recall": 0.1728
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.7617573142051697,
+          "val_fp": 0.12675374939525882,
+          "heldout_fp": 0.13050624589086127,
+          "heldout_recall": 0.6901333333333334
+        },
+        "after": {
+          "threshold": 0.7466244101524353,
+          "val_fp": 0.001451378809869376,
+          "heldout_fp": 0.006245890861275477,
+          "heldout_recall": 0.1728
+        }
+      }
+    }
+  },
+  {
+    "arch": "gru",
+    "seed": 7,
+    "determinism_match": true,
+    "auc_before": 0.9250719263642341,
+    "auc_after": 0.9082522024983564,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 0.9185160398483276,
+    "val_brier_raw": 0.11009108275175095,
+    "val_brier_temp": 0.11088743060827255,
+    "val_brier_isotonic": 0.08883125334978104,
+    "val_brier_chosen": 0.08883125334978104,
+    "heldout_brier_raw": 0.09347610920667648,
+    "heldout_brier_chosen": 0.11840496212244034,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8506494760513306,
+          "val_fp": 0.01027244305493524,
+          "heldout_fp": 0.022682445759368838,
+          "heldout_recall": 0.24213333333333334
+        },
+        "after": {
+          "threshold": 0.800000011920929,
+          "val_fp": 0.007146047342563644,
+          "heldout_fp": 0.015450361604207758,
+          "heldout_recall": 0.23626666666666668
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.7999441027641296,
+          "val_fp": 0.05046895935685574,
+          "heldout_fp": 0.047337278106508875,
+          "heldout_recall": 0.2986666666666667
+        },
+        "after": {
+          "threshold": 0.7070117592811584,
+          "val_fp": 0.015185350602947744,
+          "heldout_fp": 0.023011176857330704,
+          "heldout_recall": 0.27573333333333333
+        }
+      }
+    }
+  },
+  {
+    "arch": "lstm",
+    "seed": 42,
+    "determinism_match": true,
+    "auc_before": 0.930581459566075,
+    "auc_after": 0.9155546789392944,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 1.0863568782806396,
+    "val_brier_raw": 0.11772378534078598,
+    "val_brier_temp": 0.11629870533943176,
+    "val_brier_isotonic": 0.0989980548620224,
+    "val_brier_chosen": 0.0989980548620224,
+    "heldout_brier_raw": 0.10130888968706131,
+    "heldout_brier_chosen": 0.10464730113744736,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8300997614860535,
+          "val_fp": 0.010406811731315043,
+          "heldout_fp": 0.023997370151216304,
+          "heldout_recall": 0.30133333333333334
+        },
+        "after": {
+          "threshold": 0.8333333134651184,
+          "val_fp": 0.0004730368968779565,
+          "heldout_fp": 0.01643655489809336,
+          "heldout_recall": 0.2928
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.8294512629508972,
+          "val_fp": 0.050141911069063384,
+          "heldout_fp": 0.043721236028928336,
+          "heldout_recall": 0.39253333333333335
+        },
+        "after": {
+          "threshold": 0.6586135029792786,
+          "val_fp": 0.043519394512771994,
+          "heldout_fp": 0.03977646285338593,
+          "heldout_recall": 0.3696
+        }
+      }
+    }
+  },
+  {
+    "arch": "lstm",
+    "seed": 1,
+    "determinism_match": true,
+    "auc_before": 0.9036380451457375,
+    "auc_after": 0.9089249178172256,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 0.9906532764434814,
+    "val_brier_raw": 0.10043033957481384,
+    "val_brier_temp": 0.10043850541114807,
+    "val_brier_isotonic": 0.09339574724435806,
+    "val_brier_chosen": 0.09339574724435806,
+    "heldout_brier_raw": 0.10243698954582214,
+    "heldout_brier_chosen": 0.10276783257722855,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8698168396949768,
+          "val_fp": 0.010159651669085631,
+          "heldout_fp": 0.04569362261669954,
+          "heldout_recall": 0.3082666666666667
+        },
+        "after": {
+          "threshold": 1.000001,
+          "val_fp": 0.0,
+          "heldout_fp": 0.0,
+          "heldout_recall": 0.0
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.8140981197357178,
+          "val_fp": 0.050314465408805034,
+          "heldout_fp": 0.06969099276791585,
+          "heldout_recall": 0.38506666666666667
+        },
+        "after": {
+          "threshold": 0.7481698989868164,
+          "val_fp": 0.030962747943880018,
+          "heldout_fp": 0.05489809335963182,
+          "heldout_recall": 0.344
+        }
+      }
+    }
+  },
+  {
+    "arch": "lstm",
+    "seed": 7,
+    "determinism_match": true,
+    "auc_before": 0.944992154284462,
+    "auc_after": 0.9467706333552488,
+    "auc_unchanged": false,
+    "chosen_calibration": "isotonic",
+    "temperature": 1.0104941129684448,
+    "val_brier_raw": 0.10822785645723343,
+    "val_brier_temp": 0.10814118385314941,
+    "val_brier_isotonic": 0.09157145023345947,
+    "val_brier_chosen": 0.09157145023345947,
+    "heldout_brier_raw": 0.08103979378938675,
+    "heldout_brier_chosen": 0.08527623116970062,
+    "targets": {
+      "fp1": {
+        "target_fp": 0.01,
+        "before": {
+          "threshold": 0.8470775485038757,
+          "val_fp": 0.01027244305493524,
+          "heldout_fp": 0.005588428665351742,
+          "heldout_recall": 0.2789333333333333
+        },
+        "after": {
+          "threshold": 0.7180399894714355,
+          "val_fp": 0.00044662795891022776,
+          "heldout_fp": 0.0,
+          "heldout_recall": 0.27786666666666665
+        }
+      },
+      "fp5": {
+        "target_fp": 0.05,
+        "before": {
+          "threshold": 0.8436498045921326,
+          "val_fp": 0.05002233139794551,
+          "heldout_fp": 0.031229454306377382,
+          "heldout_recall": 0.3994666666666667
+        },
+        "after": {
+          "threshold": 0.7180114984512329,
+          "val_fp": 0.019205002233139794,
+          "heldout_fp": 0.008547008547008548,
+          "heldout_recall": 0.3466666666666667
+        }
+      }
+    }
+  }
+]
