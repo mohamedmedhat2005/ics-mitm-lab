@@ -1,0 +1,13 @@
+=== starting cnn_seed1 at Mon Dec 21 02:30:31 PM EET 2026 ===
+=== finished cnn_seed1 at Mon Dec 21 02:34:38 PM EET 2026 ===
+=== starting cnn_seed7 at Mon Dec 21 02:34:38 PM EET 2026 ===
+=== finished cnn_seed7 at Mon Dec 21 02:38:33 PM EET 2026 ===
+=== starting gru_seed1 at Mon Dec 21 02:38:33 PM EET 2026 ===
+=== finished gru_seed1 at Mon Dec 21 02:43:52 PM EET 2026 ===
+=== starting gru_seed7 at Mon Dec 21 02:43:52 PM EET 2026 ===
+=== finished gru_seed7 at Mon Dec 21 02:49:05 PM EET 2026 ===
+=== starting lstm_seed1 at Mon Dec 21 02:49:05 PM EET 2026 ===
+=== finished lstm_seed1 at Mon Dec 21 03:02:10 PM EET 2026 ===
+=== starting lstm_seed7 at Mon Dec 21 03:02:10 PM EET 2026 ===
+=== finished lstm_seed7 at Mon Dec 21 03:52:45 PM EET 2026 ===
+ALL SEED RUNS DONE at Mon Dec 21 03:52:45 PM EET 2026

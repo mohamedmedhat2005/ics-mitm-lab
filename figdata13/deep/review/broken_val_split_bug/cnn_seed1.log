@@ -1,0 +1,21 @@
+Phase 2.7 step 7: deep model cnn | seed 1 | W=10 | 2026-12-21 15:59:27
+avail RAM at start: 12448 MB
+TRAIN 12617 rows/109 recs | HELD-OUT 5313 rows/44 recs
+windows (W=10): TRAIN 11636 (from 109 usable recs, 0 too-short SKIPPED) | HELD-OUT 4917 (44 usable, 0 skipped)
+
+===== MODEL SELECTION (GroupKFold5, candidates hidden=[8, 16, 32], 5 epochs/fold) =====
+    [sel-h8] epoch 1/5 loss=7.7482 avail_ram_mb=12156
+    [sel-h8] epoch 2/5 loss=0.5572 avail_ram_mb=12155
+    [sel-h8] epoch 3/5 loss=0.5029 avail_ram_mb=12149
+    [sel-h8] epoch 4/5 loss=0.4748 avail_ram_mb=12153
+    [sel-h8] epoch 5/5 loss=0.4590 avail_ram_mb=12149
+    [sel-h8] epoch 1/5 loss=6.4526 avail_ram_mb=12173
+    [sel-h8] epoch 2/5 loss=0.5789 avail_ram_mb=12170
+    [sel-h8] epoch 3/5 loss=0.5277 avail_ram_mb=12168
+    [sel-h8] epoch 4/5 loss=0.5067 avail_ram_mb=12167
+    [sel-h8] epoch 5/5 loss=0.4898 avail_ram_mb=12166
+    [sel-h8] epoch 1/5 loss=5.0319 avail_ram_mb=12166
+    [sel-h8] epoch 2/5 loss=0.5642 avail_ram_mb=12168
+    [sel-h8] epoch 3/5 loss=0.5272 avail_ram_mb=12169
+    [sel-h8] epoch 4/5 loss=0.5012 avail_ram_mb=12163
+    [sel-h8] epoch 5/5 loss=0.4832 avail_ram_mb=12177
