@@ -32,17 +32,26 @@ and is no longer used.
 Wilcoxon signed-rank test, XGBoost vs each DL model, matched on the SAME 50 two-class LORO
 folds (n=50 paired recordings):
 
-| vs | XGBoost median | DL median | XGBoost mean±sd | DL mean±sd | W | p |
-|---|---|---|---|---|---|---|
-| CNN | 0.950 | **0.980** | 0.852±0.183 | 0.714±0.375 | 435.0 | **0.117 (NOT significant)** |
-| GRU | 0.950 | 0.071 | 0.852±0.183 | 0.416±0.453 | 61.0 | 6.47e-08 |
-| LSTM | 0.950 | 0.837 | 0.852±0.183 | 0.639±0.405 | 295.0 | 2.65e-03 |
+| vs | XGBoost median | DL median | XGBoost mean±sd | DL mean±sd | W | raw p | Holm-adj p | median(XGB−DL) 95% boot CI |
+|---|---|---|---|---|---|---|---|---|
+| CNN | 0.950 | **0.980** | 0.852±0.183 | 0.714±0.375 | 435.0 | 1.17e-01 | 1.17e-01 (not sig.) | 0.0000 [-0.0104, 0.1091] |
+| GRU | 0.950 | 0.071 | 0.852±0.183 | 0.416±0.453 | 61.0 | 6.47e-08 | 1.94e-07 (SIGNIFICANT) | 0.4715 [0.0598, 0.6901] |
+| LSTM | 0.950 | 0.837 | 0.852±0.183 | 0.639±0.405 | 295.0 | 2.65e-03 | 5.31e-03 (SIGNIFICANT) | 0.0254 [-0.0002, 0.1940] |
 
-CNN's lower MEAN per-fold AUC is driven by a skewed tail of a few very bad folds, not by
-consistently worse typical performance -- its MEDIAN per-fold AUC (0.980) is actually
-higher than XGBoost's, and the paired test cannot reject "no difference" for CNN. XGBoost
-is reliably better than GRU and LSTM fold-by-fold (both p<0.01).
-Source: `figdata13/deep/review/fair_loro_compare.{log,json}` (commit f0843fe).
+**CORRECTED WORDING**: for CNN the Wilcoxon test (after Holm correction across all 3 tests)
+cannot reject "no median difference," and the bootstrap 95% CI on the median paired
+difference (XGBoost − CNN) includes 0 ([-0.010, 0.109], width ~0.12). This is an **absence
+of evidence of a difference, not evidence of equivalence** -- no TOST-style equivalence
+test was run, and the CI is wide enough that a real difference up to ~0.11 AUC in either
+direction is still statistically compatible with the data. CNN's lower MEAN per-fold AUC
+is driven by a skewed tail of a few very bad folds (its MEDIAN, 0.980, is actually higher
+than XGBoost's 0.950). GRU and LSTM remain significantly worse than XGBoost fold-by-fold
+after Holm correction (both adjusted p<0.01); LSTM's bootstrap CI for the median difference
+is borderline (lower bound -0.0002, essentially touching 0) despite the significant
+Wilcoxon result -- the two tests ask slightly different questions (paired-sign test vs.
+CI on the median of differences) and are reported together rather than reconciled into one
+number.
+Source: `figdata13/deep/review/fair_loro_compare.{log,json}` (commits f0843fe, 1d242c2).
 
 ## Why does mean-per-fold LORO AUC look so much worse than held-out AUC?
 
@@ -52,48 +61,64 @@ positive/negative windows (a single short recording). **Pooled LORO AUC** -- con
 every fold's out-of-fold (y_true, score) into ONE test set before computing AUC -- is close
 to held-out AUC for every model:
 
-| | mean-per-fold LORO | pooled LORO | held-out | gap (held-out − pooled) |
+| | mean-per-fold LORO | pooled LORO | held-out AUC | gap (held-out − pooled) |
 |---|---|---|---|---|
-| CNN | 0.713±0.375 | 0.9245 | 0.9485 | 0.0240 |
-| GRU | 0.416±0.453 | 0.8896 | 0.9090 | 0.0195 |
-| LSTM | 0.639±0.405 | 0.8957 | 0.9306 | 0.0348 |
+| XGBoost | 0.852±0.183 (matched 50-fold) | **0.9364** | ~0.94 (reference, non-windowed eval) | ~0.004 |
+| CNN | 0.713±0.375 | **0.9245** | 0.9485 | 0.0240 |
+| GRU | 0.416±0.453 | **0.8896** | 0.9090 | 0.0195 |
+| LSTM | 0.639±0.405 | **0.8957** | 0.9306 | 0.0348 |
 
-The gap shrinks from 0.235-0.493 (mean-per-fold) to 0.020-0.035 (pooled). Conclusion: the
-large "LORO much worse than held-out" framing used in the original check-in was mostly a
-mean-of-noisy-small-folds artifact, not a real generalization problem.
+The gap shrinks from 0.235-0.493 (mean-per-fold) to 0.004-0.035 (pooled), for ALL FOUR
+models including XGBoost. Conclusion: the large "LORO much worse than held-out" framing
+used in the original check-in was mostly a mean-of-noisy-small-folds artifact, not a real
+generalization problem -- and this is not unique to the deep models; XGBoost's own
+mean-per-fold LORO (0.852) similarly understates its pooled/held-out performance (~0.94).
 Source: `figdata13/deep/review/pooled_loro.{log,json}` (commit 875c20c).
 
-## GRU evasion stronger-attack sanity check (item 4)
+## GRU evasion stronger-attack sanity check (item 4, CORRECTED for monotonicity + masking)
 
 The 64.6% combined baseline-detected evasion-survival figure was flagged as unverified
 until tested against a stronger attack. White-box confirmed (`pgd_attack` calls
-`det.model()` directly). Continuous PGD (Adam, lr=0.5, 50 iters x 5 restarts x 4 binary
-C/P combos, relaxing level/hb_inc continuously within their physical bounds) vs the
-original discrete 16-combo enumeration:
+`det.model()` directly).
 
-| type | discrete-attack recall | PGD recall | n_hit_budget | mean_logit_delta | mean_final_logit |
-|---|---|---|---|---|---|
-| low_slow | 341/346=0.986 | 341/346=**0.986** (unchanged) | 341/346 | -0.119 | +2.03 |
-| noise_match | 128/364=0.352 | 106/364=**0.291** (weaker under PGD) | 106/364 | -0.097 | +1.80 |
-| combined | 469/710=0.661* | 447/710=**0.630** | -- | -- | -- |
+**Monotonicity fix**: the first PGD-only pass reported a WORSE (higher-survival) number
+for low_slow than the discrete attack's previously-cited figure -- impossible for a
+genuinely stronger attack, and a sign the two numbers had been computed under inconsistent
+conditions, not that PGD regressed. Recomputing BOTH attacks together, on the identical
+baseline-detected windows, and reporting **worst-case survival (evaded by EITHER attack)**:
 
-(*the original combined figure, 469/726=0.646, included 16 poll_sync baseline-detections
-with 0 recall that are not part of this PGD re-check; 469/710 is the low_slow+noise_match-only
-subtotal for a fair comparison.)
+| type | n_baseline_detected | still(original) | still(PGD) | still(worst-case) |
+|---|---|---|---|---|
+| low_slow | 346 | 341 (0.9855) | 341 (0.9855) | **341 (0.9855)** -- identical, no discrepancy once computed consistently |
+| noise_match | 364 | 128 (0.3516) | 106 (0.2912) | **106 (0.2912)** -- PGD is a genuine, monotone improvement here |
 
-Diagnosis: mean_logit_delta is negative (not ~0) in both types, i.e. the optimizer
-consistently moves the decision logit in the evading direction -- **no gradient masking**.
-low_slow stays essentially untouched (mean final logit +2.03, far above the decision
-boundary) because the model's decision surface for that attack type is genuinely far from
-what the 2 continuous + 2 binary knobs can reach, not because the attack failed to run.
-noise_match is LESS robust under the stronger attack (recall dropped further, 0.352->0.291).
+Source: `figdata13/deep/review/gradient_masking_check.{log,json}` (commit b0e9fe6).
 
-**Conclusion: the ~65% combined evasion-survival figure for GRU is corroborated in
-aggregate by this independent, stronger attack and can now be reported as a result (not
-merely "unverified") -- but it should be reported PER TYPE going forward**: low_slow is
-robust under both attacks; noise_match is only partially robust and gets weaker under a
-stronger attacker.
-Source: `figdata13/deep/review/gru_pgd_check.{log,json}` (commit dfe2c45).
+**Gradient-masking checks** (low_slow only, fixed-seed subsample n=60/346, since this is
+where PGD and the discrete attack agree and robustness is highest):
+- *Budget sweep* (widen level/heartbeat bounds from physical out to an unphysical ±500
+  range): physical 59/60 survive, 2x 59/60, 5x **0/60**, unbounded **0/60**. Survival
+  collapses to 0% once bounds are unconstrained -- the model IS attackable in principle,
+  just not within physically-plausible knob ranges. This rules out total masking: an
+  unbounded attack DOES reach ~100% evasion as expected of a non-masked gradient.
+- *Gradient-free cross-checks* at the physical budget: random search (500 samples/combo)
+  59/60 survive, SPSA (zeroth-order gradient estimate) 60/60 survive, PGD (true gradient)
+  59/60 survive. No gradient-free method outperforms PGD -> **no evidence of masking**.
+- *Transfer attack*: CNN's own discrete-attack adversarial windows (which evade CNN 100%
+  of the time on low_slow) replayed against GRU: only **1/60 (1.7%)** also evaded GRU --
+  a small, likely noise-level rate, not the broad "transfer succeeds where PGD fails"
+  pattern that would indicate masking.
+
+**Conclusion**: low_slow robustness under physically-bounded attacks is genuine (not
+masked) -- corroborated by three independent methods (unbounded-budget sweep, gradient-free
+search, cross-model transfer). The ~65% combined evasion-survival figure for GRU can now be
+reported with this caveat removed, but must be presented **per type**: low_slow is robustly
+undetectable by evasion within physical bounds (0.986 survival, three ways verified);
+noise_match is only partially robust and gets WEAKER under a stronger attacker (0.352 ->
+0.291 survival) -- the combined 65% figure averages a near-ceiling type with a
+partially-breakable one and should not be quoted as one number without this breakdown.
+Source: `figdata13/deep/review/gru_pgd_check.{log,json}` (commit dfe2c45),
+`figdata13/deep/review/gradient_masking_check.{log,json}` (commit b0e9fe6).
 
 ## Leakage and group-ID hygiene (item 1 + follow-up)
 
