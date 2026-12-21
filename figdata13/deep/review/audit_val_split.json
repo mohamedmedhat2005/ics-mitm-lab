@@ -1,0 +1,21 @@
+{
+  "gru_pgd_check_gru_reconstruction": {
+    "arch": "gru",
+    "val_windows": 3474,
+    "val_benign_windows": 2114,
+    "thr5": 0.8154191970825195,
+    "val_benign_n": 2114,
+    "realised_val_fp": 0.07000946073793755,
+    "used_fallback": false
+  },
+  "gradient_masking_check_cnn_reconstruction": {
+    "arch": "cnn",
+    "val_windows": 3474,
+    "val_benign_windows": 2114,
+    "thr5": 0.9079831838607788,
+    "val_benign_n": 2114,
+    "realised_val_fp": 0.050141911069063384,
+    "used_fallback": false
+  },
+  "verdict_both_valid": true
+}
