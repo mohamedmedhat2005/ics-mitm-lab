@@ -1,0 +1,21 @@
+Phase 2.7 step 7 REVIEW item 1: leakage check
+======================================================================
+(a) CONTENT (md5) overlap train<->heldout: 0 -- PASS, run-disjoint by content
+(b) filename/recording-ID string collisions: 43/109 train recordings share a literal name with a heldout recording (different content, confirmed by (a)). Example: ['attack_hb_perfect_1.csv', 'attack_hb_perfect_2.csv', 'attack_hb_perfect_3.csv']
+    This is a HYGIENE RISK (recording IDs are not globally unique across splits), not by
+    itself leakage: deep_models.py calls make_windows(train) and make_windows(ho) in TWO
+    SEPARATE calls (confirmed by reading main()); groups/LORO/GroupKFold only ever operate
+    on gtr_w (train-only group array). The two dataframes are never concatenated before
+    grouping, so a same-named train/heldout pair is never treated as one GroupKFold group.
+    RECOMMENDATION (not yet applied): prefix recording IDs by split ('train_'/'heldout_')
+    to remove the collision risk for any FUTURE script that might merge the frames.
+(c) train windows: 11636, all group ids are TRAIN recordings: PASS
+    heldout windows: 4917, all group ids are HELDOUT recordings: PASS
+    (no window array is ever built from a merged train+heldout frame -- each call to make_windows() takes ONE split's dataframe only, so cross-split window construction is structurally impossible, not just empirically absent)
+
+window stride: 1 sample (overlapping windows within a recording); W=10
+stride does not matter for train/heldout leakage since windows never cross a recording,
+and recordings never cross the train/heldout split boundary (separate directories/files,
+separate make_windows() calls).
+
+VERDICT: PASS -- no leakage
