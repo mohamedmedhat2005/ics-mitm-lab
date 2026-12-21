@@ -220,9 +220,14 @@ never affected: `figdata13/deep/review/paper_numbers_audit.md`,
 `figdata13/deep/review/seed42_val_split_check.md`). The broken first attempt is archived at
 `figdata13/deep/review/broken_val_split_bug/` and excluded from every table below.
 
-3-seed (42, 1, 7) mean±sd, FIXED code only. **Column definition, made explicit (review
-follow-up -- the earlier "evasion rate" label was ambiguous)**: the last column is
-`evasion.attack_recall_among_baseline_detected.rate` from each results.json, i.e. **the
+3-seed (42, 1, 7) mean±sd (population sd, `numpy.std` default `ddof=0`, n=3 -- noted per
+advisor review; with sample sd `ddof=1` the same GRU last-column value would read 0.377 ±
+0.243, not 0.377 ± 0.198), FIXED code only. **Column definition, made explicit (review
+follow-up -- the earlier "evasion rate" label was ambiguous), cited from code**: the last
+column is `evasion.attack_recall_among_baseline_detected.rate` from each results.json,
+computed in `deep_models.py`'s `evasion_eval()` as `still[i] = 1 if mp >= thr else 0`
+(line 336) then `k = still[mask].sum(); n = mask.sum()` (line 340) where `mp` is the
+attacker's best (minimum-score) evasion attempt on a baseline-detected window -- i.e. **the
 fraction of baseline-detected attack windows that are STILL DETECTED after the knob
 attack** -- a DETECTION RECALL under attack, NOT an attacker success rate. **Higher = MORE
 robust** (fewer windows evaded by the attacker); **lower = LESS robust** (more windows
@@ -321,71 +326,99 @@ gru/42, gru/7, lstm/42, lstm/1, lstm/7) -- post-hoc calibration fit on val does 
 generalize to held-out Brier; if anything it more often hurts than helps.
 
 **NEGATIVE FINDING -- held-out AUC changed after calibration in 9/9 cases**, which should be
-mathematically impossible for a monotonic transform. Root cause (confirmed by direct
-reproduction, not speculation): the chosen calibrator is `IsotonicRegression(out_of_bounds=
-"clip")` in every case, and `clip` maps any held-out raw score ABOVE/BELOW the validation
-split's observed max/min to the SAME boundary calibrated value -- collapsing distinct,
-correctly-ordered held-out scores into ties whenever held-out probabilities fall outside the
-(smaller) validation sample's observed range, which happens routinely given the two splits
-are different recordings. This changes AUC and can shift recall substantially: GRU seed=1 at
-the 5% FP target is the worst case, held-out recall collapsing from 0.690 to 0.173 (val FP
-was badly overshooting target before calibration at 0.1305 vs the 0.05 target, so some
-correction was expected, but the AFTER threshold overshoots in the OPPOSITE direction,
-val_fp=0.0015 -- a symptom of the same out-of-sample instability, not a clean fix).
-Full mechanism and a minimal reproduction: `figdata13/deep/review/posthoc_calibration_auc_change_explained.md`.
+mathematically impossible for a monotonic transform. **Root cause, corrected after a second
+check prompted by advisor review (the first-pass writeup overclaimed out-of-sample clipping
+as THE cause; it is a real but minor contributor)**: the chosen calibrator is
+`IsotonicRegression(out_of_bounds="clip")` in every case. Its step-function output ties
+together many DISTINCT raw scores -- both the few that fall outside the validation range
+(clipped to the boundary) and, more importantly, many that fall INSIDE it but land on the
+same flat step of the fitted isotonic function. The in-range ties are the larger effect (see
+the XGBoost section below, where excluding the out-of-range points barely moves the AUC gap
+at all). Three of the 9 deep-model runs show this directly as a THRESHOLD problem rather
+than only an AUC one: GRU seed=1's fp1 and fp5 "after" thresholds are IDENTICAL
+(0.7466244101524353 for both), because the tie-aware scan has no intermediate achieved value
+between them -- the calibrator's plateau structure is too coarse to separate a 1% and a 5%
+target; CNN seed=42 and LSTM seed=1's fp1 "after" thresholds both land at `1.000001`
+(unreachable), giving val_fp=0 and held-out recall=0, because no achieved calibrated
+val-benign value is low enough to hit even the loosest (1%) target without exceeding it by a
+large plateau jump. This can shift recall substantially: GRU seed=1 at the 5% FP target is
+the worst case, held-out recall collapsing from 0.690 to 0.173 (val FP was badly overshooting
+target before calibration at 0.1305 vs the 0.05 target, so some correction was expected, but
+the AFTER threshold overshoots in the OPPOSITE direction, val_fp=0.0015 -- a symptom of the
+same plateau-granularity instability, not a clean fix).
+Full mechanism (corrected) and a minimal reproduction: `figdata13/deep/review/posthoc_calibration_auc_change_explained.md`.
 
 **Conclusion**: post-hoc calibration on this dataset is not a safe, ranking-preserving
 operation out of sample for the deep models -- it improves validation-set calibration
 (Brier) as expected, but its effect on held-out metrics (Brier, AUC, recall@target) is
-inconsistent (sometimes better, sometimes much worse) and driven partly by an isotonic
-edge-clipping artifact rather than purely by better threshold placement. This should not be
-adopted as a blanket fix for the earlier-reported FP-rate threshold drift (item 3) without
-further work (e.g. a calibrator without hard clipping, or regularizing against a wider
-training range).
+inconsistent (sometimes better, sometimes much worse) and driven mainly by isotonic
+regression's piecewise-constant (plateau/tie) output, not purely by better threshold
+placement. This should not be adopted as a blanket fix for the earlier-reported FP-rate
+threshold drift (item 3) without further work (e.g. a calibrator with finer-grained or
+smoothed output instead of hard steps).
 Source: `figdata13/deep/review/posthoc_calibration.{log,json}`,
 `figdata13/deep/review/posthoc_calibration_auc_change_explained.md`.
 
-## Does the isotonic edge-clipping effect also hit the DEPLOYED XGBoost detector? (pre-push check)
+## Does the isotonic-ties effect also hit the DEPLOYED XGBoost detector? (pre-push check, REVISED)
 
 The deployed XGBoost's headline paper numbers (held-out AUC, recall@1%/5% FP, confusion
-counts) were already confirmed to come from **the CALIBRATED score**, not raw: eval_light2.py's
-main() computes `p_ho = cal.proba(Xho)` (the isotonic-calibrated held-out score) and reports
-AUC/thresholds/recall from that -- not from the base XGBoost model's raw `predict_proba`.
-This is correct, intended behavior (the deployed detector IS the calibrated one), but it
-means the same `IsotonicRegression(out_of_bounds="clip")` mechanism identified for the deep
-models is structurally present here too. Reconstructed deterministically (same deployed
-params, seed=42) and compared raw vs calibrated:
+counts, operating-point tables) come from **the CALIBRATED score**, not raw: eval_light2.py's
+main() computes `p_ho = cal.proba(Xho)` and reports AUC/thresholds/recall from that, with
+`K=1` (no debounce) selected for both the fp1 and fp5 operating points in `results2.json`
+(`tuned_K: 1` in both), so this check's single-sample (K=1) numbers compare directly to the
+paper's. This is correct, intended behavior (the deployed detector IS the calibrated one),
+but it means the same isotonic-ties mechanism identified for the deep models (commit
+f024e4d) is structurally present here too. Reconstructed deterministically (same deployed
+params, seed=42):
 
-- **Determinism**: reconstructed calibrated held-out AUC = 0.9415298817141748, matching the
-  stored/paper number exactly.
-- **Held-out AUC**: raw=0.943532, calibrated=0.941530 -- **not unchanged** (differs by
-  0.0020). Calibration DID change the held-out ranking here too, via the same mechanism
-  (29/5313 = 0.55% of held-out points fall outside the validation sample's observed raw-score
-  range and get clipped to the isotonic boundary value).
-- **Held-out Brier**: raw=0.0954, calibrated=0.0895 -- **calibration HELPS held-out Brier**
-  for XGBoost (unlike 7/9 of the deep-model cases, where it hurt).
-- **Recall@1%/5% FP, raw vs calibrated**:
+- **Determinism**: reconstructed thresholds (0.6334842443466187 at fp1, 0.6334841847419739
+  at fp5) and held-out FP rates (0.0064, 0.0442) match `results2.json`'s stored
+  `operating_points.fp1/fp5` exactly.
+- **CORRECTED MECHANISM (this was wrong in the first pass of this check and in
+  posthoc_calibration_auc_change_explained.md -- fixed before push, per advisor review)**:
+  the held-out AUC change is NOT primarily caused by out-of-range clipping. Restricting the
+  AUC comparison to only the 5284/5313 (99.45%) held-out points that fall INSIDE the
+  validation sample's observed raw-score range still shows essentially the same AUC gap
+  (raw=0.9426 vs calibrated=0.9406, a 0.0020 drop -- same size as the full-sample drop of
+  0.9435 vs 0.9415). **The real mechanism is isotonic regression's piecewise-constant
+  (step-function) output: many distinct in-range raw scores land on the same flat step and
+  are collapsed to IDENTICAL calibrated values (ties), not only the few out-of-range points.**
+  Out-of-range clipping is a real, present, but minor contributor (<0.55% of points), not the
+  main driver. The deep-model write-up is corrected to match (see below).
+- **The fp1/fp5 threshold anomaly (a direct instance of this ties problem, now in the
+  paper's own operating points)**: the fp1 and fp5 thresholds (0.63348424... and
+  0.63348418...) differ by only ~6e-8 -- both FP targets' quantile cutoffs landed on
+  essentially the SAME isotonic plateau. Their REALISED validation FP rates are 1.16% (at the
+  nominal 1% target -- already an 16% relative overshoot) and 6.89% (at the nominal 5%
+  target -- a 38% relative overshoot); the corresponding held-out FP rates (0.64%, 4.42%) are
+  each undershoots of their own validation-realised rate, consistent with generalization gap
+  on top of the plateau imprecision. This is not catastrophic for XGBoost (unlike 3 of the 9
+  deep-model cases below) but it is the same granularity problem, present in the live paper
+  numbers.
+- **Held-out Brier**: raw=0.0954, calibrated=0.0895 -- calibration helps Brier for XGBoost.
+- **Recall, compared LIKE-FOR-LIKE at matched held-out FP (via the RAW model's own ROC
+  curve, not at mismatched FP levels as the first pass of this check did)**:
 
-  | target | raw thr | raw held-out FP | raw recall | calibrated thr | calibrated held-out FP | calibrated recall |
-  |---|---|---|---|---|---|---|
-  | 1% | 0.9410 | 0.0015 | 0.3445 | 0.6335 | 0.0064 | 0.3531 |
-  | 5% | 0.8826 | 0.0177 | 0.4624 | 0.6335 | 0.0442 | 0.5424 |
+  | matched held-out FP | RAW recall at that FP | CALIBRATED recall (paper number) |
+  |---|---|---|
+  | ~0.0064 (fp1 calibrated operating point) | 0.397 | 0.353 |
+  | ~0.0442 (fp5 calibrated operating point) | 0.553 | 0.542 |
 
-  The RAW threshold badly UNDERSHOOTS both nominal FP targets (0.15% vs 1% target; 1.77% vs
-  5% target) -- i.e. the raw (uncalibrated) XGBoost score is itself poorly scaled relative to
-  the FP targets. The CALIBRATED threshold lands much closer to both nominal targets (0.64%
-  vs 1%; 4.42% vs 5%) and has HIGHER recall at both. **Net effect for XGBoost: calibration is
-  beneficial here** -- it is affected by the same out-of-sample edge-clipping phenomenon as
-  the deep models (the AUC did measurably change, 0.9435 -> 0.9415, confirming the mechanism
-  is general, not deep-learning-specific), but at only 0.55% of held-out points affected (vs
-  a much larger, unquantified fraction in several of the deep-model cases) the net effect on
-  calibration quality and threshold accuracy is positive rather than negative.
+  **Corrected verdict (the first pass's "calibration is beneficial, higher recall" claim was
+  wrong -- it was comparing recall at two DIFFERENT FP levels, not the same one)**: at a fixed
+  held-out FP, the RAW (uncalibrated) score is actually as good or very slightly BETTER than
+  the calibrated score for ranking attack vs benign windows at these two cutoffs. Calibration's
+  real, verified benefit for XGBoost is a better-scaled validation-to-held-out threshold
+  transfer (closer realised-FP-to-target match) and Brier, not better ranking -- the ranking
+  (AUC) is, if anything, very slightly worse after calibration, same direction as most of the
+  deep-model cases, just much smaller in magnitude here.
 
-**No number is changed as a result of this check.** The existing paper figure (0.9415
-calibrated held-out AUC) is confirmed correct and intentional -- it is the number the
-deployed detector actually produces, reconstructed exactly. This check adds the raw-vs-
-calibrated comparison as new diagnostic context, it does not revise anything silently.
-Source: `figdata13/deep/review/xgb_calibration_audit.{log,json}`.
+**No paper number is changed as a result of this check.** The existing figures (0.9415
+calibrated held-out AUC; the fp1/fp5 operating-point tables) are confirmed correct and
+reproduced exactly. This check adds the raw-vs-calibrated, matched-FP comparison as new
+diagnostic context; it revises nothing silently -- it corrects this check's own first-pass
+analysis instead, which is reported rather than hidden.
+Source: `figdata13/deep/review/xgb_calibration_audit.{log,json}`, `figdata12/models2/results2.json`.
 
 ## Step 7 review round: CLOSED
 
