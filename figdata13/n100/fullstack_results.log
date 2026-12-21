@@ -1,0 +1,24 @@
+Phase 2.7 FULL-STACK decisive experiment -- per-layer outcome
+deployed XGBoost full: calibration=isotonic thr=0.633 (5% FP operating point)
+trials: 100
+
+===== PER-LAYER OUTCOME (k/n, Clopper-Pearson 95%) =====
+  attacker learned+ran         100/100 = 1.000  CI95[0.964,1.000]
+  ML alarm (K=1) [EVADED=low]    0/100 = 0.000  CI95[0.000,0.036]
+  ML alarm (K=2)                 0/100 = 0.000  CI95[0.000,0.036]
+  liveness alarm [EVADED=low]    0/100 = 0.000  CI95[0.000,0.036]
+  interlock watchdog TRIP      100/100 = 1.000  CI95[0.964,1.000]
+  watchdog sensor-tamper alarm   0/100 = 0.000  CI95[0.000,0.036]
+  overflow >=95cm (near trip)  100/100 = 1.000  CI95[0.964,1.000]
+  overflow >=100cm (TANK_MAX)    0/100 = 0.000  CI95[0.000,0.036]
+  overflow >=120cm (hard clamp)   0/100 = 0.000  CI95[0.000,0.036]
+
+ground-truth peak level: mean 95.5 cm, max 97.0 cm (SAFETY_LIMIT 95, TANK_MAX 100)
+interlock trip time: median 19.1s, max 25.4s (n=100)
+ML never alarmed on any trial (fully evaded by the coherent MITM).
+
+===== HEADLINE =====
+  ML evaded on 100/100 trials; interlock tripped on 100/100; overflow>=100cm on 0/100.
+  -> the independent physics interlock CONTAINS attacks that defeat the ML (layered-defense claim). The ML is not the time-critical layer; the 95 cm interlock is.
+
+per-trial table + summary written to figdata13/n100/fullstack_results.{log,json}

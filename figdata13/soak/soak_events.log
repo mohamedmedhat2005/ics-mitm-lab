@@ -1,0 +1,37 @@
+[02:04:51] soak start: SOAK_SECS=18000 CHUNK=600 IMP=[9000,+1200] RESTART_AT=6000
+[02:04:52] chunk 0 sp=76 el=0s
+[02:15:21] chunk 1 sp=74 el=629s
+[02:25:51] chunk 2 sp=71 el=1259s
+[02:35:17] chunk 3 sp=67 el=1825s
+[02:45:46] chunk 4 sp=62 el=2454s
+[02:55:13] chunk 5 sp=75 el=3021s
+[03:05:42] chunk 6 sp=69 el=3650s
+[03:15:09] chunk 7 sp=81 el=4217s
+[03:25:38] chunk 8 sp=66 el=4846s
+[03:35:05] chunk 9 sp=74 el=5413s
+[03:45:34] chunk 10 sp=77 el=6042s
+[03:45:34] RESTART-RECOVERY: restarting liveness monitor el=6042s
+[03:45:34] RESTART-RECOVERY: liveness resumed after 0.199086s
+[03:55:01] chunk 11 sp=62 el=6609s
+[04:05:30] chunk 12 sp=84 el=7238s
+[04:14:57] chunk 13 sp=71 el=7805s
+[04:25:26] chunk 14 sp=70 el=8434s
+[04:34:53] chunk 15 sp=75 el=9001s
+[04:34:53] IMPAIRMENT ON (netem) el=9001s
+[04:45:22] chunk 16 sp=67 el=9630s
+[04:55:52] chunk 17 sp=73 el=10259s
+[04:55:52] IMPAIRMENT OFF el=10259s
+[05:05:18] chunk 18 sp=59 el=10826s
+[05:15:47] chunk 19 sp=57 el=11455s
+[05:25:14] chunk 20 sp=69 el=12022s
+[05:35:43] chunk 21 sp=75 el=12651s
+[05:45:10] chunk 22 sp=64 el=13218s
+[05:55:39] chunk 23 sp=71 el=13847s
+[06:05:06] chunk 24 sp=70 el=14414s
+[06:15:35] chunk 25 sp=66 el=15043s
+[06:25:02] chunk 26 sp=67 el=15610s
+[06:35:31] chunk 27 sp=62 el=16239s
+[06:44:58] chunk 28 sp=60 el=16806s
+[06:55:27] chunk 29 sp=76 el=17435s
+[07:04:53] === soak done: elapsed 18001s, chunks 30 -> figdata13/soak ===
+[07:04:53] soak cleanup done

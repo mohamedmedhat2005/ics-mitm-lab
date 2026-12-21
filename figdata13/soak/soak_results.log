@@ -1,0 +1,50 @@
+Phase 2.7 step 5: SCALED SOAK analysis
+======================================================================
+duration: 4.98 h over 286 monitor samples
+liveness false alarms: 0  (0.00/h)
+watchdog false trips : 0  (0.00/h)
+RAM available: first 12984 MB, last 12991 MB, slope +1.4 MB/h
+  plc CPU%: mean 3.0 max 4.0
+  hmi CPU%: mean 0.9 max 3.0
+  ids CPU%: mean 0.2 max 0.3
+  phase 'benign': 266 samples
+  phase 'impair': 20 samples
+restart recovery: 0.20 s
+
+Offline detector false-alarms on benign telemetry (deployed XGBoost @5% FP, cross-channel TAU=5):
+  benign rows scored: 17319 (~4.81 h at 1 Hz)
+  deployed XGBoost false alarms: K1 0 (0.0/h), K2 0 (0.0/h)
+  cross-channel false alarms  : 0 (0.0/h)
+  per-chunk (chunk, rows, ml_K1, ml_K2, xc):
+    chunk 0: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 1: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 10: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 11: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 12: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 13: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 14: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 15: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 16: rows 599  ml_K1 0  ml_K2 0  xc 0
+    chunk 17: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 18: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 19: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 2: rows 555  ml_K1 0  ml_K2 0  xc 0
+    chunk 20: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 21: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 22: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 23: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 24: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 25: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 26: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 27: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 28: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 29: rows 550  ml_K1 0  ml_K2 0  xc 0
+    chunk 3: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 4: rows 555  ml_K1 0  ml_K2 0  xc 0
+    chunk 5: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 6: rows 555  ml_K1 0  ml_K2 0  xc 0
+    chunk 7: rows 600  ml_K1 0  ml_K2 0  xc 0
+    chunk 8: rows 555  ml_K1 0  ml_K2 0  xc 0
+    chunk 9: rows 600  ml_K1 0  ml_K2 0  xc 0
+
+written: figdata13/soak/soak_results.log and figdata13/soak/CHECKIN_step5.md
