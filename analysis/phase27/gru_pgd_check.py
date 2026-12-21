@@ -89,12 +89,18 @@ def reconstruct_gru():
     return det, thr5, Xho_w, yho_w, aho_w, match
 
 
-def pgd_attack(det, window, thr):
+def pgd_attack(det, window, thr, restarts=None, iters=None, level_bounds=None, hb_bounds=None):
     """window: (W,F) numpy. Continuous PGD over level + heartbeat-rate offset (uniformly
     applied to every row), combined with the 2 binary knobs C (coherent redundant) and
     P (hide pump); L (report-safe-level) and H (forge-heartbeat) are now CONTINUOUS instead
     of the discrete {0,1} of the original attack. RESTARTS x ITERS gradient steps, projected
-    back into physically-bounded ranges each step. Returns (min_prob, hit_budget:bool)."""
+    back into physically-bounded ranges each step. Returns (min_prob, hit_budget:bool, margin).
+
+    level_bounds/hb_bounds: optional (lo, hi) overrides for a budget sweep (review follow-up);
+    default to the PHYSICAL bounds used in the original check (level in [70, level0], hb in
+    [0, 2])."""
+    RESTARTS_ = restarts if restarts is not None else RESTARTS
+    ITERS_ = iters if iters is not None else ITERS
     best_prob = 1.0
     hit_budget_all = True
     init_logits, final_logits = [], []
@@ -103,17 +109,18 @@ def pgd_attack(det, window, thr):
     # the reported level, same direction as the original L knob, but any amount in that range,
     # not just the fixed SAFE_TARGET=72); heartbeat-rate offset in [0, 2] increments/tick (can
     # only make the heartbeat advance faster or normally, not go backwards).
-    lo_level, hi_level = 70.0, level0
+    lo_level, hi_level = level_bounds if level_bounds is not None else (70.0, level0)
+    lo_hb, hi_hb = hb_bounds if hb_bounds is not None else (0.0, 2.0)
     for C in (0, 1):
         for P in (0, 1):
-            for restart in range(RESTARTS):
+            for restart in range(RESTARTS_):
                 rng = np.random.default_rng(SEED * 1000 + restart)
                 level_t = torch.tensor(rng.uniform(lo_level, hi_level), requires_grad=True)
-                hb_t = torch.tensor(rng.uniform(0.0, 2.0), requires_grad=True)
+                hb_t = torch.tensor(rng.uniform(lo_hb, hi_hb), requires_grad=True)
                 opt = torch.optim.Adam([level_t, hb_t], lr=LR)
                 evaded_this_restart = False
                 logit_val = None
-                for it in range(ITERS):
+                for it in range(ITERS_):
                     opt.zero_grad()
                     w2 = window.copy()
                     rows = []
@@ -166,7 +173,7 @@ def pgd_attack(det, window, thr):
                     opt.step()
                     with torch.no_grad():
                         level_t.clamp_(lo_level, hi_level)
-                        hb_t.clamp_(0.0, 2.0)
+                        hb_t.clamp_(lo_hb, hi_hb)
                     p = float(prob.detach())
                     logit_val = float(logit.detach())
                     if p < best_prob:

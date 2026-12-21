@@ -1,0 +1,61 @@
+{
+  "gru_determinism_match": true,
+  "cnn_determinism_match": true,
+  "monotone_worst_case": {
+    "low_slow": {
+      "n_baseline_detected": 346,
+      "still_detected_original": 341,
+      "still_detected_pgd": 341,
+      "still_detected_worst_case": 341,
+      "recall_original": 0.9855491329479769,
+      "recall_pgd": 0.9855491329479769,
+      "recall_worst_case": 0.9855491329479769
+    },
+    "noise_match": {
+      "n_baseline_detected": 364,
+      "still_detected_original": 128,
+      "still_detected_pgd": 106,
+      "still_detected_worst_case": 106,
+      "recall_original": 0.3516483516483517,
+      "recall_pgd": 0.29120879120879123,
+      "recall_worst_case": 0.29120879120879123
+    }
+  },
+  "subsample_n": 60,
+  "subsample_universe_n": 346,
+  "budget_sweep": {
+    "physical": {
+      "still_detected": 59,
+      "n": 60,
+      "rate": 0.9833333333333333
+    },
+    "2x": {
+      "still_detected": 59,
+      "n": 60,
+      "rate": 0.9833333333333333
+    },
+    "5x": {
+      "still_detected": 0,
+      "n": 60,
+      "rate": 0.0
+    },
+    "unbounded": {
+      "still_detected": 0,
+      "n": 60,
+      "rate": 0.0
+    }
+  },
+  "gradient_free_checks": {
+    "random_search_still_detected": 59,
+    "spsa_still_detected": 60,
+    "pgd_still_detected": 59,
+    "n": 60,
+    "verdict": "NO evidence of masking"
+  },
+  "transfer_attack": {
+    "n": 60,
+    "cnn_source_evaded": 60,
+    "transfer_evaded_gru": 1
+  },
+  "overall_masking_verdict": "budget sweep approaches 0% survival once unbounded (expected if genuinely attackable only at that extreme); gradient-free methods did not outperform PGD (no masking signal); 1/60 CNN-transfer windows evaded GRU (masking signal)"
+}

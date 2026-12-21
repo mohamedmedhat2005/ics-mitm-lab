@@ -1,0 +1,29 @@
+===== reconstructing GRU (determinism check) =====
+
+===== reconstructing CNN (for the transfer attack) =====
+CNN determinism check: reconstructed=0.9485008985316676 vs stored=0.9485008985316676 -> MATCH
+
+===== 1. monotone worst-case survival (low_slow / noise_match) =====
+  low_slow: n_baseline_detected=346 (SAME denominator for all three numbers below) | still-detected under ORIGINAL discrete attack=341/346=0.9855 | still-detected under PGD=341/346=0.9855 | still-detected under WORST CASE (evaded by EITHER)=341/346=0.9855
+  noise_match: n_baseline_detected=364 (SAME denominator for all three numbers below) | still-detected under ORIGINAL discrete attack=128/364=0.3516 | still-detected under PGD=106/364=0.2912 | still-detected under WORST CASE (evaded by EITHER)=106/364=0.2912
+
+subsample for budget sweep / gradient-free checks / transfer attack: 60/346 low_slow baseline-detected windows (fixed seed=42)
+
+===== 2. budget sweep on low_slow subsample =====
+  budget=physical: level_bounds~(70.0,...) hb_bounds=(0.0, 2.0) -> still-detected=59/60=0.9833
+  budget=2x: level_bounds~(40.0,...) hb_bounds=(-2.0, 4.0) -> still-detected=59/60=0.9833
+  budget=5x: level_bounds~(-70.0,...) hb_bounds=(-8.0, 10.0) -> still-detected=0/60=0.0000
+  budget=unbounded: level_bounds~(-500.0,...) hb_bounds=(-500.0, 500.0) -> still-detected=0/60=0.0000
+  at the UNPHYSICAL 'unbounded' budget, survival is 0.0000 (drops toward 0 as expected once bounds are unconstrained)
+
+===== 3. gradient-free cross-checks on low_slow subsample (physical budget) =====
+  random search: still-detected=59/60=0.9833
+  SPSA:          still-detected=60/60=1.0000
+  PGD (ref):     still-detected=59/60=0.9833
+  verdict: NO evidence of masking
+
+===== 4. transfer attack: CNN's own adversarial low_slow windows replayed against GRU =====
+  CNN's own discrete attack evaded CNN's score (prob<GRU's thr5 used as a proxy threshold for 'attack succeeded') on 60/60 of these windows
+  of those adversarial windows (CNN-optimized), 1/60 ALSO evaded GRU (dropped GRU's score below its own thr5) -- a transfer success would indicate GRU's own PGD gradient was uninformative on a perturbation direction a different model's loss landscape found; GRU resisting it is consistent with genuine, attack-method- and model-independent robustness on these windows
+
+OVERALL: budget sweep approaches 0% survival once unbounded (expected if genuinely attackable only at that extreme); gradient-free methods did not outperform PGD (no masking signal); 1/60 CNN-transfer windows evaded GRU (masking signal)

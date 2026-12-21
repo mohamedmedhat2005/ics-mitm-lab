@@ -1,0 +1,65 @@
+/home/test/ics-mitm-lab/analysis/phase27/deep_models.py:188: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot_loss += float(loss) * len(idx)
+===== reconstructing GRU (determinism check) =====
+    [reconstruct] epoch 1/15 loss=0.6747 avail_ram_mb=11670
+    [reconstruct] epoch 2/15 loss=0.5490 avail_ram_mb=11667
+    [reconstruct] epoch 3/15 loss=0.4804 avail_ram_mb=11680
+    [reconstruct] epoch 4/15 loss=0.4427 avail_ram_mb=11679
+    [reconstruct] epoch 5/15 loss=0.4170 avail_ram_mb=11678
+    [reconstruct] epoch 6/15 loss=0.4031 avail_ram_mb=11663
+    [reconstruct] epoch 7/15 loss=0.3867 avail_ram_mb=11658
+    [reconstruct] epoch 8/15 loss=0.3804 avail_ram_mb=11660
+    [reconstruct] epoch 9/15 loss=0.3727 avail_ram_mb=11661
+    [reconstruct] epoch 10/15 loss=0.3668 avail_ram_mb=11678
+    [reconstruct] epoch 11/15 loss=0.3618 avail_ram_mb=11683
+    [reconstruct] epoch 12/15 loss=0.3596 avail_ram_mb=11693
+    [reconstruct] epoch 13/15 loss=0.3537 avail_ram_mb=11694
+    [reconstruct] epoch 14/15 loss=0.3521 avail_ram_mb=11694
+    [reconstruct] epoch 15/15 loss=0.3479 avail_ram_mb=11693
+determinism check: reconstructed held-out AUC=0.9090337935568706 vs stored=0.9090337935568706 -> MATCH
+
+===== reconstructing CNN (for the transfer attack) =====
+    [reconstruct-cnn] epoch 1/15 loss=1.0145 avail_ram_mb=11671
+    [reconstruct-cnn] epoch 2/15 loss=0.3656 avail_ram_mb=11680
+    [reconstruct-cnn] epoch 3/15 loss=0.3687 avail_ram_mb=11679
+    [reconstruct-cnn] epoch 4/15 loss=0.3383 avail_ram_mb=11682
+    [reconstruct-cnn] epoch 5/15 loss=0.3504 avail_ram_mb=11678
+    [reconstruct-cnn] epoch 6/15 loss=0.3448 avail_ram_mb=11679
+    [reconstruct-cnn] epoch 7/15 loss=0.3402 avail_ram_mb=11680
+    [reconstruct-cnn] epoch 8/15 loss=0.3203 avail_ram_mb=11681
+    [reconstruct-cnn] epoch 9/15 loss=0.3358 avail_ram_mb=11678
+    [reconstruct-cnn] epoch 10/15 loss=0.3314 avail_ram_mb=11678
+    [reconstruct-cnn] epoch 11/15 loss=0.2998 avail_ram_mb=11674
+    [reconstruct-cnn] epoch 12/15 loss=0.3107 avail_ram_mb=11673
+    [reconstruct-cnn] epoch 13/15 loss=0.3078 avail_ram_mb=11677
+    [reconstruct-cnn] epoch 14/15 loss=0.2986 avail_ram_mb=11674
+    [reconstruct-cnn] epoch 15/15 loss=0.2979 avail_ram_mb=11680
+CNN determinism check: reconstructed=0.9485008985316676 vs stored=0.9485008985316676 -> MATCH
+
+===== 1. monotone worst-case survival (low_slow / noise_match) =====
+  low_slow: n_baseline_detected=346 (SAME denominator for all three numbers below) | still-detected under ORIGINAL discrete attack=341/346=0.9855 | still-detected under PGD=341/346=0.9855 | still-detected under WORST CASE (evaded by EITHER)=341/346=0.9855
+  noise_match: n_baseline_detected=364 (SAME denominator for all three numbers below) | still-detected under ORIGINAL discrete attack=128/364=0.3516 | still-detected under PGD=106/364=0.2912 | still-detected under WORST CASE (evaded by EITHER)=106/364=0.2912
+
+subsample for budget sweep / gradient-free checks / transfer attack: 60/346 low_slow baseline-detected windows (fixed seed=42)
+
+===== 2. budget sweep on low_slow subsample =====
+  budget=physical: level_bounds~(70.0,...) hb_bounds=(0.0, 2.0) -> still-detected=59/60=0.9833
+  budget=2x: level_bounds~(40.0,...) hb_bounds=(-2.0, 4.0) -> still-detected=59/60=0.9833
+  budget=5x: level_bounds~(-70.0,...) hb_bounds=(-8.0, 10.0) -> still-detected=0/60=0.0000
+  budget=unbounded: level_bounds~(-500.0,...) hb_bounds=(-500.0, 500.0) -> still-detected=0/60=0.0000
+  at the UNPHYSICAL 'unbounded' budget, survival is 0.0000 (drops toward 0 as expected once bounds are unconstrained)
+
+===== 3. gradient-free cross-checks on low_slow subsample (physical budget) =====
+  random search: still-detected=59/60=0.9833
+  SPSA:          still-detected=60/60=1.0000
+  PGD (ref):     still-detected=59/60=0.9833
+  verdict: NO evidence of masking
+
+===== 4. transfer attack: CNN's own adversarial low_slow windows replayed against GRU =====
+  CNN's own discrete attack evaded CNN's score (prob<GRU's thr5 used as a proxy threshold for 'attack succeeded') on 60/60 of these windows
+  of those adversarial windows (CNN-optimized), 1/60 ALSO evaded GRU (dropped GRU's score below its own thr5) -- a transfer success would indicate GRU's own PGD gradient was uninformative on a perturbation direction a different model's loss landscape found; GRU resisting it is consistent with genuine, attack-method- and model-independent robustness on these windows
+
+OVERALL: budget sweep approaches 0% survival once unbounded (expected if genuinely attackable only at that extreme); gradient-free methods did not outperform PGD (no masking signal); 1/60 CNN-transfer windows evaded GRU (masking signal)
+
+written to figdata13/deep/review/gradient_masking_check.{log,json}
