@@ -223,10 +223,13 @@ def select_params(arch, Xtr, ytr, gtr, candidates, epochs):
 
 
 def loro_cv(arch, hidden, X, y, groups, epochs):
-    """Strict leave-one-recording-out over ALL recordings (no subsampling)."""
+    """Strict leave-one-recording-out over ALL recordings (no subsampling).
+    Also returns per_fold_auc: {recording_id: auc} for two-class folds, so a fair paired
+    comparison against another model's LORO (matched by recording id) is possible later."""
     from sklearn.metrics import f1_score
     recs = sorted(set(groups))
     aucs, f1s = [], []
+    per_fold_auc = {}
     n_aborted = 0
     for ri, r in enumerate(recs):
         te = groups == r; tr = ~te
@@ -240,13 +243,16 @@ def loro_cv(arch, hidden, X, y, groups, epochs):
         pred = (p >= 0.5).astype(int)
         f1s.append(f1_score(yte, pred, zero_division=0))
         if len(set(yte)) > 1:
-            aucs.append(auc_safe(yte, p))
+            a = auc_safe(yte, p)
+            aucs.append(a)
+            per_fold_auc[str(r)] = a
     return {"n_recordings": len(recs), "auc_n": len(aucs),
             "auc_mean": float(np.mean(aucs)) if aucs else None,
             "auc_sd": float(np.std(aucs)) if aucs else None,
             "f1_mean": float(np.mean(f1s)) if f1s else None,
             "f1_sd": float(np.std(f1s)) if f1s else None,
-            "n_aborted_folds": n_aborted}
+            "n_aborted_folds": n_aborted,
+            "per_fold_auc": per_fold_auc}
 
 
 def per_type_recall(pred, yho, atypes):
@@ -301,29 +307,55 @@ def min_evasion_score_window(det, window):
     return float(probs[i]), int(cands[i][0])
 
 
-def evasion_eval(det, thr, Xho, yho, at_ho, max_rows=None):
-    """Evasion recall at a fixed threshold, honest about cost: evaluates EVERY attack window
-    unless max_rows caps it (documented if capped)."""
+def evasion_eval(det, thr, Xho, yho, at_ho, baseline_pred, max_rows=None):
+    """Evasion recall CONDITIONED ON BASELINE DETECTION (review item 5): you cannot "evade" a
+    detection that never fired. Only attack windows with baseline_pred==1 (already caught
+    before any attacker perturbation) are subjected to the knob search; the denominator is the
+    number of baseline-detected attack windows, NOT all attack windows. Attack types with ZERO
+    baseline detections are reported separately as "0/0" (undefined evasion rate), distinct
+    from a type that was detected and then evaded to 0."""
     atk = np.where(yho == 1)[0]
-    if max_rows is not None and len(atk) > max_rows:
+    baseline_detected = atk[baseline_pred[atk] == 1]
+    if max_rows is not None and len(baseline_detected) > max_rows:
         rng = np.random.default_rng(SEED)
-        atk = rng.choice(atk, size=max_rows, replace=False)
+        baseline_detected = rng.choice(baseline_detected, size=max_rows, replace=False)
         capped = True
     else:
         capped = False
     still = np.zeros(len(yho), dtype=int)
     knobs = []
-    for i in atk:
+    for i in baseline_detected:
         mp, nk = min_evasion_score_window(det, Xho[i])
         still[i] = 1 if mp >= thr else 0
         if still[i] == 0:
             knobs.append(nk)
-    mask = np.zeros(len(yho), dtype=bool); mask[atk] = True
+    mask = np.zeros(len(yho), dtype=bool); mask[baseline_detected] = True
     k = int(still[mask].sum()); n = int(mask.sum())
-    return {"attack_recall": {"k": k, "n": n, "rate": k / n if n else None, "ci95": clopper_pearson(k, n)},
-            "per_type": per_type_recall(still, yho, at_ho) if not capped else None,
+
+    # per-type breakdown over baseline-detected windows only, + separately flag 0-baseline types
+    per_type = OrderedDict()
+    zero_baseline_types = []
+    for at in ATTACK_TYPES:
+        type_atk = (at_ho == at) & (yho == 1)
+        n_base = int((baseline_pred[type_atk] == 1).sum())
+        if n_base == 0:
+            zero_baseline_types.append(at)
+            per_type[at] = {"k": 0, "n": 0, "recall": None, "ci95": (float("nan"), float("nan")),
+                            "note": "0 baseline detections -- evasion undefined, not 0.000"}
+        else:
+            type_mask = type_atk & mask
+            k_t = int(still[type_mask].sum()); n_t = int(type_mask.sum())
+            per_type[at] = {"k": k_t, "n": n_t, "recall": (k_t / n_t) if n_t else None,
+                            "ci95": clopper_pearson(k_t, n_t)}
+
+    return {"attack_recall_among_baseline_detected": {
+                "k": k, "n": n, "rate": k / n if n else None, "ci95": clopper_pearson(k, n)},
+            "per_type": per_type,
+            "zero_baseline_detection_types": zero_baseline_types,
             "knobs_to_evade_median": float(np.median(knobs)) if knobs else None,
-            "evaluated_rows": n, "capped": capped}
+            "evaluated_rows": n, "capped": capped,
+            "total_attack_windows": int(len(atk)),
+            "total_baseline_detected": int(len(baseline_detected)) if not capped else None}
 
 
 def _ci(t): return f"[{t[0]:.3f},{t[1]:.3f}]" if t[0] == t[0] else "[nan,nan]"
@@ -341,9 +373,15 @@ def main():
     ap.add_argument("--evasion-cap", type=int, default=400,
                     help="max attack windows scored for evasion (16x forward passes each; "
                          "caps wall-clock, documented in output if triggered)")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--tag", default=None, help="output filename tag, default = --arch")
     args = ap.parse_args()
+    global SEED
+    SEED = args.seed
+    el.SEED = args.seed   # also vary the core/val split (el.stratified_core_val uses el.SEED)
+    tag = args.tag or args.arch
     os.makedirs(OUTDIR, exist_ok=True)
-    LOG = open(os.path.join(OUTDIR, f"{args.arch}.log"), "w")
+    LOG = open(os.path.join(OUTDIR, f"{tag}.log"), "w")
     np.random.seed(SEED)
     log(f"Phase 2.7 step 7: deep model {args.arch} | seed {SEED} | W={W} | "
         f"{time.strftime('%Y-%m-%d %H:%M:%S')}")
@@ -398,8 +436,8 @@ def main():
     if aborted:
         log(f"FINAL FIT ABORTED: {reason} -- reporting OOM-risk as the result, no held-out numbers.")
         results["final_fit_aborted"] = reason
-        json.dump(results, open(os.path.join(OUTDIR, f"{args.arch}_results.json"), "w"), indent=2)
-        log(f"\nwritten to {OUTDIR}/{args.arch}_results.json (partial -- aborted)")
+        json.dump(results, open(os.path.join(OUTDIR, f"{tag}_results.json"), "w"), indent=2)
+        log(f"\nwritten to {OUTDIR}/{tag}_results.json (partial -- aborted)")
         LOG.close(); return
 
     pv_benign = det.proba(Xv)[yv == 0]
@@ -409,9 +447,12 @@ def main():
     results["heldout_auc"] = auc_ho
 
     ops = {}
+    pred5 = None
     for fp in FP_TARGETS:
         thr = e2.threshold_at_fp(pv_benign, fp)
         pred = (p_ho >= thr).astype(int)
+        if fp == 0.05:
+            pred5 = pred
         from sklearn.metrics import precision_recall_fscore_support
         P, R, F, S = precision_recall_fscore_support(yho_w, pred, labels=[0, 1], zero_division=0)
         atk = yho_w == 1; ben = yho_w == 0
@@ -436,14 +477,19 @@ def main():
     # ---- Part-A-style white-box evasion at the 5% FP operating point ----
     log(f"\n===== EVASION (5% FP operating point, windowed, cap={args.evasion_cap}) =====")
     thr5 = ops["fp5"]["threshold"]
-    ev = evasion_eval(det, thr5, Xho_w, yho_w, aho_w, max_rows=args.evasion_cap)
-    log(f"evasion recall: {ev['attack_recall']['rate']} CI{_ci(ev['attack_recall']['ci95'])} "
-        f"(evaluated {ev['evaluated_rows']} attack windows, capped={ev['capped']})")
+    ev = evasion_eval(det, thr5, Xho_w, yho_w, aho_w, pred5, max_rows=args.evasion_cap)
+    r = ev["attack_recall_among_baseline_detected"]
+    log(f"evasion recall AMONG BASELINE-DETECTED: {r['rate']} CI{_ci(r['ci95'])} "
+        f"(n={ev['evaluated_rows']} baseline-detected attack windows out of "
+        f"{ev['total_attack_windows']} total attack windows, capped={ev['capped']})")
+    if ev["zero_baseline_detection_types"]:
+        log(f"  zero-baseline-detection types (evasion UNDEFINED, not 0.000): "
+            f"{ev['zero_baseline_detection_types']}")
     results["evasion"] = ev
 
     results["avail_ram_mb_end"] = avail_mb()
-    json.dump(results, open(os.path.join(OUTDIR, f"{args.arch}_results.json"), "w"), indent=2)
-    log(f"\nwritten to {OUTDIR}/{args.arch}_results.json")
+    json.dump(results, open(os.path.join(OUTDIR, f"{tag}_results.json"), "w"), indent=2)
+    log(f"\nwritten to {OUTDIR}/{tag}_results.json")
     LOG.close()
 
 
