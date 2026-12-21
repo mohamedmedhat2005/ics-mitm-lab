@@ -1,0 +1,42 @@
+{
+  "_source": "figdata12/models2/results2.json (full feature set, 5-fold GroupKFold model selection by recording)",
+  "_seed": 42,
+  "_seed_locations": [
+    "analysis/phase27/eval_light.py:29 (SEED = 42)",
+    "analysis/phase27/eval_light2.py:34 (SEED = 42)",
+    "analysis/phase27/adv_evasion.py:38 (SEED = 42)"
+  ],
+  "LogisticRegression": {
+    "best_params": {"C": 1.0},
+    "note": "sklearn LogisticRegression(C=1.0, random_state=42). venv sklearn 1.10.0.dev deprecates bare C kwarg in some builds; alpha=1/C gives the identical fit if that warning blocks a run.",
+    "cv_auc_mean": 0.8781427020202328,
+    "cv_auc_sd": 0.018117246213861477
+  },
+  "RandomForest": {
+    "best_params": {"n_estimators": 300, "max_depth": 8, "min_samples_leaf": 20},
+    "note": "sklearn RandomForestClassifier(random_state=42)",
+    "cv_auc_mean": 0.9317471358916961,
+    "cv_auc_sd": 0.037143956267095865
+  },
+  "XGBoost": {
+    "best_params": {
+      "n_estimators": 300, "max_depth": 2, "learning_rate": 0.1,
+      "subsample": 0.8, "colsample_bytree": 0.8,
+      "min_child_weight": 1, "reg_lambda": 1.0
+    },
+    "note": "this is the DEPLOYED model. xgboost.XGBClassifier(**best_params, random_state=42). Isotonic calibration on a held-out calibration split (see eval_light2.calibrate). Operating threshold thr5 = 0.6335 at 5% FP on the held-out benign rows.",
+    "cv_auc_mean": 0.9296770393157541,
+    "cv_auc_sd": 0.03098389233079914,
+    "thr_at_5pct_fp": 0.6334841847419739
+  },
+  "cross_channel_detector": {
+    "type": "rule-based, no training",
+    "params": {"TAU_cm": 5, "debounce_K": 1},
+    "note": "TAU = SENSOR_MARGIN from shared/config.py. residual = max(operator_level) - ground_truth_reg6 (or reg0 vs reg6 for the off-path monitor). Alarm if residual > TAU for K consecutive samples."
+  },
+  "feature_set_FEAT_FULL_13": [
+    "level", "pump", "valve", "setpoint", "latch", "heartbeat", "redundant",
+    "dlevel", "hb_inc", "resid", "abs_resid", "phys_viol", "hb_frozen"
+  ],
+  "feature_set_RAW_7": ["level", "pump", "valve", "setpoint", "latch", "heartbeat", "redundant"]
+}

@@ -176,6 +176,7 @@ def main():
             ts = time.time()
             w.writerow([f"{ts:.3f}", time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(ts)),
                         args.session, f"{t_rel:.3f}"] + regs + [row_label])
+            f.flush()  # make each row visible immediately to a concurrent `tail`
             n += 1
 
             next_t += period
