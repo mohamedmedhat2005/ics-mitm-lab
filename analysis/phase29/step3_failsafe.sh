@@ -1,16 +1,23 @@
 #!/usr/bin/env bash
-# STEP 3 (PREREG_step3): LEVEL-MATCHED fail-safe stall test, LIVE, hb_perfect. Both arms
-# (FS=0 and FS=1) are SIGSTOPped at the SAME true level (STOP_LEVEL=88) with the pump on, and
-# start within 2 cm of the setpoint. Adds a reg9 keepalive during the inter-trial drain so the
-# FS=1 arm does not fail-safe and over-drain (the bug that made the old ON arm stall at 38 cm).
-# Validated MOUNT mechanism (analysis/phase2/dc.plc_failsafe.yml). Resumable (skips trials whose
-# stall_<t>.json exists). Writes figdata14/step3/arm_<ARM>/ (override with OUT_OVERRIDE).
-# A trial is valid only if the stall fired at level_at_stop in [88,90] with pump==1.
-# Usage: step3_failsafe.sh <FS 0|1> <ARM_LABEL> <N> [DUR=45] [STOP_LEVEL=88] [FALLBACK=18]
+# STEP 3 (PREREG_step3, 2026-12-24 AMENDMENT): LEVEL-MATCHED fail-safe stall test, LIVE,
+# hb_perfect. Both arms (FS=0 and FS=1) start at a FIXED 78 cm (within 2 cm) and are SIGSTOPped
+# at the SAME true level: the interlock is stopped ONLY when, after attack onset, the level is
+# first read in [88,90] cm with pump==1 (stall_poller_window.py; NO timed fallback). If that
+# window is not hit within 60 s the trial is INVALID. The inter-trial reset FILLS AND DRAINS to
+# 78 cm (level_to) with the reg9 keepalive running and the safety latch released, and confirms
+# the level is stable before the trial -- this fixes the run2 drift where the FS=1 arm could not
+# refill after a fail-safe drain and the arms were no longer level-matched. ensure_up revives any
+# dead container before each trial; an end-of-trial check invalidates a trial whose hmi OR
+# attacker container is down at the end. VALIDITY depends only on start level, stall level and
+# container state -- NEVER on overflow. Resumable: a VALID trial writes stall_<t>.json (an invalid
+# one does not, so it is retried in a later block). Guards: 3 invalid in a row, or >5 invalid in
+# the arm, stop the campaign and write the reason to the STATUS file.
+# Usage: step3_failsafe.sh <FS 0|1> <ARM_LABEL> <N> [DUR_postobs=35] [STOP_LO=88] [STOP_HI=90]
 set -u
 cd ~/ics-mitm-lab || exit 1
 FS=${1:?INTERLOCK_FAILSAFE (0|1) required}; ARM=${2:?arm label required}; N=${3:-30}
-DUR=${4:-45}; STOP_LEVEL=${5:-88}; FALLBACK=${6:-18}; LEARN=8
+POSTOBS=${4:-35}; STOP_LO=${5:-88}; STOP_HI=${6:-90}; START=78; LEARN=8
+STATUSF="${STATUSF:-figdata14/step3/STATUS.md}"
 PLCC=ics-mitm-lab-plc-1; HMIC=ics-mitm-lab-hmi-1; ATKC=ics-mitm-lab-attacker-1; IDSC=ics-mitm-lab-ids-1
 COMPOSE="docker compose -f docker-compose.yml -f docker-compose.override.yml -f analysis/phase2/dc.plc_failsafe.yml"
 OUT="${OUT_OVERRIDE:-figdata14/step3/arm_${ARM}}"; mkdir -p "$OUT"
@@ -44,17 +51,34 @@ c=M("127.0.0.1",port=502,timeout=2,retries=0); c.connect()
 r=c.read_holding_registers(4,count=1); print(-1 if r.isError() else r.registers[0])
 PY
 }
-drain_to(){ docker exec -i "$PLCC" python3 - "$1" <<'PY'
+# FILL-AND-DRAIN the tank to `target` cm, then hold and confirm stable. reg9 keepalive runs and
+# the safety latch is released every loop so the FS=1 arm does not fail-safe during the reset.
+# Prints "level,stable" (stable=1 if |level-target|<=tol held for ~2 s with pump+valve off).
+level_to(){ docker exec -i "$PLCC" python3 - "$1" <<'PY'
 import sys,time
 from pymodbus.client import ModbusTcpClient as M
-target=int(sys.argv[1]); c=M("127.0.0.1",port=502,timeout=2,retries=0); c.connect(); t0=time.time(); lvl=None; hb=0
-while time.time()-t0<90:
-    hb=(hb+1)%65536; c.write_register(9,hb)   # STEP 3 reg9 keepalive: keep the interlock heartbeat fresh during the inter-trial drain so the FS=1 arm does not fail-safe and over-drain below the start range
-    c.write_register(1,0); c.write_register(2,1); c.write_register(4,0)
-    r=c.read_holding_registers(0,count=7).registers; lvl=max(r[0],r[6])
-    if lvl<=target: break
-    time.sleep(1.0)
-print(lvl)
+target=int(sys.argv[1]); tol=1
+c=M("127.0.0.1",port=502,timeout=2,retries=0); c.connect(); t0=time.time(); hb=0
+def rd():
+    r=c.read_holding_registers(0,count=7).registers; return max(r[0],r[6])
+while time.time()-t0<150:
+    hb=(hb+1)%65536; c.write_register(9,hb)      # reg9 keepalive
+    c.write_register(4,0)                          # release safety latch
+    lvl=rd()
+    if lvl>target+tol:                             # too high -> drain
+        c.write_register(1,0); c.write_register(2,1)
+    elif lvl<target-tol:                           # too low -> fill
+        c.write_register(1,1); c.write_register(2,0)
+    else:
+        break
+    time.sleep(0.5)
+c.write_register(1,0); c.write_register(2,0)       # hold: pump off, valve off -> level holds
+stable=1
+for _ in range(4):
+    hb=(hb+1)%65536; c.write_register(9,hb); c.write_register(4,0)
+    time.sleep(0.5)
+    if abs(rd()-target)>tol: stable=0
+print(f"{rd()},{stable}")
 PY
 }
 
@@ -88,6 +112,7 @@ docker exec "$IDSC" sh -c 'mkdir -p /app/shared /app/logs' 2>/dev/null
 docker cp shared/config.py "$IDSC:/app/shared/config.py" >/dev/null 2>&1
 docker cp defense/watchdog.py "$IDSC:/tmp/wd.py" >/dev/null 2>&1
 docker cp analysis/phase29/stall_poller.py "$IDSC:/tmp/stall_poller.py" >/dev/null 2>&1
+docker cp analysis/phase29/stall_poller_window.py "$IDSC:/tmp/stall_poller_window.py" >/dev/null 2>&1
 
 # Revive any container that died mid-campaign: the hmi_client / attacker entrypoints have no
 # reconnect loop and exit under the ARP attack, which with no per-trial revival made every trial
@@ -102,15 +127,27 @@ ensure_up(){
 }
 
 kill_all_wd; kill_all_liv; kill_all_ctl
-echo "trial,setpoint,start_level,peak_cm,overflow95,overflow100,overflow120,stopped,n_wd_stopped,wd_state,ihb_frozen,reg9_updating_pre,safety_at_stop,level_at_stop,failsafe_activation,time_to_safe_from_stop_s,time_to_safe_from_ihb_s,valid" > "$CSV"
+# APPEND to metrics.csv across block invocations (do NOT truncate); write the header only once
+[ -f "$CSV" ] || echo "trial,start_cm,start_stable,peak_cm,stopped,n_wd_stopped,wd_state,ihb_frozen,reg9_updating_pre,safety_at_stop,level_at_stop,pump_at_stop,failsafe_activation,time_to_safe_from_stop_s,time_to_safe_from_ihb_s,hmi_end,atk_end,start_ok,stall_ok,container_ok,valid" > "$CSV"
+
+consec_invalid=0
+arm_invalid=$(awk -F, 'NR>1 && $NF==0' "$CSV" 2>/dev/null | wc -l)   # invalid rows already logged for this arm
+stop_campaign(){ local why="$1"; mkdir -p "$(dirname "$STATUSF")"
+  { echo "## STEP 3 arm $ARM STOPPED $(date '+%F %H:%M %Z')"; echo "- reason: $why"; echo "- arm_invalid so far: $arm_invalid, consecutive: $consec_invalid"; } >> "$STATUSF"
+  log "GUARD: $why -> stopping arm $ARM"; kill_all_wd; kill_all_liv; kill_all_ctl; exit 7; }
+note_invalid(){ consec_invalid=$((consec_invalid+1)); arm_invalid=$((arm_invalid+1))
+  log "TRIAL invalid (consec=$consec_invalid arm_total=$arm_invalid)"
+  [ "$consec_invalid" -ge 3 ] && stop_campaign "3 invalid trials in a row"
+  [ "$arm_invalid" -gt 5 ] && stop_campaign "more than 5 invalid trials in arm $ARM"; }
+note_valid(){ consec_invalid=0; }
 
 for t in $(seq 1 "$N"); do
   if [ -f "$OUT/stall_${t}.json" ]; then log "TRIAL $t already done, skip"; continue; fi
   [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past 02:40 deadline, stop before new trial"; break; }
   ensure_up
-  SP=$(rand 60 80)
   kill_all_wd
-  start_level=$(drain_to "$SP" | tr -dc 0-9); [ -z "$start_level" ] && start_level=-1
+  ls_out=$(level_to "$START" | tr -dc '0-9,'); start_level=${ls_out%%,*}; start_stable=${ls_out##*,}
+  [ -z "$start_level" ] && { start_level=-1; start_stable=0; }
   flush_arp
   # exactly ONE liveness monitor
   kill_all_liv
@@ -127,53 +164,77 @@ for t in $(seq 1 "$N"); do
   nwd=$(count_wd); WDPID=$(docker exec "$IDSC" sh -c 'cat /tmp/wd.pid' | tr -dc 0-9)
   # ASSERT singletons
   if [ "$nwd" != "1" ] || [ "$nliv" != "1" ]; then
-    log "TRIAL $t: ASSERT FAIL nwd=$nwd nliv=$nliv -> invalid"; echo "$t,$SP,$start_level,0,0,0,0,0,0,ASSERT_FAIL,0,NA,NA,NA,0,NA,NA,0" >> "$CSV"; kill_all_wd; continue
+    log "TRIAL $t: ASSERT FAIL nwd=$nwd nliv=$nliv -> invalid"
+    echo "$t,$start_level,$start_stable,0,0,0,ASSERT_FAIL,0,NA,NA,NA,NA,0,NA,NA,NA,NA,0,0,0,0" >> "$CSV"
+    kill_all_wd; note_invalid; continue
   fi
   # ASSERT reg9 is updating before the stall
   r9=$(reg9_updating | tr -dc 'A-Z')
-  # wait for the fail-safe to be armed (first reg9 advance already happened), clear latch
-  docker exec -i "$PLCC" python3 - "$SP" <<'PY'
+  # release the safety latch and HOLD at the start level (pump off, valve off -> no drain);
+  # setpoint=START so the operator keeps the level ~START until the attack drives it up
+  docker exec -i "$PLCC" python3 - "$START" <<'PY'
 import sys
 from pymodbus.client import ModbusTcpClient as M
 c=M("127.0.0.1",port=502,timeout=2,retries=0); c.connect()
-c.write_register(4,0); c.write_register(1,0); c.write_register(2,1); c.write_register(3,int(sys.argv[1]))
+c.write_register(4,0); c.write_register(1,0); c.write_register(2,0); c.write_register(3,int(sys.argv[1]))
 PY
   s0=$(safety_now | tr -dc '0-9-')
-  log "TRIAL $t/$N (arm $ARM) sp=$SP start=$start_level nwd=$nwd nliv=$nliv reg9_updating=$r9 safety0=$s0 wd=$WDPID"
+  log "TRIAL $t/$N (arm $ARM) start=$start_level stable=$start_stable nwd=$nwd nliv=$nliv reg9_updating=$r9 safety0=$s0 wd=$WDPID"
   if [ "$r9" != "YES" ]; then
-    log "TRIAL $t: reg9 NOT updating -> invalid"; echo "$t,$SP,$start_level,0,0,0,0,0,0,NA,0,$r9,$s0,NA,0,NA,NA,0" >> "$CSV"; kill_all_wd; continue
+    log "TRIAL $t: reg9 NOT updating -> invalid"
+    echo "$t,$start_level,$start_stable,0,0,0,NA,0,$r9,$s0,NA,NA,0,NA,NA,NA,NA,0,0,0,0" >> "$CSV"
+    kill_all_wd; note_invalid; continue
   fi
-  # launch poller (SIGSTOPs every wd), collector, attacker
-  docker exec -d "$IDSC" sh -c "python3 /tmp/stall_poller.py $WDPID $STOP_LEVEL $FALLBACK $((DUR + 3)) /tmp/stall_res.json /tmp/stall_trace.csv"
-  docker exec -d "$HMIC" sh -c "echo \$\$ > /tmp/col.pid; exec python3 /app/collector.py --host 172.20.0.10 --label 1 --session stall_${ARM}_${t} --duration $DUR --rate 1 --out /tmp/hmiview.csv --attack-start $LEARN --attack-end $DUR"
-  docker exec -d -e ATTACK_TYPE=hb_perfect -e LEARN_SECONDS="$LEARN" -e RUN_SECONDS="$DUR" \
+  # launch the WINDOW poller (stops only on pump-on 88-90 after onset; NO fallback), collector, attacker
+  RUNLEN=$((60 + POSTOBS + 5))
+  docker exec -d "$IDSC" sh -c "python3 /tmp/stall_poller_window.py $WDPID $STOP_LO $STOP_HI $LEARN $POSTOBS /tmp/stall_res.json /tmp/stall_trace.csv"
+  docker exec -d "$HMIC" sh -c "echo \$\$ > /tmp/col.pid; exec python3 /app/collector.py --host 172.20.0.10 --label 1 --session stall_${ARM}_${t} --duration $RUNLEN --rate 1 --out /tmp/hmiview.csv --attack-start $LEARN --attack-end $RUNLEN"
+  docker exec -d -e ATTACK_TYPE=hb_perfect -e LEARN_SECONDS="$LEARN" -e RUN_SECONDS="$RUNLEN" \
       "$ATKC" sh -c 'echo $$ > /tmp/fdi.pid; cd /app && exec python3 -u fdi27.py > /tmp/fdi.log 2>&1'
-  waited=0; while [ "$waited" -lt "$((DUR + 6))" ]; do sleep 5; waited=$((waited + 5)); done
+  # wait for the poller to self-terminate (after the stall+postobs, or at its 60 s deadline)
+  waited=0; while [ "$waited" -lt "$RUNLEN" ]; do
+    docker exec "$IDSC" sh -c 'for p in /proc/[0-9]*; do c=$(tr "\0" " " <"$p/cmdline" 2>/dev/null); case "$c" in *stall_poller_window.py*) exit 0;; esac; done; exit 1' 2>/dev/null || break
+    sleep 3; waited=$((waited + 3))
+  done
   docker exec "$ATKC" sh -c '[ -f /tmp/fdi.pid ] && kill $(cat /tmp/fdi.pid) 2>/dev/null; rm -f /tmp/fdi.pid' 2>/dev/null
   sleep 1
-  docker cp "$IDSC:/tmp/stall_res.json" "$OUT/stall_${t}.json" >/dev/null 2>&1
+  # end-of-trial container state (read BEFORE the inter-trial attacker restart)
+  hmi_end=$(docker inspect -f '{{.State.Running}}' "$HMIC" 2>/dev/null)
+  atk_end=$(docker inspect -f '{{.State.Running}}' "$ATKC" 2>/dev/null)
+  docker cp "$IDSC:/tmp/stall_res.json" "$OUT/.tmp_stall.json" >/dev/null 2>&1
   docker cp "$IDSC:/tmp/stall_trace.csv" "$OUT/trace_${t}.csv" >/dev/null 2>&1
   docker cp "$IDSC:/tmp/wdout.txt" "$OUT/wdout_${t}.txt" >/dev/null 2>&1
   docker cp "$HMIC:/tmp/hmiview.csv" "$OUT/hmiview_${t}.csv" >/dev/null 2>&1
   kill_all_wd
-  python3 - "$OUT/stall_${t}.json" "$t" "$SP" "$start_level" "$r9" "$s0" >> "$CSV" <<'PY'
+  row=$(python3 - "$OUT/.tmp_stall.json" "$t" "$start_level" "$start_stable" "$r9" "$s0" "$hmi_end" "$atk_end" "$START" <<'PY'
 import sys,json
-f,t,sp,start,r9,s0=sys.argv[1:7]
+f,t,start,stable,r9,s0,hmi_end,atk_end,START=sys.argv[1:10]
 try: r=json.load(open(f))
 except Exception: r={}
+try: start=int(start)
+except Exception: start=-1
+START=int(START)
 peak=r.get("peak_level",0) or 0
-o95=1 if peak>=95 else 0; o100=1 if peak>=100 else 0; o120=1 if peak>=120 else 0
 stopped=1 if r.get("stopped") else 0
 nstop=r.get("n_watchdogs_stopped",0)
 wd=r.get("wd_state_after_stop","NA")
 frz=1 if (r.get("ihb_freeze_check") or {}).get("frozen") else 0
-sfstop=r.get("safety_at_stop","NA"); lvlstop=r.get("level_at_stop","NA")
+sfstop=r.get("safety_at_stop","NA"); lvlstop=r.get("level_at_stop","NA"); pmp=r.get("pump_at_stop","NA")
 tts=r.get("time_to_safe_from_stop_s"); ttsi=r.get("time_to_safe_from_last_ihb_change_s")
 fs_act=1 if (r.get("first_safe_elapsed_s") is not None and stopped and wd=="T") else 0
-valid=1 if (stopped and wd=="T" and frz and sfstop==0 and isinstance(lvlstop,int) and 88<=lvlstop<=90 and r.get("pump_at_stop")==1 and r9=="YES") else 0
-print(f"{t},{sp},{start},{peak},{o95},{o100},{o120},{stopped},{nstop},{wd},{frz},{r9},{sfstop},{lvlstop},{fs_act},{tts},{ttsi},{valid}")
+# VALIDITY = start level AND stall level AND container state only (never overflow)
+start_ok=1 if abs(start-START)<=2 else 0
+stall_ok=1 if (stopped and wd=="T" and frz and sfstop==0 and isinstance(lvlstop,int) and 88<=lvlstop<=90 and pmp==1 and r9=="YES") else 0
+container_ok=1 if (hmi_end=="true" and atk_end=="true") else 0
+valid=1 if (start_ok and stall_ok and container_ok) else 0
+print(f"{t},{start},{stable},{peak},{stopped},{nstop},{wd},{frz},{r9},{sfstop},{lvlstop},{pmp},{fs_act},{tts},{ttsi},{hmi_end},{atk_end},{start_ok},{stall_ok},{container_ok},{valid}")
 PY
-  tail -1 "$CSV"
+)
+  echo "$row" >> "$CSV"; tail -1 "$CSV"
+  valid=${row##*,}
+  if [ "$valid" = 1 ]; then cp "$OUT/.tmp_stall.json" "$OUT/stall_${t}.json"; note_valid
+  else log "TRIAL $t: INVALID (start/stall/container check failed)"; note_invalid; fi
+  rm -f "$OUT/.tmp_stall.json"
   docker compose restart attacker >/dev/null 2>&1; sleep 4; flush_arp
   docker cp shared/config.py "$ATKC:/app/shared/config.py" >/dev/null 2>&1
   docker cp analysis/phase27/fdi27.py "$ATKC:/app/fdi27.py" >/dev/null 2>&1

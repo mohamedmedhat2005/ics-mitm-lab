@@ -44,3 +44,37 @@ per arm appended at the end for invalid trials.
 ## Stopping / safety
 Fixed seed, fixed timeout, no mid-run change. Cleanup on EXIT restores normal containers.
 Stop if free disk < 3 GB. No new trial after 02:40 Cairo.
+
+---
+
+## AMENDMENT 2026-12-24 (before the fixed re-run)
+
+Runs 1 and 2 are kept but are NOT primary results:
+- run1 (`figdata14/step3_run1_partial/`): 5+5 valid, then the HMI container died
+  (ConnectionException to the PLC, no reconnect) and every later trial failed the singleton
+  assert. Fixed by `ensure_up` (revive any dead container before each trial) + an end-of-trial
+  container check. Reported separately, never pooled.
+- run2 (`figdata14/step3_run2_unmatched/`): STOPPED because the arms were not level-matched.
+  Root cause: the reset `drain_to` could only drain, so after an FS=1 fail-safe drain the tank
+  could not refill and the ON-arm start/stall levels collapsed (80->39); and `SP=rand(60,80)`
+  with an 18 s timed fallback stalled the OFF arm below 88. Not a valid STEP 3 result.
+
+Primary result = the fixed re-run (`figdata14/step3/`), n=30 per arm, with these changes,
+applied IDENTICALLY to both arms:
+1. FIXED start level 78 cm (not 86: a start at 86 could reach 88 before the attack begins; 78 is
+   within 2 cm of the intended start band and leaves room for the attack to drive the climb).
+2. FILL-AND-DRAIN reset (`level_to`) with the reg9 keepalive running and the safety latch
+   released, holding pump and valve off and confirming the level is stable before the trial.
+3. NO timed fallback. The interlock is stopped ONLY when, after attack onset, the level is first
+   read in 88-90 cm with pump==1 (`stall_poller_window.py`). If that does not happen within 60 s
+   the trial is INVALID.
+4. metrics.csv is appended (never truncated); a VALID trial writes stall_<t>.json (an invalid one
+   does not, so it is retried in a later block). Interleaved OFF/ON in blocks.
+5. ensure_up before each trial; end-of-trial check invalidates a trial whose HMI or attacker
+   container is down at the end.
+
+VALIDITY depends ONLY on: start level (78 +/- 2 cm), stall level (stopped at 88-90 cm, pump==1,
+watchdog State 'T', reg9 frozen, safety 0 at stop), and container state (HMI and attacker running
+at trial end). It NEVER depends on the overflow / peak. Stopping guards: 3 invalid trials in a
+row, or more than 5 invalid in one arm, stop the campaign and write the reason to the STATUS file.
+No new trial after 02:40 Cairo; resumable tomorrow.
