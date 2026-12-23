@@ -179,7 +179,7 @@ each */fullstack_results.json + */indep/indep_results.json.
 
 ================================================================================
 ## TABLE VII (Emulated Compromise of Off-Path Read n=100)  (all MATCH)
-Sources: figdata14/compromised_channel/..results.json (bias/delay/freeze),
+Sources: figdata14/compromised_channel/compromised_channel_results.json (bias/delay/freeze),
          figdata14/g1_g2_followup/g1_g2.log (drift), figdata14/g3_followup/g3_results.json (latch).
 - Cross-ch alarm (cross_channel/detection/rate): bias/delay 100/100, freeze 0/100 | MATCH
 - Benign FP: bias-5 0, bias+5 94, delay2 0, delay4 9, freeze 0 (/100) | MATCH
