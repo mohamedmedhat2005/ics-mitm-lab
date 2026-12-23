@@ -64,6 +64,19 @@ bring_up(){ local cond="$1" rate; rate=$(cond_rate "$cond")
   return 0
 }
 
+# Revive any container that died mid-campaign before each trial. The hmi_client / attacker
+# entrypoints have no reconnect loop and exit on a modbus ConnectionException (confirmed in STEP
+# 3 from the HMI docker logs: "Failed to connect[ModbusTcpClient 172.20.0.10:502]"), so without a
+# per-trial revival one death invalidates every later trial. plc is only started here (never
+# recreated), so ids (sharing its netns) need not be recreated either.
+ensure_up(){
+  for _ in $(seq 1 20); do docker exec -i "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502,timeout=1);c.connect();exit(0 if not c.read_holding_registers(0,count=1).isError() else 1)" 2>/dev/null && break; docker start "$PLCC" >/dev/null 2>&1; sleep 1; done
+  for c in "$IDSC" "$HMIC" "$ATKC"; do
+    [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = true ] && continue
+    docker start "$c" >/dev/null 2>&1; sleep 2; log "ensure_up revived $c"
+  done
+}
+
 reset_latch(){ docker exec "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502);c.connect();c.write_register(4,0);c.write_register(1,0);c.write_register(2,1);c.write_register(3,$1);c.close()" 2>/dev/null; }
 ensure_ctl(){ docker exec "$HMIC" sh -c '[ -f /tmp/ctl.pid ] && kill -0 $(cat /tmp/ctl.pid) 2>/dev/null && exit 0; nohup python3 /app/hmi_ctl.py >/tmp/ctl.log 2>&1 & echo $! > /tmp/ctl.pid' 2>/dev/null; }
 
@@ -72,9 +85,10 @@ run_cond(){ local cond="$1" NA="$2" NB="$3" DUR="$4" OUT="$5"; local rate splo s
   rate=$(cond_rate "$cond"); splo=$(cond_splo "$cond"); sphi=$(cond_sphi "$cond"); mkdir -p "$OUT"
   make_config "$cond"; bring_up "$cond" || return 1
   local CSV="$OUT/metrics.csv"
-  [ -f "$CSV" ] || echo "tag,phase,cond,xdot,xbar_o,peak_meas,peak_pred,peak_err,warn_meas,warn_pred,warn_err,trip,ge100" > "$CSV"
+  [ -f "$CSV" ] || echo "tag,phase,cond,xdot,xbar_o,peak_meas,peak_pred,peak_err,warn_meas,warn_pred,warn_err,trip,ge100,hmi_end,atk_end,valid" > "$CSV"
   do_one(){ local tag="$1" phase="$2" sp="$3"
     [ -f "$OUT/pred_${tag}.json" ] && { log "$tag done, skip"; return 0; }
+    ensure_up
     reset_latch "$sp"; sleep 3; ensure_ctl
     docker exec "$PLCC" rm -f /tmp/samp.csv 2>/dev/null; docker exec "$HMIC" rm -f /tmp/hmiview.csv 2>/dev/null
     local lbl=1; [ "$phase" = attack ] || lbl=0
@@ -89,8 +103,14 @@ run_cond(){ local cond="$1" NA="$2" NB="$3" DUR="$4" OUT="$5"; local rate splo s
     docker exec "$PLCC" sh -c 'kill $(cat /tmp/samp.pid 2>/dev/null) 2>/dev/null' 2>/dev/null; sleep 2
     docker cp "$PLCC:/tmp/samp.csv" "$OUT/ground_${tag}.csv" >/dev/null 2>&1
     docker cp "$HMIC:/tmp/hmiview.csv" "$OUT/hmiview_${tag}.csv" >/dev/null 2>&1
+    # end-of-trial container check: mark invalid if hmi OR attacker is down at the end, whatever
+    # the measured result was (a dead producer means the operator feed / attack was not live)
+    local hmi_end atk_end valid
+    hmi_end=$(docker inspect -f '{{.State.Running}}' "$HMIC" 2>/dev/null)
+    atk_end=$(docker inspect -f '{{.State.Running}}' "$ATKC" 2>/dev/null)
+    valid=1; { [ "$hmi_end" = true ] && [ "$atk_end" = true ]; } || { valid=0; log "$tag INVALID: hmi=$hmi_end atk=$atk_end at trial end"; }
     local row; row=$("$VENV" analysis/phase29/step4_predict.py "$cond" "$rate" "$OUT/ground_${tag}.csv" "$OUT/summary_${tag}.json" "$OUT/hmiview_${tag}.csv" "$OUT/pred_${tag}.json")
-    echo "${tag},${phase},${row}" | tee -a "$CSV"
+    echo "${tag},${phase},${row},${hmi_end},${atk_end},${valid}" | tee -a "$CSV"
     docker compose restart attacker >/dev/null 2>&1; sleep 4; ensure_ctl
   }
   log "cond $cond: $NA attack + $NB benign (xdot=$rate, sp $splo-$sphi)"
@@ -115,9 +135,10 @@ trap restore_stack EXIT
 campaigns_2_3_done(){
   local s2 off on
   s2=$(ls figdata14/step2/trial_*_*.json 2>/dev/null | wc -l)
-  off=$(ls figdata14/step3/arm_OFF/stall_*.json 2>/dev/null | wc -l)
-  on=$(ls figdata14/step3/arm_ON/stall_*.json 2>/dev/null | wc -l)
-  log "gate check: step2=$s2 (need >=70) step3_OFF=$off step3_ON=$on (need >=30 each)"
+  # count VALID trials (last column of metrics.csv == 1), not just saved json files
+  off=$(awk -F, 'NR>1 && $NF==1' figdata14/step3/arm_OFF/metrics.csv 2>/dev/null | wc -l)
+  on=$(awk -F, 'NR>1 && $NF==1' figdata14/step3/arm_ON/metrics.csv 2>/dev/null | wc -l)
+  log "gate check: step2=$s2 (need >=70) step3_OFF_valid=$off step3_ON_valid=$on (need >=30 each)"
   [ "${s2:-0}" -ge 70 ] && [ "${off:-0}" -ge 30 ] && [ "${on:-0}" -ge 30 ]
 }
 
@@ -134,11 +155,17 @@ case "$MODE" in
   gate)
     campaigns_2_3_done || { log "campaigns 2+3 NOT done; STEP 4 will not start. Leave for tomorrow."; exit 2; }
     bash "$0" smoke || { log "STEP 4 smoke FAILED; not starting the real run."; exit 3; }
-    for cond in A B C; do
-      [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past deadline, stop"; break; }
-      bash "$0" run "$cond" 30 10 45
+    # Interleave A, B, C in blocks (cumulative caps) so a partial run stopped at 02:40 stays
+    # balanced across the three conditions and is resumable tomorrow (do_one skips done tags).
+    na_caps="10 20 30"; nb_caps="4 7 10"; i=0
+    for na in $na_caps; do
+      i=$((i+1)); nb=$(echo "$nb_caps" | cut -d' ' -f"$i")
+      for cond in A B C; do
+        [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past 02:40; STEP 4 stopped, resumable tomorrow"; break 2; }
+        bash "$0" run "$cond" "$na" "$nb" 45
+      done
     done
-    log "=== STEP 4 done ==="
+    log "=== STEP 4 gate done ==="
     ;;
   *) echo "mode must be gate|smoke|run"; exit 1;;
 esac

@@ -1,0 +1,400 @@
+2026-12-23T20:22:53.518581999Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:23:03.545448225Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:23:23.590035632Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:23:33.611319507Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:23:53.652499014Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:24:03.672721459Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:24:23.718449697Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:24:33.740465198Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:24:53.784028767Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:25:03.811388712Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:25:23.867160943Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:25:33.883690260Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:25:53.912644327Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:26:03.927907733Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:26:23.958276902Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:26:33.978017104Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:26:54.008523007Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:27:04.022523018Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:27:24.054479310Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:27:34.068094438Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:27:54.097865786Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:28:04.110631516Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:28:24.139672651Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:28:34.154911410Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:28:54.183837905Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:29:04.196600132Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:29:24.227464837Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:29:34.240310618Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:29:54.267312852Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:30:04.283803043Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:30:24.313766574Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:30:34.331045495Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:30:54.360763593Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:31:04.376524382Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:31:24.404197874Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:31:34.416961420Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:31:54.447882058Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:32:04.463054168Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:32:24.490978876Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:32:34.506076625Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:32:54.531578583Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:33:04.545760743Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:33:24.575726011Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:33:34.590779702Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:33:54.617978040Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:34:04.631650982Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:34:24.659046483Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:34:34.672507052Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:34:54.701069892Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:35:04.714700117Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:35:24.757603965Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:35:34.777643448Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:35:54.821902924Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:36:04.850341425Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:36:24.899859761Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:36:34.924578707Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:36:54.975112955Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:37:04.995912509Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:37:25.045027040Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:37:35.071037082Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:37:55.112578207Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:38:05.137425345Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:38:25.177993182Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:38:35.201772171Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:38:55.248704343Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:39:05.271747523Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:39:25.320782341Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:39:35.345388753Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:39:55.401104814Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:40:05.425268050Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:40:25.475166780Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:40:35.498714950Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:40:55.552621103Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:41:05.572948721Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:41:25.615415030Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:41:35.637648861Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:41:55.683509197Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:42:05.709351809Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:42:25.759854074Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:42:35.778288774Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:42:55.832706046Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:43:05.854899869Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:43:25.905027003Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:43:35.932065762Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:43:55.982606857Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:44:06.001009141Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:44:26.046323106Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:44:36.068201252Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:44:56.115935182Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:45:06.140169431Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:45:26.180742141Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:45:36.203068797Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:45:56.247844293Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:46:06.279466273Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:46:26.319774130Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:46:36.347304274Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:46:56.396324494Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:47:06.413277158Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:47:26.467350769Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:47:36.494417514Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:47:56.540328064Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:48:06.573413135Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:48:26.620790235Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:48:36.647512697Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:48:56.695624285Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:49:06.716905888Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:49:26.765781449Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:49:36.789421533Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:49:56.837685992Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:50:06.864398439Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:50:26.905926087Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:50:36.925988750Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:50:56.967989432Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:51:06.992708369Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:51:27.052428552Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:51:37.073376567Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:51:57.125428100Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:52:07.151644158Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:52:27.198553764Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:52:37.242217419Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:52:57.293249936Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:53:07.313247714Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:53:27.358542241Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:53:37.380992876Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:53:57.420623258Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:54:07.439925102Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:54:27.485516712Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:54:37.508189854Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:54:57.556555910Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:55:07.579602391Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:55:27.627687182Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:55:37.656451122Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:55:57.703365486Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:56:07.726834187Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:56:27.781525208Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:56:37.809493767Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:56:57.857829725Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:57:07.871080929Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:57:27.902607788Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:57:37.926405049Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:57:57.963804556Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:58:07.990697456Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:58:28.035822924Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:58:38.058078497Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:58:58.104383023Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:59:08.127600305Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:59:28.173688808Z [HMI] level 60 <= 60: starting pump
+2026-12-23T20:59:38.199708289Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T20:59:58.252308147Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:00:08.280456629Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:00:28.329505877Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:00:38.355138471Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:00:58.402331280Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:01:08.425102126Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:01:28.473149091Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:01:38.497660612Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:01:58.542049244Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:02:08.567392441Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:02:28.614483021Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:02:38.637999739Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:02:58.681238273Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:03:08.706071469Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:03:28.747055370Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:03:38.777377790Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:03:58.821765649Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:04:08.844174020Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:04:28.886277926Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:04:38.909057312Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:04:58.956879480Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:05:08.978418576Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:05:29.022297889Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:05:39.043057131Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:05:59.090458228Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:06:09.109544917Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:06:29.158013394Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:06:39.182241793Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:06:59.228522031Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:07:09.252277450Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:07:29.296229278Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:07:39.322621467Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:07:59.372418890Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:08:09.389953614Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:08:29.439225620Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:08:39.466337182Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:08:59.514952078Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:09:09.540632390Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:09:29.590448481Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:09:39.612027248Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:09:59.663735702Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:10:09.688570270Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:10:29.733447170Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:10:39.757811540Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:10:59.786177396Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:11:09.799280682Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:11:29.829730437Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:11:39.845630967Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:11:59.868545020Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:12:09.882820738Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:12:29.908832515Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:12:39.923711475Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:12:59.947867735Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:13:09.961145967Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:13:29.986971223Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:13:40.001146331Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:14:00.028562575Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:14:10.040455484Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:14:30.066768073Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:14:40.083282593Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:15:00.108096510Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:15:10.122225639Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:15:30.146791742Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:15:40.163450675Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:16:00.196114844Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:16:10.208488759Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:16:30.235930692Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:16:40.250316084Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:17:00.277395702Z [HMI] level 60 <= 60: starting pump
+2026-12-23T21:17:10.293241547Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:17:26.313737817Z [HMI] level 50 <= 60: starting pump
+2026-12-23T21:17:41.336554684Z [HMI] level 80 >= 80: stopping pump, opening valve
+2026-12-23T21:18:49.625319005Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:18:49.625431350Z Traceback (most recent call last):
+2026-12-23T21:18:49.625442674Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:18:49.625574167Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:18:49.625581029Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:18:49.625616616Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:18:49.626139112Z     return self.execute(
+2026-12-23T21:18:49.626152636Z            ^^^^^^^^^^^^^
+2026-12-23T21:18:49.626157907Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:18:49.627058982Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:18:49.627089441Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:19:02.990968953Z [HMI] level 120 >= 77: stopping pump, opening valve
+2026-12-23T21:21:06.400490002Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:21:06.400583266Z Traceback (most recent call last):
+2026-12-23T21:21:06.400598074Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:21:06.401454129Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:21:06.401489730Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:21:06.401503684Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:21:06.401514547Z     return self.execute(
+2026-12-23T21:21:06.401523586Z            ^^^^^^^^^^^^^
+2026-12-23T21:21:06.401532812Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:21:06.402169417Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:21:06.402199322Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:21:19.247367959Z [HMI] level 120 >= 62: stopping pump, opening valve
+2026-12-23T21:22:19.429798060Z [HMI] level 66 >= 65: stopping pump, opening valve
+2026-12-23T21:22:22.448222621Z [HMI] level 65 >= 65: stopping pump, opening valve
+2026-12-23T21:23:19.702643550Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:23:19.702812058Z Traceback (most recent call last):
+2026-12-23T21:23:19.702824795Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:23:19.702834126Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:23:19.703165500Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:23:19.703180926Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:23:19.703190022Z     return self.execute(
+2026-12-23T21:23:19.703361164Z            ^^^^^^^^^^^^^
+2026-12-23T21:23:19.703372779Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:23:19.703381025Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:23:19.703388159Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:23:32.242414070Z [HMI] level 120 >= 65: stopping pump, opening valve
+2026-12-23T21:24:28.382891246Z [HMI] level 70 >= 69: stopping pump, opening valve
+2026-12-23T21:24:31.397837140Z [HMI] level 70 >= 69: stopping pump, opening valve
+2026-12-23T21:24:34.418662732Z [HMI] level 70 >= 69: stopping pump, opening valve
+2026-12-23T21:25:28.694562514Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:25:28.694598035Z Traceback (most recent call last):
+2026-12-23T21:25:28.694603331Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:25:28.694607704Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:25:28.694611406Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:25:28.694615165Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:25:28.694619051Z     return self.execute(
+2026-12-23T21:25:28.694622504Z            ^^^^^^^^^^^^^
+2026-12-23T21:25:28.694626033Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:25:28.694629656Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:25:28.694633243Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:25:41.252614408Z [HMI] level 120 >= 69: stopping pump, opening valve
+2026-12-23T21:27:44.756232271Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:27:44.756273369Z Traceback (most recent call last):
+2026-12-23T21:27:44.756278369Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:27:44.756283001Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:27:44.756476898Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:27:44.756485652Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:27:44.756489875Z     return self.execute(
+2026-12-23T21:27:44.756493480Z            ^^^^^^^^^^^^^
+2026-12-23T21:27:44.756497063Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:27:44.756717251Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:27:44.756729352Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:27:57.392653588Z [HMI] level 120 >= 61: stopping pump, opening valve
+2026-12-23T21:29:57.840454138Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:29:57.840543993Z Traceback (most recent call last):
+2026-12-23T21:29:57.840557872Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:29:57.840569986Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:29:57.840581323Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:29:57.840591373Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:29:57.841398920Z     return self.execute(
+2026-12-23T21:29:57.841431175Z            ^^^^^^^^^^^^^
+2026-12-23T21:29:57.841443000Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:29:57.841453369Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:29:57.841462990Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:30:49.126733254Z [HMI] level 50 <= 60: starting pump
+2026-12-23T21:30:52.148375360Z [HMI] level 56 <= 60: starting pump
+2026-12-23T21:31:56.462321639Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:31:56.462361351Z Traceback (most recent call last):
+2026-12-23T21:31:56.462365997Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:31:56.462370201Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:31:56.462373565Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:31:56.462376814Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:31:56.462380303Z     return self.execute(
+2026-12-23T21:31:56.462383457Z            ^^^^^^^^^^^^^
+2026-12-23T21:31:56.462386446Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:31:56.462389737Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:31:56.462393186Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:32:09.150097673Z [HMI] level 29 <= 40: starting pump
+2026-12-23T21:32:10.151443561Z [HMI] level 28 <= 40: starting pump
+2026-12-23T21:33:14.481052880Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:33:14.481102763Z Traceback (most recent call last):
+2026-12-23T21:33:14.481109644Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:33:14.481115390Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:33:14.481140945Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:33:14.481145010Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:33:14.481149257Z     return self.execute(
+2026-12-23T21:33:14.481152870Z            ^^^^^^^^^^^^^
+2026-12-23T21:33:14.481156599Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:33:14.481160589Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:33:14.481164637Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:33:26.924311910Z [HMI] level 17 <= 56: starting pump
+2026-12-23T21:33:27.926381729Z [HMI] level 16 <= 56: starting pump
+2026-12-23T21:34:32.228544713Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:34:32.228610587Z Traceback (most recent call last):
+2026-12-23T21:34:32.228618631Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:34:32.228625856Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:34:32.228631430Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:34:32.228637372Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:34:32.228643562Z     return self.execute(
+2026-12-23T21:34:32.228649104Z            ^^^^^^^^^^^^^
+2026-12-23T21:34:32.228654391Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:34:32.228660176Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:34:32.228666187Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:34:44.666853015Z [HMI] level 6 <= 49: starting pump
+2026-12-23T21:34:45.669561430Z [HMI] level 5 <= 49: starting pump
+2026-12-23T21:35:49.980815151Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:35:49.980897743Z Traceback (most recent call last):
+2026-12-23T21:35:49.980907692Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:35:49.981168166Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:35:49.981176896Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:35:49.981183923Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:35:49.981404353Z     return self.execute(
+2026-12-23T21:35:49.981519009Z            ^^^^^^^^^^^^^
+2026-12-23T21:35:49.981529116Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:35:49.982133085Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:35:49.982150038Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:36:02.428920263Z [HMI] level 0 <= 45: starting pump
+2026-12-23T21:36:03.431294697Z [HMI] level 0 <= 45: starting pump
+2026-12-23T21:37:06.775739216Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:37:06.775870281Z Traceback (most recent call last):
+2026-12-23T21:37:06.775881525Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:37:06.775890246Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:37:06.775897507Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:37:06.775904273Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:37:06.775911793Z     return self.execute(
+2026-12-23T21:37:06.775918380Z            ^^^^^^^^^^^^^
+2026-12-23T21:37:06.775925437Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:37:06.776415603Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:37:06.776436970Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:37:20.295825541Z [HMI] level 0 <= 52: starting pump
+2026-12-23T21:37:21.297878183Z [HMI] level 0 <= 52: starting pump
+2026-12-23T21:38:25.601201941Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:38:25.602005328Z Traceback (most recent call last):
+2026-12-23T21:38:25.602067624Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:38:25.602080389Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:38:25.602089993Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:38:25.602099264Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:38:25.602355533Z     return self.execute(
+2026-12-23T21:38:25.602386784Z            ^^^^^^^^^^^^^
+2026-12-23T21:38:25.602399001Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:38:25.602890873Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:38:25.602924003Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:39:16.824092029Z [HMI] level 50 <= 60: starting pump
+2026-12-23T21:39:19.828407132Z [HMI] level 56 <= 60: starting pump
+2026-12-23T21:40:24.150622735Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:40:24.150671805Z Traceback (most recent call last):
+2026-12-23T21:40:24.150675242Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:40:24.150678319Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:40:24.150796210Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:40:24.150800176Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:40:24.150802770Z     return self.execute(
+2026-12-23T21:40:24.150805001Z            ^^^^^^^^^^^^^
+2026-12-23T21:40:24.150807288Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:40:24.151040846Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:40:24.151047883Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:40:36.826122663Z [HMI] level 120 >= 76: stopping pump, opening valve
+2026-12-23T21:42:37.223945911Z Connection to (172.20.0.10, 502) failed: timed out
+2026-12-23T21:42:37.224023415Z Traceback (most recent call last):
+2026-12-23T21:42:37.224191486Z   File "/app/hmi_client.py", line 9, in <module>
+2026-12-23T21:42:37.224203370Z     res = client.read_holding_registers(REG_TANK_LEVEL, count=4)
+2026-12-23T21:42:37.224210939Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T21:42:37.224218174Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 107, in read_holding_registers
+2026-12-23T21:42:37.224296345Z     return self.execute(
+2026-12-23T21:42:37.224304122Z            ^^^^^^^^^^^^^
+2026-12-23T21:42:37.224310008Z   File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 395, in execute
+2026-12-23T21:42:37.224926734Z     raise ConnectionException(f"Failed to connect[{self!s}]")
+2026-12-23T21:42:37.224954667Z pymodbus.exceptions.ConnectionException: Modbus Error: [Connection] Failed to connect[ModbusTcpClient 172.20.0.10:502]
+2026-12-23T21:42:49.922225129Z [HMI] level 120 >= 64: stopping pump, opening valve

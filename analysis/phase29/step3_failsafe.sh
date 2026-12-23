@@ -89,12 +89,25 @@ docker cp shared/config.py "$IDSC:/app/shared/config.py" >/dev/null 2>&1
 docker cp defense/watchdog.py "$IDSC:/tmp/wd.py" >/dev/null 2>&1
 docker cp analysis/phase29/stall_poller.py "$IDSC:/tmp/stall_poller.py" >/dev/null 2>&1
 
+# Revive any container that died mid-campaign: the hmi_client / attacker entrypoints have no
+# reconnect loop and exit under the ARP attack, which with no per-trial revival made every trial
+# after the first HMI death fail the nliv assert. plc is the robust server and is only started
+# (never recreated) here, so ids (which shares plc's netns) need not be recreated either.
+ensure_up(){
+  for _ in $(seq 1 20); do docker exec -i "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502,timeout=1);c.connect();exit(0 if not c.read_holding_registers(0,count=1).isError() else 1)" 2>/dev/null && break; docker start "$PLCC" >/dev/null 2>&1; sleep 1; done
+  for c in "$IDSC" "$HMIC" "$ATKC"; do
+    [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = true ] && continue
+    docker start "$c" >/dev/null 2>&1; sleep 2
+  done
+}
+
 kill_all_wd; kill_all_liv; kill_all_ctl
 echo "trial,setpoint,start_level,peak_cm,overflow95,overflow100,overflow120,stopped,n_wd_stopped,wd_state,ihb_frozen,reg9_updating_pre,safety_at_stop,level_at_stop,failsafe_activation,time_to_safe_from_stop_s,time_to_safe_from_ihb_s,valid" > "$CSV"
 
 for t in $(seq 1 "$N"); do
   if [ -f "$OUT/stall_${t}.json" ]; then log "TRIAL $t already done, skip"; continue; fi
   [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past 02:40 deadline, stop before new trial"; break; }
+  ensure_up
   SP=$(rand 60 80)
   kill_all_wd
   start_level=$(drain_to "$SP" | tr -dc 0-9); [ -z "$start_level" ] && start_level=-1
