@@ -78,6 +78,27 @@ ensure_up(){
 }
 
 reset_latch(){ docker exec "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502);c.connect();c.write_register(4,0);c.write_register(1,0);c.write_register(2,1);c.write_register(3,$1);c.close()" 2>/dev/null; }
+# FILL-AND-DRAIN the true level to the setpoint before each trial, then hold (pump+valve off), so
+# the start level does NOT drift down across trials after a trip drains the tank (the same
+# drain-only-reset bug found in STEP 3). Releases the safety latch and sets the setpoint.
+level_to_s4(){ docker exec -i "$PLCC" python3 - "$1" <<'PY'
+import sys,time
+from pymodbus.client import ModbusTcpClient as M
+target=int(sys.argv[1]); tol=1
+c=M("127.0.0.1",port=502,timeout=2,retries=0); c.connect(); t0=time.time()
+def rd():
+    r=c.read_holding_registers(0,count=7).registers; return max(r[0],r[6])
+while time.time()-t0<150:
+    c.write_register(4,0); c.write_register(3,target)   # release latch, set setpoint
+    lvl=rd()
+    if lvl>target+tol:   c.write_register(1,0); c.write_register(2,1)   # drain
+    elif lvl<target-tol: c.write_register(1,1); c.write_register(2,0)   # fill
+    else: break
+    time.sleep(0.5)
+c.write_register(1,0); c.write_register(2,0)            # hold
+print(rd())
+PY
+}
 ensure_ctl(){ docker exec "$HMIC" sh -c '[ -f /tmp/ctl.pid ] && kill -0 $(cat /tmp/ctl.pid) 2>/dev/null && exit 0; nohup python3 /app/hmi_ctl.py >/tmp/ctl.log 2>&1 & echo $! > /tmp/ctl.pid' 2>/dev/null; }
 
 # one condition: run <cond> <NA> <NB> <DUR> <OUT>
@@ -89,7 +110,7 @@ run_cond(){ local cond="$1" NA="$2" NB="$3" DUR="$4" OUT="$5"; local rate splo s
   do_one(){ local tag="$1" phase="$2" sp="$3"
     [ -f "$OUT/pred_${tag}.json" ] && { log "$tag done, skip"; return 0; }
     ensure_up
-    reset_latch "$sp"; sleep 3; ensure_ctl
+    level_to_s4 "$sp"; sleep 2; ensure_ctl   # fill-and-drain to the setpoint (no start-level drift)
     docker exec "$PLCC" rm -f /tmp/samp.csv 2>/dev/null; docker exec "$HMIC" rm -f /tmp/hmiview.csv 2>/dev/null
     local lbl=1; [ "$phase" = attack ] || lbl=0
     docker exec -d "$PLCC" sh -c "python3 /tmp/samp.py $((DUR + 5)) & echo \$! > /tmp/samp.pid"
