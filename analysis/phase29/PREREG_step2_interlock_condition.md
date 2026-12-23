@@ -10,7 +10,9 @@ Trial 52's missed trip (see FINAL_REPORT §9.3/§9.5 correction, 2026-12-23) is 
 
 ## Arms (n=30 each, interleaved in a random order fixed by seed=52)
 - **Arm G** — current interlock: trip when `max(reg0,reg6) >= 95 AND pump == 1`.
-  Uses the unmodified `defense/watchdog.py`.
+  Uses `defense/watchdog_logged.py`, which has the SAME trip condition as `defense/watchdog.py`
+  (verified line-for-line) and additionally logs the level+pump it saw at every poll. The
+  original `defense/watchdog.py` is NOT edited.
 - **Arm L** — level-only interlock: trip when `max(reg0,reg6) >= 95` (pump ignored).
   Uses a SEPARATE copy `defense/watchdog_levelonly.py`. `defense/watchdog.py` is NOT edited.
 
@@ -18,11 +20,13 @@ Trial 52's missed trip (see FINAL_REPORT §9.3/§9.5 correction, 2026-12-23) is 
 - `INTERLOCK_FAILSAFE=0` (fail-safe off, verified in the PLC container per trial).
 - Same start level both arms: tank drained into the start range (setpoint- e.g. 72 cm region)
   before every trial; never start above the start range (trial-53 rule).
-- Pump driven by `analysis/phase29/pump_alias_injector.py`: alternates `REG_PUMP` with the
-  trial-52 cycle (0.5031 s) and duty (pump-on fraction 0.511 measured in
-  `trial52_alias_replay.py`), with a RANDOM start phase per trial (phase logged).
-- Attacker/forging stack identical to the recorded campaigns (hb_perfect profile) so the
-  operator view stays spoofed-safe; the real level still climbs.
+- Pump driven ONLY by `analysis/phase29/pump_alias_injector.py` (runs inside the PLC via
+  loopback): it alternates `REG_PUMP` with the trial-52 cycle (0.5031 s) and duty (pump-on
+  fraction 0.511 measured in `trial52_alias_replay.py`), holding `REG_VALVE=0` so the level
+  climbs, with a RANDOM start phase per trial (phase logged). To isolate the interlock trip
+  CONDITION against this controlled aliased pump signal, the operator controller (`hmi_ctl.py`)
+  and the attacker forging stack are OFF; the injector is the sole writer of pump/valve. The
+  injector stops when it reads `REG_SAFETY==1` (a trip) so the post-trip drain is clean.
 
 ## Recorded per trial (saved immediately)
 - 10 Hz ground trace `ground_<arm>_<t>.csv` (t_rel, true level=max(reg0,reg6), pump, safety).
