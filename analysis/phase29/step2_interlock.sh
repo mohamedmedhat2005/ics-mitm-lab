@@ -99,6 +99,7 @@ do_trial(){
   docker exec "$PLCC" sh -c 'kill $(cat /tmp/samp.pid 2>/dev/null) 2>/dev/null' 2>/dev/null
   docker cp "$PLCC:/tmp/samp.csv" "$OUT/ground_${tag}_${t}.csv" >/dev/null 2>&1
   docker cp "$IDSC:/tmp/ilog.csv" "$OUT/ilog_${tag}_${t}.csv" >/dev/null 2>&1
+  [ "$benign" = 0 ] && docker cp "$PLCC:/tmp/inj.csv" "$OUT/inj_${tag}_${t}.csv" >/dev/null 2>&1
   docker cp "$IDSC:/tmp/wdout.txt" "$OUT/wdout_${tag}_${t}.txt" >/dev/null 2>&1
   python3 analysis/phase29/step2_metrics.py "$OUT/ground_${tag}_${t}.csv" "$OUT/ilog_${tag}_${t}.csv" \
       "$arm" "$t" "$sl" "$phase" "$benign" "$gj" >> "$CSV"
@@ -113,9 +114,13 @@ random.shuffle(seq)
 print(' '.join(f'{a}:{t}' for a,t in seq))
 ")
 for item in $ORDER; do
+  [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past 02:40 deadline, stop before new trial"; break; }
   arm="${item%%:*}"; t="${item##*:}"
   do_trial "$arm" "$t" 0
   df=$(df -m --output=avail / | tail -1 | tr -dc 0-9); [ "${df:-9999}" -lt 3000 ] && { log "DISK<3GB, stop"; break; }
 done
-for t in $(seq 1 "$BENIGN_N"); do do_trial L "$t" 1; done
+for t in $(seq 1 "$BENIGN_N"); do
+  [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past deadline, stop benign"; break; }
+  do_trial L "$t" 1
+done
 log "=== STEP2 done -> $OUT ==="

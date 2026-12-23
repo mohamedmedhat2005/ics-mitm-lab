@@ -43,28 +43,30 @@ def log(pump):
     f.write(f"{time.time():.3f},{time.time()-t0:.3f},{pump}\n"); f.flush()
 
 
-# random start phase: begin partway through the cycle so the pump waveform's phase
-# relative to the interlock poll differs each trial
+# Relative-sleep toggle at the trial-52 cadence. The mean cycle is PERIOD (0.5031 s) plus the
+# natural per-cycle modbus write/read latency and OS-scheduler jitter -- the same jitter the
+# real attacker's 0.5 s force_pump loop had. This jitter is WANTED: a perfectly rigid 0.503 s
+# grid phase-locks against the PLC's own 1 Hz physics tick (1.0/0.503 ~= 2:1) and the level
+# stops climbing, a confound that is absent in the real run. valve stays 0 so the level holds
+# during OFF and climbs during ON. A random PHASE offsets the first edge per trial. Each edge's
+# wall-clock time is logged to OUT so the realised cycle/duty is measured, not assumed.
 write(REG_VALVE, 0)
-if PHASE > 0:
-    # start in the OFF part of the cycle for PHASE seconds (pump already 0)
+if PHASE > 0:                       # start partway into the OFF part of the cycle
     write(REG_PUMP, 0); log(0)
     end = time.time() + min(PHASE, OFF)
     while time.time() < end and not safety_tripped():
-        time.sleep(0.01)
-
+        time.sleep(0.005)
 while time.time() - t0 < DUR:
     if safety_tripped():
         break
     write(REG_PUMP, 1); write(REG_VALVE, 0); log(1)
     end = time.time() + ON
     while time.time() < end and not safety_tripped():
-        time.sleep(0.01)
+        time.sleep(0.005)
     if safety_tripped():
         break
     write(REG_PUMP, 0); log(0)       # valve stays 0: level holds, does not drain
     end = time.time() + OFF
     while time.time() < end and not safety_tripped():
-        time.sleep(0.01)
-
+        time.sleep(0.005)
 f.close()

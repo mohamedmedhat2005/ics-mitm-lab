@@ -2,6 +2,18 @@
 
 Registered: 2026-12-23, before any STEP 2 trial. Branch phase29. No result may change this file.
 
+## Nature of this test
+This is a **component test of the interlock TRIP CONDITION**, not a repeat of the hb_perfect
+attack campaign. The pump register is driven by a controlled injector that is the ONLY writer of
+pump/valve (no attacker forging, no operator controller), reproducing trial 52's measured pump
+cadence so the interlock's `pump==1` guard is exercised against a known aliased pump signal.
+Realised injector values (smoke, measured from the injector's own per-edge log inj.csv):
+commanded duty 0.50 and cycle 0.513 s (target 0.511 / 0.5031; the ~2% cycle excess is per-cycle
+modbus write latency, the same latency the real 0.5 s attacker loop had). The instrumented
+interlock's poll period stayed 0.502 s with the extra per-poll logging (unchanged from the
+0.5 s base sleep). NOTE: the pump on-fraction read from the 10 Hz ground trace is itself aliased
+against the toggle (~0.33 in smoke); the faithful duty is the 0.50 measured from inj.csv.
+
 ## Hypothesis
 Trial 52's missed trip (see FINAL_REPORT §9.3/§9.5 correction, 2026-12-23) is caused by the
 `pump==1` guard in the interlock being phase-locked against a ~2 Hz pump toggle whose period

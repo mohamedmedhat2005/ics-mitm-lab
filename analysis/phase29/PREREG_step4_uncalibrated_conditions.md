@@ -20,13 +20,17 @@ trial (read `PUMP_RATE_CM` / the running setpoint) and the verification is logge
 Model constants (from main.tex Eq. (2)=eq:peak and Eq. (3)=eq:warn): L_max = 100 cm, delta = 5
 cm (interlock threshold = 95 cm), tau = 5 cm, K = 1, sample period T_s = 1 s.
 
-Eq. (2) peak bound: `x_peak <= 95 + xdot * tau_d`, where `tau_d` (poll + processing +
-actuation, T_p+Delta+T_a) is calibrated from the deployment baseline: at xdot = 2 cm/s the
-measured max multi_reg peak is 97.0 cm (`figdata13/n100/metrics.csv`), so `tau_d = (97.0-95)/2
-= 1.0 s`. Predicted peak upper bounds:
-- A (xdot=1): x_peak <= 95 + 1*1.0 = **96.0 cm**
-- B (xdot=3): x_peak <= 95 + 3*1.0 = **98.0 cm**
-- C (xdot=2): x_peak <= 95 + 2*1.0 = **97.0 cm** (peak bound independent of setpoint)
+Eq. (2) peak, CALIBRATED PREDICTION (not a proven bound): `x_peak ~= 95 + xdot * tau_d`, where
+`tau_d` (poll + processing + actuation, T_p+Delta+T_a) is calibrated from a single OBSERVED
+baseline peak: at xdot = 2 cm/s the measured max multi_reg peak is 97.0 cm
+(`figdata13/n100/metrics.csv`), giving `tau_d = (97.0-95)/2 = 1.0 s`. This is a point estimate
+from one observed peak; a measured peak does NOT prove a worst-case delay, so tau_d may be larger
+under an unlucky phase (cf. STEP 1's aliasing finding, where the realised miss delay varied with
+phase). The predictions below are therefore calibrated predictions to be compared against the
+measurement, not upper bounds:
+- A (xdot=1): x_peak ~= 95 + 1*1.0 = **96.0 cm** (calibrated prediction)
+- B (xdot=3): x_peak ~= 95 + 3*1.0 = **98.0 cm** (calibrated prediction)
+- C (xdot=2): x_peak ~= 95 + 2*1.0 = **97.0 cm** (calibrated prediction; independent of setpoint)
 
 Eq. (3) warning time: `T_warn ~= (90 - xbar_o) / xdot` (the -(K-1)T_s term is 0 at K=1), with
 `xbar_o` the spoofed operator baseline (~ the setpoint). Predicted (nominal setpoints):
