@@ -1,0 +1,109 @@
+{
+  "N_candidates": [
+    2,
+    3,
+    5
+  ],
+  "chosen_N": 3,
+  "selection_rule": "smallest N with 0 pooled benign FP across n100 pre-attack (x100) + live benign/impairment (x15) + soak benign (x30); benign data ONLY, never the freeze/attack data",
+  "results": {
+    "N2": {
+      "n100_preattack_fp": "0/100",
+      "live_benign_fp": "0/15",
+      "soak_benign_fp": "2/30",
+      "pooled_fp": "2/145",
+      "freeze_detection": {
+        "detection_k_of_n": "100/100",
+        "detection_rate": 1.0,
+        "latency_after_freeze_s": {
+          "n": 100,
+          "median": 2.0,
+          "max": 4.0009999999999994
+        }
+      },
+      "unperturbed_n100_detection": {
+        "detection_k_of_n": "93/100",
+        "detection_rate": 0.93,
+        "latency_after_onset_s": {
+          "n": 93,
+          "median": 14.0,
+          "max": 35.0
+        }
+      }
+    },
+    "N3": {
+      "n100_preattack_fp": "0/100",
+      "live_benign_fp": "0/15",
+      "soak_benign_fp": "0/30",
+      "pooled_fp": "0/145",
+      "freeze_detection": {
+        "detection_k_of_n": "100/100",
+        "detection_rate": 1.0,
+        "latency_after_freeze_s": {
+          "n": 100,
+          "median": 3.0,
+          "max": 5.0009999999999994
+        }
+      },
+      "unperturbed_n100_detection": {
+        "detection_k_of_n": "89/100",
+        "detection_rate": 0.89,
+        "latency_after_onset_s": {
+          "n": 89,
+          "median": 15.0,
+          "max": 36.0
+        }
+      }
+    },
+    "N5": {
+      "n100_preattack_fp": "0/100",
+      "live_benign_fp": "0/15",
+      "soak_benign_fp": "0/30",
+      "pooled_fp": "0/145",
+      "freeze_detection": {
+        "detection_k_of_n": "100/100",
+        "detection_rate": 1.0,
+        "latency_after_freeze_s": {
+          "n": 100,
+          "median": 5.0,
+          "max": 7.0
+        }
+      },
+      "unperturbed_n100_detection": {
+        "detection_k_of_n": "83/100",
+        "detection_rate": 0.83,
+        "latency_after_onset_s": {
+          "n": 83,
+          "median": 17.0,
+          "max": 36.001
+        }
+      }
+    },
+    "virtual_interlock_freeze_chosen_N": {
+      "virtual_peak_cm": {
+        "median": 82.0,
+        "max": 87.0
+      },
+      "virtual_overflow95": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "virtual_overflow100": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "n_tripped": 100,
+      "n_total": 100
+    }
+  }
+}

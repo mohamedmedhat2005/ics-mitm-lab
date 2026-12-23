@@ -1,0 +1,69 @@
+% Phase 1.1 - Tank process model, extracted verbatim from plc/plc_server.py
+% and shared/config.py. Discrete-time, fixed tick. Symbols and units below.
+%
+% Parameter values (shared/config.py):
+%   TANK_MAX_CM   = 100  cm   (nominal full scale)
+%   PUMP_RATE_CM  = 2    cm/tick   (inflow when pump on)
+%   DRAIN_RATE_CM = 1    cm/tick   (outflow when valve open)
+%   TICK_SECONDS  = 1    s         (Delta t)
+%   SAFE_RELEASE_CM = 70 cm        (safety de-latch threshold)
+%   clamp ceiling = TANK_MAX_CM + 20 = 120 cm
+%   initial true level L_0 = 50 cm
+%
+% Registers: 0 primary level | 1 pump | 2 valve | 3 setpoint | 4 safety latch
+%            | 5 heartbeat counter | 6 redundant sensor | 7 sensor bias
+%            | 8 heartbeat HMAC-16
+
+\paragraph{State and inputs.}
+Let $L_k$ be the true tank level (cm) at tick $k$, with tick period
+$\Delta t = 1\,\mathrm{s}$. The binary actuator inputs are the pump
+$u^{p}_k\in\{0,1\}$ and the drain valve $u^{v}_k\in\{0,1\}$; the safety latch is
+$s_k\in\{0,1\}$. Constants: inflow $q_{\mathrm{in}}=2$, outflow
+$q_{\mathrm{out}}=1$ (cm/tick), full scale $L_{\max}=100$, hard ceiling
+$L_{\mathrm{cap}}=L_{\max}+20=120$, release level $L_{\mathrm{rel}}=70$.
+
+\paragraph{Safety override (evaluated first each tick).}
+\begin{equation}
+s_k = 1 \;\Longrightarrow\;
+\bigl(u^{p}_k, u^{v}_k\bigr) = (0,1),
+\qquad
+s_{k} \leftarrow
+\begin{cases}
+0, & L_k \le L_{\mathrm{rel}}\\[2pt]
+1, & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+\paragraph{Level update (mass balance, discrete).}
+\begin{equation}
+\tilde{L}_{k+1} = L_k + q_{\mathrm{in}}\,u^{p}_k - q_{\mathrm{out}}\,u^{v}_k ,
+\qquad
+L_{k+1} = \min\!\bigl(\max(\tilde{L}_{k+1},\,0),\; L_{\mathrm{cap}}\bigr).
+\end{equation}
+Equivalently $\dot{L} \approx (q_{\mathrm{in}} u^{p} - q_{\mathrm{out}} u^{v})/\Delta t$
+with saturation at $[0,120]$ cm.
+
+\paragraph{Sensors.}
+The redundant sensor adds bounded integer noise
+$\eta_k \in \{-1,0,0,1\}$ (uniform over that multiset, so
+$\Pr[\eta=0]=\tfrac12$, $\Pr[\eta=\pm1]=\tfrac14$):
+\begin{equation}
+r_k = \max\!\bigl(0,\; L_k + \eta_k\bigr).
+\end{equation}
+The primary (operator-facing) sensor is offset by an attacker-controllable bias
+$b_k$ (register 7; $b_k=0$ under normal operation):
+\begin{equation}
+y_k = \max\!\bigl(0,\; L_k - b_k\bigr).
+\end{equation}
+
+\paragraph{Authenticated heartbeat.}
+A 16-bit counter advances every tick and is tagged with a truncated HMAC:
+\begin{equation}
+c_{k+1} = (c_k + 1)\bmod 2^{16},
+\qquad
+m_k = \mathrm{HMAC\text{-}SHA256}_{K}\!\bigl(c_{k+1}\bigr)[0{:}16]\ \text{(first 16 bits)}.
+\end{equation}
+The data-liveness defense checks freshness of $(c_k, y_k)$; the safety interlock
+cross-checks $y_k$ against $r_k$ and latches $s_k=1$ when the maximum of the two
+exceeds the safety limit $L_{\mathrm{lim}}=95$ cm (set in the watchdog, not in
+the plant).

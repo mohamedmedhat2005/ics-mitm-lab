@@ -1,0 +1,59 @@
+{
+  "A": {
+    "FS": 0,
+    "n": 30,
+    "valid": 30,
+    "invalid": 0,
+    "overflow100": "30/30",
+    "overflow100_CI": [
+      0.884,
+      1.0
+    ],
+    "overflow95": "30/30",
+    "overflow120": "30/30",
+    "peak_mean": 121.0,
+    "peak_max": 121,
+    "peak_median": 121.0,
+    "plc_self_trips": "0/30",
+    "plc_self_trips_CI": [
+      0.0,
+      0.116
+    ],
+    "time_to_safe_median": null,
+    "time_to_safe_p95": null,
+    "time_to_safe_max": null,
+    "time_to_safe_from_ihb_median": null,
+    "n_time_to_safe": 0
+  },
+  "B": {
+    "FS": 1,
+    "n": 30,
+    "valid": 30,
+    "invalid": 0,
+    "overflow100": "0/30",
+    "overflow100_CI": [
+      0.0,
+      0.116
+    ],
+    "overflow95": "0/30",
+    "overflow120": "0/30",
+    "peak_mean": 44.5,
+    "peak_max": 82,
+    "peak_median": 42.0,
+    "plc_self_trips": "30/30",
+    "plc_self_trips_CI": [
+      0.884,
+      1.0
+    ],
+    "time_to_safe_median": 2.34,
+    "time_to_safe_p95": 2.7,
+    "time_to_safe_max": 3.0,
+    "time_to_safe_from_ihb_median": 2.69,
+    "n_time_to_safe": 30
+  },
+  "_notes": {
+    "arm_B_low_peak_explanation": "In Arm B (FAILSAFE=1) the fail-safe is active in the inter-trial window (watchdog killed -> reg9 stale -> PLC forces valve=1), which drains the tank below the setpoint before drain_to runs, so Arm B trials start low (0-50 cm) and the fail-safe-capped peak is correspondingly low. This does NOT affect overflow/self-trip/time-to-safe validity: the fail-safe trips on a 2 s reg9-staleness timer independent of level, and every trial was validated (level_at_stop<95, pump on, reg9 frozen, State=T).",
+    "arm_A_behavior": "FAILSAFE=0: no inter-trial drain, trials start near setpoint, level climbs to the 120 cm tank ceiling every trial; PLC never self-trips.",
+    "time_to_safe_definition": "seconds from the SIGSTOP (stall onset) until PLC forces safety=1/pump=0; median/p95/max reported."
+  }
+}

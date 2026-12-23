@@ -1,0 +1,7 @@
+model,class,n_points,count_flagged_attack,rate,rate_kind
+RandomForest,benign,380,0,0.0000,false_pos_rate
+RandomForest,static,232,232,1.0000,detection_rate
+RandomForest,adaptive,232,232,1.0000,detection_rate
+LogisticRegression,benign,380,12,0.0316,false_pos_rate
+LogisticRegression,static,232,232,1.0000,detection_rate
+LogisticRegression,adaptive,232,224,0.9655,detection_rate

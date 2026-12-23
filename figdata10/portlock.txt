@@ -1,0 +1,56 @@
+[portlock] 2026-12-18T23:36:05+02:00  plc=ics-mitm-lab-plc-1 pid=600125  FWIP=172.20.0.2  MSIP=172.20.0.4  MCIP=172.20.0.3  N=5
+[portlock] rule method: docker-netns
+--- rules in PLC namespace ---
+-N PLC502
+-A PLC502 -i lo -j ACCEPT
+-A PLC502 -s 172.20.0.2/32 -j ACCEPT
+-A PLC502 -s 172.20.0.4/32 -j ACCEPT
+-A PLC502 -j DROP
+=== round 1 ===
+Connection to (172.20.0.10, 502) failed: timed out
+attacker->PLC direct write (expect CONNECT_FAILED): CONNECT_FAILED
+attacker->firewall write (expect isError=True): connected isError=True
+hmi->firewall read (expect isError=False): connected isError=False
+service "hmi" is not running
+interlock(ids ns)->PLC read (expect True): True
+=== round 2 ===
+Connection to (172.20.0.10, 502) failed: timed out
+attacker->PLC direct write (expect CONNECT_FAILED): CONNECT_FAILED
+attacker->firewall write (expect isError=True): connected isError=True
+service "hmi" is not running
+service "hmi" is not running
+service "hmi" is not running
+interlock(ids ns)->PLC read (expect True): True
+=== round 3 ===
+Connection to (172.20.0.10, 502) failed: timed out
+attacker->PLC direct write (expect CONNECT_FAILED): CONNECT_FAILED
+attacker->firewall write (expect isError=True): connected isError=True
+service "hmi" is not running
+service "hmi" is not running
+service "hmi" is not running
+interlock(ids ns)->PLC read (expect True): True
+=== round 4 ===
+Connection to (172.20.0.10, 502) failed: timed out
+attacker->PLC direct write (expect CONNECT_FAILED): CONNECT_FAILED
+attacker->firewall write (expect isError=True): connected isError=True
+service "hmi" is not running
+service "hmi" is not running
+service "hmi" is not running
+interlock(ids ns)->PLC read (expect True): True
+=== round 5 ===
+Connection to (172.20.0.10, 502) failed: timed out
+attacker->PLC direct write (expect CONNECT_FAILED): CONNECT_FAILED
+attacker->firewall write (expect isError=True): connected isError=True
+service "hmi" is not running
+service "hmi" is not running
+service "hmi" is not running
+interlock(ids ns)->PLC read (expect True): True
+--- DROP counter ---
+Chain PLC502 (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+   60  3320 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0           
+   14   788 ACCEPT     all  --  *      *       172.20.0.2           0.0.0.0/0           
+    0     0 ACCEPT     all  --  *      *       172.20.0.4           0.0.0.0/0           
+   28  1708 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+=== done: /home/test/ics-mitm-lab/figdata10/portlock.txt ===
+[cleanup] rules removed

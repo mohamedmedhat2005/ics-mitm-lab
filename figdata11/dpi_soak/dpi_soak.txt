@@ -1,0 +1,3 @@
+firewall=modbusfw-modbusfw-1 ip=172.20.0.2 N=60
+authorized writes: 60/60 REACHED, 0/60 false-blocked
+--- firewall BLOCKED lines during soak (expect none for benign) ---

@@ -17,3 +17,9 @@ REG_SENSOR_BIAS = 7
 SENSOR_MARGIN = 5
 REG_HB_MAC = 8
 HB_KEY = b"ics-lab-hb-key"
+# Interlock heartbeat: the external safety watchdog refreshes this register every
+# poll. If the PLC sees it go stale for longer than INTERLOCK_STALE_S (watchdog
+# killed or its link cut), the PLC fail-safes (pump off, valve open). Enabled at
+# the PLC with env INTERLOCK_FAILSAFE=1.
+REG_INTERLOCK_HB = 9
+INTERLOCK_STALE_S = 2.0

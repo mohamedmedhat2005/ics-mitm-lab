@@ -1,0 +1,12 @@
+rise_start_s (last sample at minimum before rise): 8.546
+level_at_rise_start_cm: 72
+t_cross_100cm_s: 22.123
+t_clamp_120cm_s: 32.17
+rise_rate_cm_per_s (100-min)/(t100-trise): 2.062
+spill_proxy_trapezoid_cm_s (100cm..clamp): 95.48
+spill_proxy_left_riemann_cm_s (100cm..clamp): 90.449
+hmi_level_while_alarmed_cm (unique): [72]
+hmi_first_alarm_s: 15.085
+defended_trip_time_s: 21.124
+defended_trip_level_cm: 95
+defended_peak_cm: 95

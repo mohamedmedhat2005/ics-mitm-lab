@@ -1,0 +1,136 @@
+{
+  "methodology": "see module docstring in analysis/phase29/model_baseline.py",
+  "seed": 42,
+  "learn_onset_s": 8.0,
+  "plant_model": {
+    "PUMP_RATE_CM": 2,
+    "DRAIN_RATE_CM": 1,
+    "TICK_SECONDS": 1,
+    "TANK_MAX_CM": 100
+  },
+  "task_a_n100": {
+    "model_i_operator_only": {
+      "label": "operator-channel-only (i): x_o vs model(op pump,op valve)",
+      "loto_tau_cm": {
+        "mean": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "detection": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null,
+        "alarm_before_trip_count": 0
+      }
+    },
+    "model_ii_offpath": {
+      "label": "off-path (ii): x_r vs model(true pump, reconstructed true valve)",
+      "loto_tau_cm": {
+        "mean": 3.99,
+        "min": 3.0,
+        "max": 4.0
+      },
+      "detection": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 1,
+        "n": 100,
+        "rate": 0.01,
+        "ci95": [
+          0.00025314603297742064,
+          0.054459385392080645
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null,
+        "alarm_before_trip_count": 0
+      }
+    },
+    "n_trials": 100
+  },
+  "task_a_live_45trial": {
+    "model_i_operator_only": {
+      "label": "operator-channel-only (i), live",
+      "status": "UNVERIFIED",
+      "reason": "ticks_*.csv logs no operator-visible valve column; cannot build a pure operator-channel predictor without assuming an unlogged value."
+    },
+    "model_ii_offpath": {
+      "label": "off-path (ii), live: x_r=truth_max vs model(true pump,valve)",
+      "tau_cm_from_n100_pool": 3.0,
+      "detection": {
+        "k": 1,
+        "n": 30,
+        "rate": 0.03333333333333333,
+        "ci95": [
+          0.0008435709266304788,
+          0.17216945563341265
+        ]
+      },
+      "benign_fp_15trials": {
+        "k": 0,
+        "n": 15,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.218019360910534
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 1,
+        "median": 11.0,
+        "p95": 11.0,
+        "max": 11.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 1,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "alarm_before_trip_count": 0
+      }
+    },
+    "n_attack_trials": 30,
+    "n_benign_trials": 15
+  }
+}

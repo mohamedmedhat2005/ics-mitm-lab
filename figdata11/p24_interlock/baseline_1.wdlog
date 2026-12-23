@@ -1,0 +1,2 @@
+[*] Watchdog: redundant-sensor cross-check
+2026-12-18T22:09:42.400672  WATCHDOG  SAFETY TRIP (redundant) safe_level=95 (primary=95)

@@ -1,0 +1,11 @@
+file,alarms,ok_polls,read_fail_polls,first_alarm_s
+fix0_DROP_1.log,0,0,0,
+fix0_DROP_2.log,0,0,0,
+fix0_DROP_3.log,0,0,0,
+fix0_DROP_4.log,0,0,0,
+fix0_DROP_5.log,0,0,0,
+fix1_DROP_1.log,1,0,3,4.35
+fix1_DROP_2.log,1,0,3,4.39
+fix1_DROP_3.log,1,0,3,4.39
+fix1_DROP_4.log,1,0,3,4.38
+fix1_DROP_5.log,1,0,3,4.36

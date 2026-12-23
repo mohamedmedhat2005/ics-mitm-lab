@@ -1,0 +1,99 @@
+diff --git a/liveness_monitor.py b/liveness_monitor.py
+index 66e9d40..4519bdc 100644
+--- a/liveness_monitor.py
++++ b/liveness_monitor.py
+@@ -1,5 +1,5 @@
+ import sys; sys.path.insert(0, "/app")
+-import os, time, datetime
++import os, time, datetime, threading
+ from pymodbus.client import ModbusTcpClient
+ from shared.config import PLC_IP, MODBUS_PORT, REG_TANK_LEVEL
+ 
+@@ -9,10 +9,19 @@ from shared.config import PLC_IP, MODBUS_PORT, REG_TANK_LEVEL
+ # not advance for TAU_STALL seconds the channel is stale (a naive replay);
+ # an adaptive attacker that forges an incrementing heartbeat evades this, which
+ # is why the independent physics watchdog is retained.
++#
++# LIVENESS_FIX (env, default 0):
++#   0 -> ORIGINAL behaviour. The stall check only runs on a SUCCESSFUL read, so
++#        a read failure (PLC down, or an attacker dropping all responses)
++#        SUPPRESSES the alarm -- a fail-open weakness.
++#   1 -> FAIL-CLOSED. Alarm if there is no successful poll with an advancing
++#        heartbeat for TAU_H seconds, read failures included.
+ REG_HEARTBEAT = 5
+ COUNT = 6
+-TAU_STALL = 4.0          # seconds without a heartbeat advance -> alarm
++TAU_STALL = 4.0          # seconds without a heartbeat advance -> alarm (original)
++TAU_H = 4.0              # seconds without a fresh advancing heartbeat -> alarm (fix)
+ POLL = 1.0
++FIX = os.environ.get("LIVENESS_FIX", "0") == "1"
+ 
+ os.makedirs("/app/logs", exist_ok=True)
+ def log(msg):
+@@ -22,27 +31,55 @@ def log(msg):
+     with open("/app/logs/liveness.log", "a") as f:
+         f.write(line + "\n")
+ 
+-client = ModbusTcpClient(PLC_IP, port=MODBUS_PORT); client.connect()
+-log(f"monitoring heartbeat (reg {REG_HEARTBEAT}), stall threshold {TAU_STALL}s")
++# retries=0 so a dropped response returns an error after one timeout instead of
++# blocking for retries x timeout.
++# TARGET: where to observe the operator channel. Defaults to the PLC directly;
++# set to 127.0.0.1 to read through a local stunnel-client tunnel (Phase 2.8 chain).
++TARGET = os.environ.get("LIVENESS_TARGET", PLC_IP)
++client = ModbusTcpClient(TARGET, port=MODBUS_PORT, timeout=2, retries=0); client.connect()
++log(f"monitoring heartbeat (reg {REG_HEARTBEAT}), stall threshold {TAU_STALL}s, fix={'on' if FIX else 'off'}")
++
++# Shared freshness state. The FAIL-CLOSED alarm lives in an independent thread so
++# it fires on wall-clock time even if the main read is blocked (a dropping link
++# can still stall a sync read past its nominal timeout). The ORIGINAL path
++# (FIX=0) is unchanged and runs only in the main loop.
++state = {"last_advance": time.time(), "alarmed": False}
++
++def freshness_watchdog():
++    while True:
++        now = time.time()
++        if now - state["last_advance"] >= TAU_H and not state["alarmed"]:
++            log(f"ALARM no fresh heartbeat for {now-state['last_advance']:.1f}s (reads failing or frozen) FAIL-CLOSED")
++            state["alarmed"] = True
++        time.sleep(0.5)
++
++if FIX:
++    threading.Thread(target=freshness_watchdog, daemon=True).start()
+ 
+ last_hb = None
+ last_change = time.time()
+-alarmed = False
+ while True:
+-    res = client.read_holding_registers(REG_TANK_LEVEL, count=COUNT)
+-    if not res.isError():
++    try:
++        res = client.read_holding_registers(REG_TANK_LEVEL, count=COUNT)
++        ok = not res.isError()
++    except Exception:
++        ok, res = False, None
++    now = time.time()
++    if ok:
+         regs = res.registers
+         hb = regs[REG_HEARTBEAT]
+         level = regs[REG_TANK_LEVEL]
+-        now = time.time()
+         if last_hb is None or hb != last_hb:
+             last_hb = hb
+             last_change = now
+-            if alarmed:
++            state["last_advance"] = now
++            if state["alarmed"]:
+                 log(f"RESUME heartbeat advancing again (hb={hb})")
+-                alarmed = False
+-        elif now - last_change >= TAU_STALL and not alarmed:
++                state["alarmed"] = False
++        elif (not FIX) and now - last_change >= TAU_STALL and not state["alarmed"]:
+             log(f"ALARM heartbeat frozen at {hb} for {now-last_change:.1f}s (operator level={level}) STALE CHANNEL")
+-            alarmed = True
+-        log(f"poll level={level} hb={hb} alarmed={alarmed}")
++            state["alarmed"] = True
++        log(f"poll level={level} hb={hb} alarmed={state['alarmed']}")
++    elif FIX:
++        log(f"poll READ_FAIL alarmed={state['alarmed']}")
+     time.sleep(POLL)

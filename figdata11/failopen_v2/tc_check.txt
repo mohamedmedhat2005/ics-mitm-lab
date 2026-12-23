@@ -1,0 +1,1 @@
+tc check: qdisc netem 800e: root refcnt 129 limit 1000 loss 100% seed 16300948108806541494 

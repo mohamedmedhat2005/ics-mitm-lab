@@ -1,0 +1,4 @@
+result,tag,n,mean,sd,ci_lo,ci_hi,source
+Liveness alarm latency (s),NEW,30,4.0289,0.0115,4.0246,4.0332,figdata11/liveness_latency/latency_precise.csv
+Interlock detect->command latency (s),NEW,29,0.2731,0.1543,0.2144,0.3317,figdata11/interlock_v2/latency_v2.csv
+Anti-ARP detection latency (s),NEW,30,1.7793,0.0138,1.7741,1.7844,figdata11/antiarp/attack_latency.csv

@@ -150,4 +150,24 @@ def main():
         ax.set_title(f"Confusion matrix — {best} (real data)")
         fig.tight_layout(); fig.savefig(f"{args.outdir}/confusion_matrix.png", dpi=150); plt.close(fig)
 
-        rf = models["RandomForest"
+        rf = models["RandomForest"]; imp = rf.feature_importances_; order = np.argsort(imp)[::-1]
+        fig, ax = plt.subplots(figsize=(5, 3.4))
+        ax.barh([FEATURES[i] for i in order][::-1], imp[order][::-1], color="#17876F")
+        ax.set_title("Feature importance (RandomForest)"); ax.set_xlabel("importance")
+        fig.tight_layout(); fig.savefig(f"{args.outdir}/feature_importance.png", dpi=150); plt.close(fig)
+
+        fig, ax = plt.subplots(figsize=(4.4, 3.6))
+        for name in results:
+            fpr, tpr, _ = roc_curve(y[te], results[name]["proba"])
+            ax.plot(fpr, tpr, label=f"{name} (AUC={results[name]['auc']:.3f})")
+        ax.plot([0, 1], [0, 1], "--", color="#999")
+        ax.set_xlabel("False positive rate"); ax.set_ylabel("True positive rate")
+        ax.set_title("ROC curve (real data)"); ax.legend(loc="lower right", fontsize=8)
+        fig.tight_layout(); fig.savefig(f"{args.outdir}/roc_curve.png", dpi=150); plt.close(fig)
+        print(f"\nfigures saved in {args.outdir}/")
+    except Exception as e:
+        print(f"(figures skipped: {e})")
+
+
+if __name__ == "__main__":
+    main()

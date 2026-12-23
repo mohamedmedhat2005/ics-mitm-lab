@@ -1,0 +1,26 @@
+{
+  "wd_pid": 2677,
+  "watchdog_pids_stopped": [
+    2677
+  ],
+  "n_watchdogs_stopped": 1,
+  "stopped": true,
+  "stop_elapsed_s": 18.101221323013306,
+  "level_at_stop": 36,
+  "safety_at_stop": 0,
+  "pump_at_stop": 1,
+  "wd_state_after_stop": "T",
+  "ihb_freeze_check": {
+    "ihb_before": 41,
+    "ihb_after_1s": 41,
+    "frozen": true
+  },
+  "ihb_at_stop": 41,
+  "last_ihb_change_s": 17.998,
+  "first_safe_elapsed_s": 20.799,
+  "time_to_safe_from_stop_s": 2.697778676986694,
+  "time_to_safe_from_last_ihb_change_s": 2.8009999999999984,
+  "peak_level": 40,
+  "final_safety": 1,
+  "n_samples": 460
+}

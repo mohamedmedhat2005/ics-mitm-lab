@@ -1,0 +1,9 @@
+=== TEST 1+2: attacker identity attempts at the TLS entry (n=10 each) ===
+  nocert: reached-PLC 0/10
+  rogue: reached-PLC 0/10
+  wrongcn: reached-PLC 0/10
+  hmi: reached-PLC 10/10
+=== also: attacker direct to DPI and PLC spoofing (expect blocked) ===
+  attacker->172.20.0.10:502 = rejected
+  attacker->172.20.0.10:502 = rejected
+  attacker->172.20.0.10:1502 = rejected(ConnectionRefusedError)

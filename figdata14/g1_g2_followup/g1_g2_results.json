@@ -1,0 +1,106 @@
+{
+  "G1": {
+    "n100_preattack_windows": 100,
+    "live_nonattack_trials": 15,
+    "soak_segments": 30,
+    "total": 145,
+    "soak_total_hours": 4.8027799999999985,
+    "soak_alarms_per_hour": {
+      "2": 0.8328509738110014,
+      "3": 0.0,
+      "5": 0.0
+    }
+  },
+  "G2": {
+    "rate_0.5": {
+      "stuck_check_detection": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "stuck_check_latency_median_s": null,
+      "cross_channel_detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "cross_channel_latency_median_s": 12.0,
+      "virtual_interlock_peak_median_max": [
+        120.0,
+        120.0
+      ],
+      "virtual_overflow95": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "virtual_overflow100": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "virtual_sis_tripped": "24/100"
+    },
+    "rate_1.0": {
+      "stuck_check_detection": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "stuck_check_latency_median_s": null,
+      "cross_channel_detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "cross_channel_latency_median_s": 6.0,
+      "virtual_interlock_peak_median_max": [
+        113.0,
+        120.0
+      ],
+      "virtual_overflow95": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "virtual_overflow100": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "virtual_sis_tripped": "100/100"
+    }
+  }
+}

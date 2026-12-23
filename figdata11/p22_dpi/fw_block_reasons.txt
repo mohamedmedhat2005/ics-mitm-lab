@@ -1,0 +1,45 @@
+      1 [21:45:41] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      1 [21:45:41] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      1 [21:45:41] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      1 [21:45:41] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      1 [21:45:41] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      4 [21:45:42] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      4 [21:45:42] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      4 [21:45:42] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      4 [21:45:42] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      4 [21:45:42] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      4 [21:45:43] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      4 [21:45:43] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      4 [21:45:43] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      4 [21:45:43] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      4 [21:45:43] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      4 [21:45:44] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      4 [21:45:44] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      4 [21:45:44] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      4 [21:45:44] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      4 [21:45:44] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      3 [21:45:45] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      3 [21:45:45] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      3 [21:45:45] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      3 [21:45:45] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      3 [21:45:45] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      4 [21:45:46] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      4 [21:45:46] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      4 [21:45:46] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      4 [21:45:46] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      4 [21:45:46] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      4 [21:45:47] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      4 [21:45:47] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      4 [21:45:47] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      4 [21:45:47] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      4 [21:45:47] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      4 [21:45:48] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      4 [21:45:48] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      4 [21:45:48] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      4 [21:45:48] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      4 [21:45:48] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20
+      2 [21:45:49] BLOCKED  OUT-OF-BOUNDS BLOCKED: setpoint=9999
+      2 [21:45:49] BLOCKED  protected-register write (5) via FC16 from 172.20.0.20
+      2 [21:45:49] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC16 range hits safety reg from 172.20.0.20
+      2 [21:45:49] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC23 range hits safety reg from 172.20.0.20
+      2 [21:45:49] BLOCKED  SIS TAMPER BLOCKED (anti-TRITON): FC6 range hits safety reg from 172.20.0.20

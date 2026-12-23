@@ -1,0 +1,24 @@
+result,tag,k,n,phat,ci_lo,ci_hi,source
+Anti-ARP detection rate,NEW,30,30,1.0000,0.8843,1.0000,figdata11/antiarp/attack_latency.csv
+Anti-ARP benign false alarms,NEW,0,40,0.0000,0.0000,0.0881,figdata11/antiarp/benign.csv
+Liveness detection (static replay),NEW,30,30,1.0000,0.8843,1.0000,figdata11/liveness_latency/latency_precise.csv
+Interlock trips (delivered attacks),NEW,29,29,1.0000,0.8806,1.0000,figdata11/interlock_v2/latency_v2.csv
+Interlock trips (inconclusive=fail),NEW,29,30,0.9667,0.8278,0.9992,figdata11/interlock_v2/latency_v2.csv
+Interlock benign false trips,NEW,0,340,0.0000,0.0000,0.0108,"figdata11/interlock/soak_meta.txt (340 polls, 0 trip lines in soak_watchdog.log)"
+DPI authorized writes reached,NEW,60,60,1.0000,0.9404,1.0000,figdata11/dpi_soak/dpi_soak.csv
+DPI benign false blocks,NEW,0,60,0.0000,0.0000,0.0596,figdata11/dpi_soak/dpi_soak.csv
+Liveness fail-open fix alarms (FIX=1),NEW,5,5,1.0000,0.4782,1.0000,figdata11/failopen_v3/
+Liveness fail-open ORIGINAL alarms,NEW,0,5,0.0000,0.0000,0.5218,figdata11/failopen_v3/
+Liveness detection static (prior),OLD,15,15,1.0000,0.7820,1.0000,CLAUDE_HANDOFF.md L38
+"Liveness adaptive evaded (prior, neg)",OLD,0,15,0.0000,0.0000,0.2180,CLAUDE_HANDOFF.md L38
+Liveness soak false alarms (prior),OLD,0,3591,0.0000,0.0000,0.0010,CLAUDE_HANDOFF.md L38
+Liveness restart false alarms (prior),OLD,0,205,0.0000,0.0000,0.0178,CLAUDE_HANDOFF.md L38
+Interlock isolated trips (prior),OLD,30,30,1.0000,0.8843,1.0000,CLAUDE_HANDOFF.md L39
+Interlock benign false trips (prior),OLD,0,300,0.0000,0.0000,0.0122,CLAUDE_HANDOFF.md L39
+DPI unauthorized blocked (prior),OLD,12,12,1.0000,0.7354,1.0000,CLAUDE_HANDOFF.md L42
+DPI authorized passed (prior),OLD,8,8,1.0000,0.6306,1.0000,CLAUDE_HANDOFF.md L42
+DPI benign soak (prior),OLD,0,50,0.0000,0.0000,0.0711,CLAUDE_HANDOFF.md L42
+Anti-ARP detection (prior),OLD,20,20,1.0000,0.8316,1.0000,CLAUDE_HANDOFF.md L45
+Integrated naive liveness (NOT netem),OLD,30,30,1.0000,0.8843,1.0000,CLAUDE_HANDOFF.md L40-41
+Integrated adaptive liveness evaded (neg),OLD,0,30,0.0000,0.0000,0.1157,CLAUDE_HANDOFF.md L40-41
+Integrated adaptive interlock (inconcl=fail),OLD,29,30,0.9667,0.8278,0.9992,CLAUDE_HANDOFF.md L40-41

@@ -1,0 +1,43 @@
+{
+  "n": 100,
+  "interlock_trip_k": 100,
+  "interlock_trip_ci95": [
+    0.964,
+    1.0
+  ],
+  "watchdog_only_trip_k": 100,
+  "plc_failsafe_only_activation_k": 0,
+  "plc_failsafe_only_activation_ci95": [
+    0.0,
+    0.036
+  ],
+  "overflow95_k": 100,
+  "overflow95_ci95": [
+    0.964,
+    1.0
+  ],
+  "overflow100_k": 0,
+  "overflow100_ci95": [
+    0.0,
+    0.036
+  ],
+  "overflow120_k": 0,
+  "overflow120_ci95": [
+    0.0,
+    0.036
+  ],
+  "peak_mean_cm": 95.56,
+  "peak_max_cm": 97,
+  "trip_time_median_s": 20.197,
+  "trip_time_max_s": 25.871,
+  "stall_gt10s_reproduced": false,
+  "max_level95_to_safe_gap_s": 0.517,
+  "liveness_alarms_note": "UNVERIFIED mechanism: all 100 trials show liveness_alarms=2 (vs 0/100 in the original fail-safe-OFF run) -- a real behavioral difference observed after recreating the plc/ids containers for this experiment, not yet root-caused; flagged honestly, not investigated further since it is outside this experiment's scope (H1/interlock, not liveness).",
+  "comparison_failsafe_off": {
+    "trip_k": 98,
+    "overflow100_k": 2,
+    "n": 100,
+    "source": "figdata14/n100_hb_perfect/metrics.csv"
+  },
+  "INERT_ERRATUM": "2026-12-23: this campaign is INERT. The deployed plc image (built 2026-12-01) lacks reg9 and the INTERLOCK_FAILSAFE block entirely, so INTERLOCK_FAILSAFE=1 had NO effect. These numbers are a plain repeat of hb_perfect, NOT a fail-safe test. See analysis/phase29/FINAL_REPORT_phase29.md section 11."
+}

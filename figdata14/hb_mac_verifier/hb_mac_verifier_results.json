@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "window_ticks": 3,
+  "per_message_overhead_us": 4.263923008693382,
+  "results": {
+    "forged_no_key": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8842966917779722,
+        1.0
+      ]
+    },
+    "replay_outside_window": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8842966917779722,
+        1.0
+      ]
+    },
+    "replay_inside_window_substitute": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.11570330822202778
+      ]
+    },
+    "replay_inside_window_substitute_accepted_undetected": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8842966917779722,
+        1.0
+      ]
+    },
+    "benign_netem_fp": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.11570330822202778
+      ]
+    }
+  },
+  "scope_note": "simulated verifier-logic harness (containers occupied by Task E); live-container confirmation of the benign+netem condition is a follow-up, marked UNVERIFIED-LIVE until run."
+}

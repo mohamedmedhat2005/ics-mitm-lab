@@ -1,0 +1,6 @@
+
+LIVENESS fail-open before/after:
+  ORIGINAL + drop-all(netem100%)  : 0/5 reps alarmed  (mean first-alarm -)
+  FIX + drop-all(netem100%)       : 0/5 reps alarmed  (mean first-alarm -)
+  ORIGINAL + plc-restart          : 0/5 reps alarmed  (mean first-alarm -)
+  FIX + plc-restart               : 0/5 reps alarmed  (mean first-alarm -)

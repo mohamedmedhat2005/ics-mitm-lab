@@ -35,6 +35,7 @@ services:
     network_mode: "service:plc"
     cap_add:
       - NET_RAW
+      - NET_ADMIN   # allows tc/netem on the shared PLC netns (impairment tests)
 
 networks:
   ics_net:

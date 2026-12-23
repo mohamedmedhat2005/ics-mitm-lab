@@ -1,0 +1,44 @@
+# Phase 2.8 FIXED (loopback-collapsed) design overlay.
+# stunnel-server + DPI run INSIDE the PLC network namespace, so the internal legs
+# (stunnel->DPI->PLC) are all loopback and cannot be reached or IP-spoofed from the
+# network. Only the TLS port (PLC-netns :5443) is network-exposed; PLC:502 is
+# locked to loopback by setup_chainfix.sh.
+services:
+  hmi:
+    volumes:
+      - ./hmi/hmi_client.py:/app/hmi_client.py:ro
+      - ./shared:/app/shared:ro
+    environment:
+      - PLC_TARGET=127.0.0.1
+  chain2-stunnel-client:
+    build: ./mtls
+    command: stunnel /etc/stunnel/client.conf
+    depends_on: [hmi]
+    network_mode: "service:hmi"
+    volumes:
+      - ./analysis/phase2/chain28/chain2-client.conf:/etc/stunnel/client.conf:ro
+      - ./analysis/phase2/chain28/certs/hmi.pem:/etc/stunnel/client.pem:ro
+      - ./mtls/certs/ca.pem:/etc/stunnel/ca.pem:ro
+  chain2-dpi:
+    build: ./modbusfw
+    command: python3 /app/modbus_fw.py
+    depends_on: [plc]
+    network_mode: "service:plc"
+    environment:
+      - FW_LISTEN_ADDR=127.0.0.1
+      - FW_LISTEN_PORT=1502
+      - FW_PLC_HOST=127.0.0.1
+      - FW_PLC_PORT=502
+      - AUTHORIZED_WRITERS=127.0.0.1
+    volumes:
+      - ./modbusfw/modbus_fw.py:/app/modbus_fw.py:ro
+      - ./shared:/app/shared:ro
+  chain2-stunnel-server:
+    build: ./mtls
+    command: stunnel /etc/stunnel/server.conf
+    depends_on: [plc, chain2-dpi]
+    network_mode: "service:plc"
+    volumes:
+      - ./analysis/phase2/chain28/chain2-server.conf:/etc/stunnel/server.conf:ro
+      - ./mtls/certs/server.pem:/etc/stunnel/server.pem:ro
+      - ./mtls/certs/ca.pem:/etc/stunnel/ca.pem:ro

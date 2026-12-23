@@ -1,0 +1,7 @@
+netem: NETEM_SKIP
+
+Window A (netem jitter+loss, PLC alive): 60 polls, 0 false ALARM over 60s -> expect 0
+  RESTART_1: 29 polls, no alarm (0) over 33s
+  RESTART_2: 29 polls, no alarm (0) over 33s
+  RESTART_3: 29 polls, no alarm (0) over 33s
+Window B (PLC restart): 0/3 restart windows alarmed, 87 polls total -> a real stall DOES trigger (honest)

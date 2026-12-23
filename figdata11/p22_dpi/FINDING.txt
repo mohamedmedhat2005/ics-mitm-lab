@@ -1,0 +1,22 @@
+Phase 2.2 DPI completeness. Source-bound writes through the firewall (172.20.0.2).
+(a) attacker REAL IP (172.20.0.30): 0/10 accepted for ALL FCs -> source-IP auth blocks all.
+(b) HMI-IP spoof (172.20.0.20, attacker MAC; KEY present = maintenance mode):
+
+GAPS FOUND (BEFORE fix, dpi_spoof.csv, n=30):
+  fc16_setpoint_9999_oor : 30/30 ACCEPTED  (FC16 setpoint bounds NOT checked)
+  fc23_setpoint_9999_oor : 30/30 ACCEPTED  (FC23 setpoint bounds NOT checked)
+  fc16_pump_on           : accepted (FC16 pump-on NOT semantically checked)
+  (root cause: setpoint-bounds + pump-semantic were guarded by `if fc==6`)
+Correctly blocked already: FC6 setpoint OOR, safety-reg tamper (FC6/16/23), protected reg5.
+
+FIX (modbus_fw.py, Phase 2.2): added vals_written() to map written reg->value for
+FC5/6/15/16/23; moved setpoint-bounds/rate-limit and pump-on semantic to use it, so they
+apply to ALL write FCs. Original saved as modbus_fw.py.phase2bak. Fix left DEPLOYED
+(backward-compatible: in-range writes still pass 30/30).
+
+AFTER fix (dpi_spoof_fixed.csv, n=30):
+  fc16_setpoint_9999_oor : 0/30  (blocked: "OUT-OF-BOUNDS ... setpoint=9999 via FC16")
+  fc23_setpoint_9999_oor : 0/30  (blocked: "... via FC23")
+  fc16/fc15/fc5/fc6 pump-on : 0/30 (blocked: "SEMANTIC pump-on refused via FCxx, level=120>=85")
+  fc16_setpoint_70_ok / fc6 in-range / fc6 valve : 30/30 still accepted (no regression)
+Note: pump-on semantic is level-gated (blocks only at level>=HIGH_LEVEL=85); level was 120 here.

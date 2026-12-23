@@ -1,0 +1,43 @@
+attack,defense,outcome,evidence
+static replay (frozen level+hb),Liveness,detects,"liv_attack_naive*.log; figdata11/liveness_latency (30/30, 4.03s); figdata3/b8_flatline.txt"
+static replay (frozen level+hb),Interlock,mitigates,watchdog trips when true level>=95 cm; figdata11/interlock_v2 (29/29 delivered)
+static replay (frozen level+hb),DPI-firewall,not-in-path,"replay is a read-channel MITM, not an unauthorized write through the proxy"
+static replay (frozen level+hb),mTLS,design-level,"mTLS would protect channel integrity, but plaintext 502 stays open (figdata3b/b6_mtls.txt); replay not run over mTLS"
+static replay (frozen level+hb),Anti-ARP,detects,replay needs ARP poisoning to intercept; anti-ARP flags it: figdata11/antiarp (30/30)
+static replay (frozen level+hb),ML-L8,detects,LORO naive recall 0.964: analysis/phase1/ml_loro_pooled.csv
+looped replay (cycled window),Liveness,not-tested,no dedicated looped-replay log; only frozen(naive)/forged(adaptive) run
+looped replay (cycled window),Interlock,not-tested,same: not exercised as a distinct variant
+looped replay (cycled window),DPI-firewall,not-in-path,read-channel attack
+looped replay (cycled window),mTLS,not-tested,not run
+looped replay (cycled window),Anti-ARP,design-level,"would still require ARP poisoning -> anti-ARP would flag, but not run"
+looped replay (cycled window),ML-L8,design-level,"roll_std/roll_range would see periodicity, but not run on looped data"
+adaptive replay (forged incrementing hb),Liveness,evaded,"NEGATIVE, kept: 0/15 isolated, 0/30 integrated; liv_attack_adaptive*.log; fail-open confirmed figdata11/failopen_v3"
+adaptive replay (forged incrementing hb),Interlock,mitigates,trips 29/30 (1 inconclusive=attack not delivered): figdata11/interlock_v2/latency_v2.csv
+adaptive replay (forged incrementing hb),DPI-firewall,not-in-path,read-channel attack
+adaptive replay (forged incrementing hb),mTLS,design-level,plaintext 502 open; adaptive replay not run over mTLS
+adaptive replay (forged incrementing hb),Anti-ARP,detects,underlying ARP poisoning flagged: figdata11/antiarp (30/30)
+adaptive replay (forged incrementing hb),ML-L8,detects,LORO adaptive recall 0.997: analysis/phase1/ml_loro_pooled.csv
+"direct PLC write (unauth., to 502)",Liveness,not-in-path,"liveness watches operator-channel freshness, not actuator writes"
+"direct PLC write (unauth., to 502)",Interlock,mitigates,if the write drives true level>=95 the watchdog latches safety (design+interlock logs)
+"direct PLC write (unauth., to 502)",DPI-firewall,bypassed,"blocked WHEN proxied (12/12, figdata9/firewall_samples.txt) but direct to PLC:502 SUCCEEDS: figdata3b/b1_bypass.txt (direct_pump_on isError=False); port-lock attempt failed (b2_closed.txt, iptables missing) -> Phase 2.1 run_portlock.sh still not tested"
+"direct PLC write (unauth., to 502)",mTLS,bypassed,plaintext 502 remains reachable under mTLS: figdata3b/b6_mtls.txt (direct_plaintext_under_mtls isError=False)
+"direct PLC write (unauth., to 502)",Anti-ARP,not-in-path,no ARP step needed for a direct write
+"direct PLC write (unauth., to 502)",ML-L8,design-level,"ML observes the liveness channel, not raw actuator writes"
+spoofed-HMI write (source-IP forged),Liveness,not-in-path,"control-plane write, not a freshness event"
+spoofed-HMI write (source-IP forged),Interlock,mitigates,if write pushes level>=95 the watchdog latches (design-level)
+spoofed-HMI write (source-IP forged),DPI-firewall,bypassed,source-IP auth defeated by using HMI IP: figdata3b/b3_spoofed_hmi.txt
+spoofed-HMI write (source-IP forged),mTLS,design-level,"mTLS cert would stop a spoofed HMI, but plaintext path open and not run"
+spoofed-HMI write (source-IP forged),Anti-ARP,not-in-path,"IP spoof, not necessarily ARP"
+spoofed-HMI write (source-IP forged),ML-L8,not-in-path,write-path attack
+ARP spoof (L2 poisoning),Liveness,not-in-path,"L2 delivery mechanism, not a freshness event itself"
+ARP spoof (L2 poisoning),Interlock,not-in-path,L2 mechanism
+ARP spoof (L2 poisoning),DPI-firewall,not-in-path,"L2, below the proxy"
+ARP spoof (L2 poisoning),mTLS,design-level,"mTLS would make a successful MITM useless, not run against ARP"
+ARP spoof (L2 poisoning),Anti-ARP,detects,"30/30, 1.78s, 0/40 benign: figdata11/antiarp/"
+ARP spoof (L2 poisoning),ML-L8,not-in-path,L2 mechanism
+sensor bias (REG_SENSOR_BIAS),Liveness,not-in-path,"bias changes value, not freshness"
+sensor bias (REG_SENSOR_BIAS),Interlock,design-level,redundant-sensor cross-check (reg0 vs reg6) should catch primary-vs-redundant divergence; mechanism present (plc_server.py) but not run as an isolated bias attack
+sensor bias (REG_SENSOR_BIAS),DPI-firewall,design-level,reg7 write would be blocked if proxied; not run
+sensor bias (REG_SENSOR_BIAS),mTLS,not-tested,not run
+sensor bias (REG_SENSOR_BIAS),Anti-ARP,not-in-path,no ARP step
+sensor bias (REG_SENSOR_BIAS),ML-L8,design-level,frozen/biased level affects level features; not run as bias attack

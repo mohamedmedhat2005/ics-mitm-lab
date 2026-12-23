@@ -1,0 +1,7 @@
+# Phase 2.8: point the DPI's authorized-writer at the chain stunnel server, so the
+# only host whose writes the DPI accepts is the TLS terminator (identity enforced
+# cryptographically upstream), not a spoofable HMI IP.
+services:
+  modbusfw:
+    environment:
+      - AUTHORIZED_WRITERS=${AUTHORIZED_WRITERS:-172.20.0.5}

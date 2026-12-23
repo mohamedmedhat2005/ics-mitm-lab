@@ -1,0 +1,558 @@
+{
+  "seed": 42,
+  "learn_onset_s": 8.0,
+  "safety_limit_cm": 95,
+  "n_trials": 100,
+  "validation_b0_d0": {
+    "n": 100,
+    "trip_time_diff_mean": 0.3074300000000001,
+    "trip_time_diff_max": 0.8249999999999993,
+    "peak_diff_mean": 0.0,
+    "peak_diff_max": 0.0,
+    "n_warnings": 0
+  },
+  "conditions": {
+    "bias_-5": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 8.0,
+          "min": 3.997,
+          "max": 13.999,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 101.0,
+          "max": 101.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 22.001,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        }
+      }
+    },
+    "bias_-2": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 7.4995,
+          "min": 4.0,
+          "max": 14.0,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 97.0,
+          "max": 98.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 21.0,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        }
+      }
+    },
+    "bias_2": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 7.001000000000001,
+          "min": 4.0,
+          "max": 14.000000000000002,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 93.0,
+          "max": 96.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 18.001,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 10,
+          "n": 100,
+          "rate": 0.1,
+          "ci95": [
+            0.04900468922148595,
+            0.17622259774002266
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        }
+      }
+    },
+    "bias_5": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 94,
+          "n": 100,
+          "rate": 0.94,
+          "ci95": [
+            0.8739700654191771,
+            0.9776651139286836
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 7.9990000000000006,
+          "min": 3.0,
+          "max": 15.997,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 91.0,
+          "max": 93.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 17.0,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        }
+      }
+    },
+    "delay_1": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 7.001000000000001,
+          "min": 3.9990000000000006,
+          "max": 14.0,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 97.0,
+          "max": 99.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 21.0,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "predicted_peak_formula_cm": 98.0,
+        "predicted_vs_emulated_peak_median_diff_cm": -1.0
+      }
+    },
+    "delay_2": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 7.001000000000001,
+          "min": 3.9990000000000006,
+          "max": 14.0,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 99.0,
+          "max": 101.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 21.001,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 31,
+          "n": 100,
+          "rate": 0.31,
+          "ci95": [
+            0.22128879213067107,
+            0.41031455416019924
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "predicted_peak_formula_cm": 100.0,
+        "predicted_vs_emulated_peak_median_diff_cm": -1.0
+      }
+    },
+    "delay_4": {
+      "cross_channel": {
+        "detection": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 9,
+          "n": 100,
+          "rate": 0.09,
+          "ci95": [
+            0.041983595628392247,
+            0.1639822550296352
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 100,
+          "median": 7.0,
+          "min": 3.9989999999999988,
+          "max": 18.0,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 103.0,
+          "max": 105.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 100,
+          "median": 23.001,
+          "n_never_tripped": 0
+        },
+        "virtual_overflow95": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 99,
+          "n": 100,
+          "rate": 0.99,
+          "ci95": [
+            0.9455406146079194,
+            0.9997468539670226
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "predicted_peak_formula_cm": 104.0,
+        "predicted_vs_emulated_peak_median_diff_cm": -1.0
+      }
+    },
+    "freeze": {
+      "cross_channel": {
+        "detection": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "benign_fp_pretrial_window": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.03621669264517641
+          ]
+        },
+        "lead_time_vs_virtual_trip_s": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "alarm_before_trip_count": 0
+        }
+      },
+      "virtual_interlock": {
+        "virtual_peak_cm": {
+          "median": 120.0,
+          "max": 120.0
+        },
+        "virtual_trip_time_s": {
+          "n_tripped": 0,
+          "median": null,
+          "n_never_tripped": 100
+        },
+        "virtual_overflow95": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow100": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        },
+        "virtual_overflow120": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9637833073548235,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

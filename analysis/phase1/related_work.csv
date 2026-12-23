@@ -1,0 +1,7 @@
+paper,paired_replay,process_model,multiple_defenses,measured_latency,adaptive_replay,learned_detector,public_artifacts,source
+This work (ics-mitm-lab),yes,yes,yes,yes,yes,yes,partial,this repository
+"Khalifa, ETASR 2026",no,partial,partial,no,no,no,no,https://www.etasr.com/index.php/ETASR/article/view/16126
+"Matos et al., WTICG-SBSeg 2026",no,yes,no,no,no,no,yes,https://sol.sbc.org.br/index.php/sbseg_estendido/article/view/44499 (DOI 10.5753/sbseg_estendido.2026.29307)
+Radoglou-Grammatikis et al. 2022 (DNP3 IDS dataset),no,no,no,no,no,yes,yes,https://zenodo.org/records/7348493
+"Alsabbagh et al., CCNC 2023 (stealthy FCI)",yes,partial,no,no,partial,no,no,doi:10.1109/CCNC51644.2023.10059804
+"Dehlaghi-Ghadim et al., ICSSIM 2023",no,yes,no,no,no,no,yes,https://arxiv.org/abs/2210.13325

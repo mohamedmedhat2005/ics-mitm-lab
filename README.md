@@ -11,6 +11,14 @@ and an interactive HMI simulator.
 > **Research / educational use only.** The testbed runs in an isolated lab and contains no
 > real plant equipment. Do not point any component at a production network.
 
+> **Revoked demonstration keys.** Early commits of this repository contain the lab's mTLS
+> CA, server, and client private keys (`mtls/certs/*-key.pem`, `client.pem`, `server.pem`).
+> They are **demonstration keys for an isolated lab and are now considered revoked and
+> permanently compromised.** They must never be reused for anything. Generate your own local
+> chain with `repro/gen_certs.sh` (private keys are gitignored and never committed); the
+> `HB_KEY` heartbeat value in `shared/config.py` is likewise a public demonstration key, not
+> a secret.
+
 ---
 
 ## Why this exists

@@ -1,0 +1,1134 @@
+{
+  "methodology": "Offline re-scoring only; no live experiment re-run; no existing result file modified. Same formulas as analysis/phase27/indep_channel_detect.py.",
+  "seed": 42,
+  "learn_onset_s": 8.0,
+  "taus_cm": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "ks": [
+    1,
+    2
+  ],
+  "task_a_n100": {
+    "tau2_K1": {
+      "tau_cm": 2,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 3.0,
+        "p95": 3.0009999999999994,
+        "max": 4.0009999999999994
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 8.628499999999999,
+        "min": 4.356,
+        "max": 14.359,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau2_K2": {
+      "tau_cm": 2,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 4.0009999999999994,
+        "max": 5.0009999999999994
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 7.628499999999999,
+        "min": 3.356,
+        "max": 13.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau3_K1": {
+      "tau_cm": 3,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 3.0,
+        "p95": 4.0009999999999994,
+        "max": 5.0009999999999994
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 8.2055,
+        "min": 4.194000000000001,
+        "max": 14.359,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau3_K2": {
+      "tau_cm": 3,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 5.0009999999999994,
+        "max": 6.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 7.205000000000001,
+        "min": 3.194000000000001,
+        "max": 13.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau4_K1": {
+      "tau_cm": 4,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 4.0009999999999994,
+        "max": 5.0009999999999994
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 7.5855,
+        "min": 3.356,
+        "max": 13.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau4_K2": {
+      "tau_cm": 4,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 5.0,
+        "p95": 5.0009999999999994,
+        "max": 6.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 6.5855,
+        "min": 2.356,
+        "max": 12.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau5_K1": {
+      "tau_cm": 5,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 5.0009999999999994,
+        "max": 6.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 6.8344999999999985,
+        "min": 3.194000000000001,
+        "max": 13.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau5_K2": {
+      "tau_cm": 5,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 5.0,
+        "p95": 6.0009999999999994,
+        "max": 7.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 5.8344999999999985,
+        "min": 2.194000000000001,
+        "max": 12.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau6_K1": {
+      "tau_cm": 6,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 5.0,
+        "p95": 5.0009999999999994,
+        "max": 6.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 6.524000000000001,
+        "min": 2.1340000000000003,
+        "max": 12.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau6_K2": {
+      "tau_cm": 6,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 6.0,
+        "p95": 6.0009999999999994,
+        "max": 7.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 5.524000000000001,
+        "min": 1.1340000000000003,
+        "max": 11.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau8_K1": {
+      "tau_cm": 8,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 6.0,
+        "p95": 6.0009999999999994,
+        "max": 7.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 5.657500000000001,
+        "min": 1.1940000000000008,
+        "max": 12.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau8_K2": {
+      "tau_cm": 8,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 7.0,
+        "p95": 7.0009999999999994,
+        "max": 8.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 4.657000000000001,
+        "min": 0.19100000000000072,
+        "max": 11.36,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau10_K1": {
+      "tau_cm": 10,
+      "K": 1,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 7.0,
+        "p95": 7.0009999999999994,
+        "max": 8.0
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 4.6715,
+        "min": 0.19100000000000072,
+        "max": 10.359,
+        "alarm_before_trip_count": 100
+      }
+    },
+    "tau10_K2": {
+      "tau_cm": 10,
+      "K": 2,
+      "detection": {
+        "k": 100,
+        "n": 100,
+        "rate": 1.0,
+        "ci95": [
+          0.9637833073548235,
+          1.0
+        ]
+      },
+      "benign_fp_pretrial_window": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "latency_after_onset_s": {
+        "n": 100,
+        "median": 8.0,
+        "p95": 8.001000000000001,
+        "max": 9.001000000000001
+      },
+      "lead_time_trip_minus_alarm_s": {
+        "n": 100,
+        "median": 3.6715,
+        "min": -0.8059999999999992,
+        "max": 9.36,
+        "alarm_before_trip_count": 98
+      }
+    }
+  },
+  "task_a_live_45trial": {
+    "results": {
+      "tau2_K1": {
+        "tau_cm": 2,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 2,
+          "n": 15,
+          "rate": 0.13333333333333333,
+          "ci95": [
+            0.016575913440083623,
+            0.40460269660337206
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 2.0,
+          "p95": 3.0,
+          "max": 29.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 8.0,
+          "min": 5.0,
+          "max": 10.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau2_K2": {
+        "tau_cm": 2,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 3.0,
+          "p95": 4.0,
+          "max": 30.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 7.0,
+          "min": 4.0,
+          "max": 9.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau3_K1": {
+        "tau_cm": 3,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 2.0,
+          "p95": 4.0,
+          "max": 29.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 8.0,
+          "min": 5.0,
+          "max": 10.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau3_K2": {
+        "tau_cm": 3,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 3.0,
+          "p95": 5.0,
+          "max": 30.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 7.0,
+          "min": 4.0,
+          "max": 9.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau4_K1": {
+        "tau_cm": 4,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 3.0,
+          "p95": 4.0,
+          "max": 29.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 7.0,
+          "min": 4.0,
+          "max": 9.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau4_K2": {
+        "tau_cm": 4,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 4.0,
+          "p95": 5.0,
+          "max": 30.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 6.0,
+          "min": 3.0,
+          "max": 8.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau5_K1": {
+        "tau_cm": 5,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 3.0,
+          "p95": 5.0,
+          "max": 30.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 7.0,
+          "min": 4.0,
+          "max": 9.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau5_K2": {
+        "tau_cm": 5,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 4.0,
+          "p95": 6.0,
+          "max": 31.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 6.0,
+          "min": 3.0,
+          "max": 8.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau6_K1": {
+        "tau_cm": 6,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 4.0,
+          "p95": 5.0,
+          "max": 31.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 6.0,
+          "min": 3.0,
+          "max": 9.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau6_K2": {
+        "tau_cm": 6,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 5.0,
+          "p95": 6.0,
+          "max": 32.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 5.0,
+          "min": 2.0,
+          "max": 8.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau8_K1": {
+        "tau_cm": 8,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 5.0,
+          "p95": 6.0,
+          "max": 32.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 5.0,
+          "min": 2.0,
+          "max": 8.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau8_K2": {
+        "tau_cm": 8,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 6.0,
+          "p95": 7.0,
+          "max": 33.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 4.0,
+          "min": 1.0,
+          "max": 7.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau10_K1": {
+        "tau_cm": 10,
+        "K": 1,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 6.0,
+          "p95": 7.0,
+          "max": 33.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 4.0,
+          "min": 1.0,
+          "max": 6.0,
+          "alarm_before_trip_count": 30
+        }
+      },
+      "tau10_K2": {
+        "tau_cm": 10,
+        "K": 2,
+        "detection": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8842966917779722,
+            1.0
+          ]
+        },
+        "benign_fp_ben_plus_imp_trials": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.218019360910534
+          ]
+        },
+        "latency_after_onset_s": {
+          "n": 30,
+          "median": 7.0,
+          "p95": 8.0,
+          "max": 34.0
+        },
+        "lead_time_trip_minus_alarm_s": {
+          "n": 30,
+          "median": 3.0,
+          "min": 0.0,
+          "max": 5.0,
+          "alarm_before_trip_count": 28
+        }
+      }
+    },
+    "onset_sanity_check_passed": true
+  },
+  "task_b_robustness": {
+    "baseline": {
+      "n": 800,
+      "mean": 0.345,
+      "max": 2.0
+    },
+    "gaussian_noise_on_residual": {
+      "sigma0.5_K1": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "sigma0.5_K2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "sigma1_K1": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "sigma1_K2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "sigma2_K1": {
+        "k": 8,
+        "n": 100,
+        "rate": 0.08,
+        "ci95": [
+          0.0351715625181628,
+          0.15155763586442095
+        ]
+      },
+      "sigma2_K2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      }
+    },
+    "read_skew": {
+      "skew0.5s_K1": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "skew0.5s_K2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "skew1s_K1": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "skew1s_K2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "skew2s_K1": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      },
+      "skew2s_K2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.03621669264517641
+        ]
+      }
+    }
+  },
+  "task_c_soak_memory": {
+    "status": "OK",
+    "column_name": "avail_mb",
+    "column_semantics": "available (free) memory in MB, per `free -m | awk '/^Mem:/{print $7}'` in analysis/phase27/soak.sh line 97 -- this is 'available', NOT 'used'",
+    "n_readings": 286,
+    "first_mb": 12984.0,
+    "last_mb": 12991.0,
+    "min_mb": 12967.0,
+    "max_mb": 13042.0
+  }
+}

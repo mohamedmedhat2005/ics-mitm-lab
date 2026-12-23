@@ -1,0 +1,15 @@
+[*] Watchdog: redundant-sensor cross-check
+No response received after 3 retries, continue with next request
+Traceback (most recent call last):
+  File "/tmp/wd.py", line 12, in <module>
+    regs = client.read_holding_registers(0, count=7).registers
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pymodbus/client/mixin.py", line 132, in read_holding_registers
+    return self.execute(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pymodbus/client/base.py", line 187, in execute
+    return self.transaction.sync_execute(no_response_expected, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pymodbus/transaction/transaction.py", line 186, in sync_execute
+    raise self._io_exception_from_request(txt, request)
+pymodbus.exceptions.ModbusIOException: Modbus Error: [Input/Output] No response received after 3 retries, continue with next request

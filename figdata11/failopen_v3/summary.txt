@@ -1,0 +1,4 @@
+
+LIVENESS fail-open before/after (drop-all = netem loss 100%, monitor in surviving container):
+  ORIGINAL (fail-open)  : 0/5 reps alarmed in outage  (mean first-alarm -)
+  FIX (fail-closed)     : 5/5 reps alarmed in outage  (mean first-alarm 4.37s)

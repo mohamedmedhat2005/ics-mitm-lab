@@ -1,0 +1,7 @@
+services:
+  plc:
+    volumes:
+      - ./plc/plc_server.py:/app/plc_server.py:ro
+      - ./shared:/app/shared:ro
+    environment:
+      - INTERLOCK_FAILSAFE=${INTERLOCK_FAILSAFE:-0}

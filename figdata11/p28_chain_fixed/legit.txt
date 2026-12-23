@@ -1,0 +1,4 @@
+=== TEST 3: legitimate HMI reads/writes + DPI value checks (n=10) ===
+  READ: pass 10/10
+  WRITE_INRANGE: pass 10/10
+  WRITE_OOR_BLOCKED: pass 10/10

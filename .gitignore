@@ -13,3 +13,7 @@ venv/
 .env
 *.bak*
 *.bak*
+
+# Handoff files — keep out of the public repo
+CLAUDE_HANDOFF.md
+AGENTS.md

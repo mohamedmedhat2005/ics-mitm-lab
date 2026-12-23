@@ -1,0 +1,21 @@
+{
+  "scope": "LIVE: real asyncio pymodbus 3.6.9 server + real ModbusTcpClient over a real loopback TCP socket, run inside the plc container (same pymodbus version as plc_server.py); standalone test server, time-compressed tick (0.1s vs prod 1.0s), see analysis/phase29/hb_mac_live_test_container.py docstring",
+  "forged_no_key_live": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "ci95": [
+      0.8842966917779722,
+      1.0
+    ]
+  },
+  "benign_netem_live": {
+    "k": 1,
+    "n": 30,
+    "rate": 0.03333333333333333,
+    "ci95": [
+      0.0008435709266304788,
+      0.17216945563341265
+    ]
+  }
+}

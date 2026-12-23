@@ -1,0 +1,20 @@
+diff --git a/hmi/hmi_client.py b/hmi/hmi_client.py
+index 6f3e07e..53d37c8 100644
+--- a/hmi/hmi_client.py
++++ b/hmi/hmi_client.py
+@@ -1,8 +1,14 @@
++import os
+ import time
+ from pymodbus.client import ModbusTcpClient
+ from shared.config import PLC_IP, MODBUS_PORT, REG_TANK_LEVEL, REG_PUMP, REG_VALVE
+ 
+-client = ModbusTcpClient(PLC_IP, port=MODBUS_PORT)
++# Control endpoint. Defaults to the PLC directly; set PLC_TARGET to route the
++# HMI's reads/writes through the DPI firewall (172.20.0.2) so all operator
++# traffic is inspected before it reaches the PLC.
++TARGET = os.environ.get("PLC_TARGET", PLC_IP)
++
++client = ModbusTcpClient(TARGET, port=MODBUS_PORT)
+ import time as _t; _t.sleep(2); client.connect()
+ 
+ while True:

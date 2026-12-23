@@ -1,0 +1,60 @@
+{
+  "F3_diagnosis": {
+    "n_equal": 0,
+    "n_lower": 118,
+    "n_total_alarm_events": 118
+  },
+  "F4": {
+    "substitution_inside_window": {
+      "strict_k_of_30": 30,
+      "nondecreasing_k_of_30": 30
+    },
+    "stall_replay_most_recent": {
+      "mac_verifier_detection": {
+        "strict_k_of_30": 30,
+        "nondecreasing_k_of_30": 0
+      },
+      "original_staleness_alarm_fires_at_s": 4.0,
+      "note": "nondecreasing mode relies on the UNCHANGED original staleness alarm to catch the stall itself; the MAC verifier deliberately does not re-alarm on a mere repeat under this mode"
+    },
+    "forged_no_key": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8842966917779722,
+        1.0
+      ]
+    },
+    "benign_netem_realistic_fp": {
+      "window": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11570330822202778
+        ]
+      },
+      "strict": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11570330822202778
+        ]
+      },
+      "nondecreasing": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11570330822202778
+        ]
+      }
+    }
+  },
+  "scope": "ALL RESULTS IN THIS FILE ARE EMULATED (verifier-logic simulation; containers were occupied by Task E's hb_perfect/poll_sync campaigns)"
+}

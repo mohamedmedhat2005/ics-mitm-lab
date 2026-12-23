@@ -1,0 +1,37 @@
+{
+  "inside_window_substitution": {
+    "before_window_only": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.11570330822202778
+      ]
+    },
+    "after_strict_monotonic": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8842966917779722,
+        1.0
+      ]
+    }
+  },
+  "benign_netem_fp_strict_mode": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "ci95": [
+      0.8842966917779722,
+      1.0
+    ]
+  },
+  "stalled_replay_of_most_recent": {
+    "original_staleness_alarm_fires": true,
+    "fires_at_s": 4.0,
+    "tau_stall_s": 4.0,
+    "mac_verifier_also_flags_as": "REPLAY_INSIDE_WINDOW_DUP (duplicate, not substitution) -- fires at tick 1, faster than the 4s staleness threshold"
+  }
+}

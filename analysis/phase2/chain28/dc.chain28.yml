@@ -1,0 +1,29 @@
+# Phase 2.8 chained stack overlay (main project / ics_net).
+# chain-stunnel-server: TLS terminator -> DPI firewall (172.20.0.2:502).
+# chain-stunnel-client: sidecar in the HMI netns (loopback leg), HMI identity cert.
+services:
+  hmi:
+    volumes:
+      - ./hmi/hmi_client.py:/app/hmi_client.py:ro
+      - ./shared:/app/shared:ro
+    environment:
+      - PLC_TARGET=127.0.0.1   # talk to the local stunnel-client sidecar (loopback leg)
+  chain-stunnel-server:
+    build: ./mtls
+    command: stunnel /etc/stunnel/server.conf
+    volumes:
+      - ./analysis/phase2/chain28/chain-server.conf:/etc/stunnel/server.conf:ro
+      - ./mtls/certs/server.pem:/etc/stunnel/server.pem:ro
+      - ./mtls/certs/ca.pem:/etc/stunnel/ca.pem:ro
+    networks:
+      ics_net:
+        ipv4_address: 172.20.0.5
+  chain-stunnel-client:
+    build: ./mtls
+    command: stunnel /etc/stunnel/client.conf
+    depends_on: [hmi]
+    network_mode: "service:hmi"
+    volumes:
+      - ./analysis/phase2/chain28/chain-client.conf:/etc/stunnel/client.conf:ro
+      - ./analysis/phase2/chain28/certs/hmi.pem:/etc/stunnel/client.pem:ro
+      - ./mtls/certs/ca.pem:/etc/stunnel/ca.pem:ro

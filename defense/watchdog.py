@@ -2,13 +2,20 @@ import sys; sys.path.insert(0, "/app")
 import os, time, datetime
 from pymodbus.client import ModbusTcpClient
 from shared.config import (PLC_IP, MODBUS_PORT, REG_TANK_LEVEL, REG_SENSOR_B,
-                           REG_SAFETY, TANK_MAX_CM, SENSOR_MARGIN)
+                           REG_SAFETY, TANK_MAX_CM, SENSOR_MARGIN, REG_INTERLOCK_HB)
 os.makedirs("/app/logs", exist_ok=True)
 SAFETY_LIMIT = TANK_MAX_CM - 5
 client = ModbusTcpClient(PLC_IP, port=MODBUS_PORT); client.connect()
 print("[*] Watchdog: redundant-sensor cross-check", flush=True)
 tripped = False
+ihb = 0
 while True:
+    # refresh the interlock heartbeat so the PLC knows the watchdog is alive
+    ihb = (ihb + 1) % 65536
+    try:
+        client.write_register(REG_INTERLOCK_HB, ihb)
+    except Exception:
+        pass
     regs = client.read_holding_registers(0, count=7).registers
     primary, pump, redundant = regs[0], regs[1], regs[6]
     ts = datetime.datetime.now().isoformat()

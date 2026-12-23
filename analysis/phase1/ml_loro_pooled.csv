@@ -1,0 +1,7 @@
+feature_set,n_features,model,F1,precision,recall,roc_auc,naive_recall,adaptive_recall,false_pos
+full_6feat,6,RandomForest,0.984,0.988,0.981,0.992,0.964,0.997,8/469
+full_6feat,6,LogisticRegression,0.975,0.980,0.970,0.985,0.967,0.973,13/469
+no_hb_value_5feat,5,RandomForest,0.989,0.997,0.981,0.988,0.964,0.997,2/469
+no_hb_value_5feat,5,LogisticRegression,0.975,0.977,0.973,0.985,0.967,0.979,15/469
+no_hb_both_4feat,4,RandomForest,0.919,0.991,0.856,0.986,0.715,0.997,5/469
+no_hb_both_4feat,4,LogisticRegression,0.971,0.976,0.967,0.984,0.955,0.979,16/469

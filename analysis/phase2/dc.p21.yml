@@ -1,0 +1,7 @@
+services:
+  hmi:
+    volumes:
+      - ./hmi/hmi_client.py:/app/hmi_client.py:ro
+      - ./shared:/app/shared:ro
+    environment:
+      - PLC_TARGET=172.20.0.2

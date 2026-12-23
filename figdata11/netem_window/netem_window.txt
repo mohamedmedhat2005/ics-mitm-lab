@@ -1,0 +1,13 @@
+=== recreate ids with NET_ADMIN ===
+--- baseline RTT (no netem) ---
+rtt_ms mean=0.53 p50=0.50 max=0.99 n=30
+--- apply netem via ids on plc eth0: delay 30+/-10ms, loss 2% ---
+--- tc qdisc show dev eth0 (evidence) ---
+qdisc netem 8001: root refcnt 129 limit 1000 delay 30ms  10ms loss 2% seed 6086629609989383527
+--- RTT with netem on (should be ~30ms higher) ---
+rtt_ms mean=32.39 p50=31.72 max=43.26 n=30
+--- liveness monitor 60s, PLC alive + netem on (expect 0 false alarms, hb advancing) ---
+--- clear netem, verify removed ---
+qdisc noqueue 0: root refcnt 2 
+
+NETEM window: 61 polls, 0 false ALARM, heartbeat advanced=True (distinct hb values=61)

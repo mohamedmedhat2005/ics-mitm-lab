@@ -40,14 +40,33 @@ cross-channel detector observes ground truth.
 
 ## 3. mTLS certs (optional component, Phase 2.x)
 
-Private keys are deliberately NOT committed. Regenerate with:
+Private keys are deliberately NOT committed (`.gitignore` covers `*.pem`/`*.key`/`*.csr`). The
+demonstration keys in early public commits are REVOKED and must never be reused; generate your
+own local chain before running any TLS component.
+
+**3a. Base mTLS certs** (used by `mtls/server.conf` + `mtls/client.conf`, verify=2, no checkHost):
 ```
 bash repro/gen_certs.sh mtls/certs
 ```
-This reconstructs a CN=ICS-CA self-signed CA plus CN=mtls-server / CN=hmi-client leaf certs
-(2048-bit RSA), matching the parameters of the historical tracked public certs
-(`mtls/certs/ca.pem`, `server-cert.pem`, `client-cert.pem`). Keep `*-key.pem` and the combined
-`client.pem`/`server.pem` local only (already covered by `.gitignore`).
+Reconstructs a CN=ICS-CA self-signed CA plus CN=mtls-server and CN=hmi-client leaf certs
+(2048-bit RSA), matching the historical tracked public certs (`mtls/certs/ca.pem`,
+`server-cert.pem`, `client-cert.pem`). Produces local-only `ca-key.pem`, `*-key.pem`, and the
+combined `server.pem` / `client.pem`.
+
+**3b. Hardened-chain certs** (Phase 2.8 chain, `analysis/phase2/chain28/dc.chain28*.yml`):
+```
+bash repro/gen_chain28_certs.sh mtls/certs analysis/phase2/chain28/certs
+```
+The hardened chain pins the stunnel server with `verify=2` + `checkHost=hmi`, so its stunnel
+CLIENT must present identity **hmi**, not `hmi-client`. This script signs, from the SAME CA as
+3a (`mtls/certs/ca.pem`):
+- `analysis/phase2/chain28/certs/hmi.pem` — CN=hmi, SAN=DNS:hmi; this is the file the chain
+  mounts as `/etc/stunnel/client.pem` (see `dc.chain28.yml` / `dc.chain28fix.yml`). The chain
+  server keeps using `mtls/certs/server.pem` (CN=mtls-server) and `mtls/certs/ca.pem`.
+- `wrongcn.pem` — CN=attacker, correctly CA-signed (negative test: `checkHost=hmi` must reject it).
+- `rogue.pem` + `rogue-ca.pem` — CN=hmi signed by an untrusted ROGUE-CA (negative test: CA
+  pinning must reject it).
+Do NOT weaken or remove `checkHost`. All of these are local-only demonstration keys.
 
 ## 4. Dataset collection (figdata12/)
 

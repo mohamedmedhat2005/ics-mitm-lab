@@ -1,0 +1,10 @@
+Phase 2.3 mTLS negative tests (n=10 each), ground truth = reached PLC through tunnel.
+BEFORE (server.conf: verify=2 only):
+  valid=10/10 reached, no_cert=0/10, rogue_ca=0/10, expired=0/10, plaintext=0/10,
+  wrong_cn(real CA, CN=attacker-evil)=10/10 REACHED  <-- FINDING: verify=2 checks CA chain only, NOT identity.
+FIX (add 'checkHost = hmi-client' AND reissue client certs with subjectAltName=DNS:hmi-client):
+  valid_san=10/10 reached, wrong_cn=0/10 (rejected: tlsv1 alert internal error).
+  Note: the original CN-only cert fails checkHost (no SAN) -> remediation is two-part
+  (checkHost + SAN reissue). server.conf was RESTORED to verify=2 after the test so the
+  CN-only mtls-client keeps working; the fix is validated but not left deployed.
+raw: mtls_neg.csv (before), mtls_fix.csv (after); per-attempt details in the CSVs.
