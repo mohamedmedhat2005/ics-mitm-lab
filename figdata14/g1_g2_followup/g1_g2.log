@@ -1,0 +1,22 @@
+==========================================================================================
+G1: composition of the 145 benign windows used to pick N=3
+n100 pre-attack windows (8s each, t_rel<8.0): 100
+live non-attack trials: 15 (10 ben_* + 5 imp_*)
+soak benign segments: 30 (ground_soak_0..29.csv, ~600s each)
+TOTAL = 145
+
+soak false positives reported as alarms/hour (not just k/segments):
+total soak benign telemetry: 4.803 hours across 30 segments
+  N=2: 4 alarm events -> 0.833 alarms/hour
+  N=3: 0 alarm events -> 0.000 alarms/hour
+  N=5: 0 alarm events -> 0.000 alarms/hour
+==========================================================================================
+G2: slow-drift compromise of x_r (0.5 and 1 cm/s instead of freezing)
+
+--- drift rate = 0.5 cm/s ---
+stuck_check: 0/100 (lat_median=None) | cross_channel: 100/100 (lat_median=12.0) | virtual: peak_median=120.0 peak_max=120.0 overflow95=100/100 overflow100=100/100 sis_tripped=24/100
+
+--- drift rate = 1.0 cm/s ---
+stuck_check: 0/100 (lat_median=None) | cross_channel: 100/100 (lat_median=6.0) | virtual: peak_median=113.0 peak_max=120.0 overflow95=100/100 overflow100=100/100 sis_tripped=100/100
+
+written to figdata14/g1_g2_followup/g1_g2_results.json

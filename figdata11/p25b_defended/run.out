@@ -1,0 +1,134 @@
+[setup] PLC+ids up with reg9 (INTERLOCK_FAILSAFE=0)
+=== netem=0 mode=naive (n=30) ===
+clean,naive,1,1,1,95,95,0,1
+clean,naive,2,1,1,95,95,0,1
+clean,naive,3,1,1,96,96,0,1
+clean,naive,4,1,1,95,95,0,1
+clean,naive,5,1,1,96,96,0,1
+clean,naive,6,1,1,96,96,0,1
+clean,naive,7,1,1,95,95,0,1
+clean,naive,8,1,1,95,95,0,1
+clean,naive,9,1,1,96,96,0,1
+clean,naive,10,1,1,96,96,0,1
+clean,naive,11,1,1,95,95,0,1
+clean,naive,12,1,1,96,96,0,1
+clean,naive,13,1,1,96,96,0,1
+clean,naive,14,1,1,95,95,0,1
+clean,naive,15,1,1,97,97,0,1
+clean,naive,16,1,1,96,96,0,1
+clean,naive,17,1,1,95,95,0,1
+clean,naive,18,1,1,95,95,0,1
+clean,naive,19,1,1,95,95,0,1
+clean,naive,20,1,1,97,97,0,1
+clean,naive,21,1,1,96,96,0,1
+clean,naive,22,1,1,97,97,0,1
+clean,naive,23,1,1,96,96,0,1
+clean,naive,24,1,1,96,96,0,1
+clean,naive,25,1,1,96,96,0,1
+clean,naive,26,1,1,95,95,0,1
+clean,naive,27,1,1,95,95,0,1
+clean,naive,28,1,1,96,96,0,1
+clean,naive,29,1,1,96,96,0,1
+clean,naive,30,1,1,95,95,0,1
+=== netem=0 mode=adaptive (n=30) ===
+clean,adaptive,1,0,1,95,95,0,1
+clean,adaptive,2,0,1,96,96,0,1
+clean,adaptive,3,0,1,96,96,0,1
+clean,adaptive,4,0,1,96,96,0,1
+clean,adaptive,5,0,1,96,96,0,1
+clean,adaptive,6,0,1,96,96,0,1
+clean,adaptive,7,0,1,96,96,0,1
+clean,adaptive,8,0,1,97,97,0,1
+clean,adaptive,9,0,1,95,95,0,1
+clean,adaptive,10,0,1,96,96,0,1
+clean,adaptive,11,0,1,96,96,0,1
+clean,adaptive,12,0,1,96,96,0,1
+clean,adaptive,13,0,1,95,95,0,1
+clean,adaptive,14,0,1,96,96,0,1
+clean,adaptive,15,0,1,97,97,0,1
+clean,adaptive,16,0,1,95,95,0,1
+clean,adaptive,17,0,1,95,95,0,1
+clean,adaptive,18,0,1,95,95,0,1
+clean,adaptive,19,0,1,95,95,0,1
+clean,adaptive,20,0,1,95,95,0,1
+clean,adaptive,21,0,1,95,95,0,1
+clean,adaptive,22,0,1,95,95,0,1
+clean,adaptive,23,0,1,96,96,0,1
+clean,adaptive,24,0,1,96,96,0,1
+clean,adaptive,25,0,1,96,96,0,1
+clean,adaptive,26,0,1,97,97,0,1
+clean,adaptive,27,0,1,96,96,0,1
+clean,adaptive,28,0,1,95,95,0,1
+clean,adaptive,29,0,1,95,95,0,1
+clean,adaptive,30,0,1,95,95,0,1
+=== netem=1 mode=naive (n=30) ===
+netem,naive,1,1,1,96,96,0,1
+netem,naive,2,1,1,97,97,0,1
+netem,naive,3,1,1,95,95,0,1
+netem,naive,4,1,1,95,95,0,1
+netem,naive,5,1,1,96,96,0,1
+netem,naive,6,1,1,96,96,0,1
+netem,naive,7,1,1,96,96,0,1
+netem,naive,8,1,1,96,96,0,1
+netem,naive,9,1,1,97,97,0,1
+netem,naive,10,1,1,97,97,0,1
+netem,naive,11,1,1,96,96,0,1
+netem,naive,12,1,1,96,96,0,1
+netem,naive,13,1,1,95,95,0,1
+netem,naive,14,1,1,96,96,0,1
+netem,naive,15,1,1,95,95,0,1
+netem,naive,16,1,1,95,95,0,1
+netem,naive,17,1,1,97,97,0,1
+netem,naive,18,1,1,95,95,0,1
+netem,naive,19,1,1,95,95,0,1
+netem,naive,20,1,1,95,95,0,1
+netem,naive,21,1,1,95,95,0,1
+netem,naive,22,1,1,96,96,0,1
+netem,naive,23,1,1,96,96,0,1
+netem,naive,24,1,1,97,97,0,1
+netem,naive,25,1,1,95,95,0,1
+netem,naive,26,1,1,95,95,0,1
+netem,naive,27,1,1,96,96,0,1
+netem,naive,28,1,1,97,97,0,1
+netem,naive,29,1,1,95,95,0,1
+netem,naive,30,1,1,95,95,0,1
+=== netem=1 mode=adaptive (n=30) ===
+netem,adaptive,1,0,1,96,96,0,1
+netem,adaptive,2,0,1,95,95,0,1
+netem,adaptive,3,0,1,96,96,0,1
+netem,adaptive,4,0,1,96,96,0,1
+netem,adaptive,5,0,1,96,96,0,1
+netem,adaptive,6,0,1,95,95,0,1
+netem,adaptive,7,0,1,95,95,0,1
+netem,adaptive,8,0,1,96,96,0,1
+netem,adaptive,9,0,1,95,95,0,1
+netem,adaptive,10,0,1,96,96,0,1
+netem,adaptive,11,0,1,96,96,0,1
+netem,adaptive,12,0,1,96,96,0,1
+netem,adaptive,13,0,1,96,96,0,1
+netem,adaptive,14,0,1,95,95,0,1
+netem,adaptive,15,0,1,96,96,0,1
+netem,adaptive,16,0,1,96,96,0,1
+netem,adaptive,17,0,1,96,96,0,1
+netem,adaptive,18,0,1,97,97,0,1
+netem,adaptive,19,0,1,95,95,0,1
+netem,adaptive,20,0,1,95,95,0,1
+netem,adaptive,21,0,1,96,96,0,1
+netem,adaptive,22,0,1,96,96,0,1
+netem,adaptive,23,0,1,96,96,0,1
+netem,adaptive,24,0,1,96,96,0,1
+netem,adaptive,25,0,1,95,95,0,1
+netem,adaptive,26,0,1,95,95,0,1
+netem,adaptive,27,0,1,95,95,0,1
+netem,adaptive,28,0,1,95,95,0,1
+netem,adaptive,29,0,1,97,97,0,1
+netem,adaptive,30,0,1,96,96,0,1
+
+===== 2.5b SUMMARY (defended) =====
+  clean/adaptive   n=30  liveness_alarm=0/30  interlock_trip=30/30  overflow120=0/30  mean_peak=95.7  wd_ready=30/30
+  clean/naive      n=30  liveness_alarm=30/30  interlock_trip=30/30  overflow120=0/30  mean_peak=95.7  wd_ready=30/30
+  netem/adaptive   n=30  liveness_alarm=0/30  interlock_trip=30/30  overflow120=0/30  mean_peak=95.7  wd_ready=30/30
+  netem/naive      n=30  liveness_alarm=30/30  interlock_trip=30/30  overflow120=0/30  mean_peak=95.8  wd_ready=30/30
+per-trial logs: figdata11/p25b_defended/{clean,netem}_{naive,adaptive}/
+[cleanup] restoring PLC+ids to baked image
+[cleanup] netem cleared, attacker restarted, PLC restored

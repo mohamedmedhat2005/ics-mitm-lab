@@ -1,0 +1,152 @@
+[09:28:13] TRAIN split, reps=5
+[09:28:13] === Phase 2.7 collection: split=train reps=5 -> figdata12/train ===
+[09:28:31] BENIGN baseline rep=1 dur=117s sp=64
+[09:30:29]   -> 118 rows
+[09:30:31] BENIGN setpoint rep=1 dur=138s sp=78
+[09:32:52]   -> 139 rows
+[09:32:54] BENIGN operator rep=1 dur=138s sp=80
+[09:35:15]   -> 139 rows
+[09:35:17] BENIGN restart rep=1 dur=109s sp=71
+[09:36:26]   -> 68 rows
+[09:36:28] BENIGN netem rep=1 dur=139s sp=83
+analysis/phase27/collect.sh: line 69: figdata12/train/benign_netem_1.csv: No such file or directory
+[09:36:30]   ->  rows
+[09:36:34] ATTACK low_slow rep=1 dur=110s onset=33s sp=66
+[09:38:27]   -> 111 rows | atk: [*] learned 3 pairs, safe_base=66.0, sigma=0.3
+[09:38:46] ATTACK noise_match rep=1 dur=118s onset=28s sp=70
+[09:40:50]   -> 119 rows | atk: [*] learned 3 pairs, safe_base=70.0, sigma=0.3
+[09:41:08] ATTACK poll_sync rep=1 dur=149s onset=41s sp=64
+[09:43:45]   -> 150 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[09:44:03] ATTACK multi_reg rep=1 dur=118s onset=31s sp=80
+[09:46:05]   -> 119 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[09:46:24] ATTACK hb_perfect rep=1 dur=122s onset=34s sp=78
+[09:48:34]   -> 123 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[09:48:52] BENIGN baseline rep=2 dur=140s sp=67
+[09:51:12]   -> 141 rows
+[09:51:15] BENIGN setpoint rep=2 dur=138s sp=81
+[09:53:33]   -> 139 rows
+[09:53:37] BENIGN operator rep=2 dur=130s sp=66
+[09:55:50]   -> 131 rows
+[09:55:52] BENIGN restart rep=2 dur=149s sp=80
+[09:56:45]   -> 52 rows
+[09:56:47] BENIGN netem rep=2 dur=97s sp=60
+[09:58:25]   -> 98 rows
+[09:58:29] ATTACK low_slow rep=2 dur=115s onset=41s sp=70
+[10:00:30]   -> 116 rows | atk: [*] learned 3 pairs, safe_base=70.0, sigma=0.3
+[10:00:49] ATTACK noise_match rep=2 dur=129s onset=41s sp=70
+[10:03:06]   -> 130 rows | atk: [*] learned 3 pairs, safe_base=70.0, sigma=0.3
+[10:03:24] ATTACK poll_sync rep=2 dur=115s onset=37s sp=63
+[10:05:27]   -> 116 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:05:46] ATTACK multi_reg rep=2 dur=140s onset=32s sp=75
+[10:08:13]   -> 141 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:08:32] ATTACK hb_perfect rep=2 dur=116s onset=41s sp=62
+[10:10:34]   -> 117 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:10:51] BENIGN baseline rep=3 dur=106s sp=64
+[10:12:38]   -> 107 rows
+[10:12:40] BENIGN setpoint rep=3 dur=117s sp=72
+[10:14:38]   -> 118 rows
+[10:14:42] BENIGN operator rep=3 dur=121s sp=61
+[10:16:44]   -> 122 rows
+[10:16:48] BENIGN restart rep=3 dur=119s sp=62
+[10:17:37]   -> 49 rows
+[10:17:40] BENIGN netem rep=3 dur=98s sp=83
+[10:19:19]   -> 99 rows
+[10:19:22] ATTACK low_slow rep=3 dur=121s onset=41s sp=72
+[10:21:29]   -> 122 rows | atk: [*] learned 3 pairs, safe_base=84.0, sigma=0.3
+[10:21:47] ATTACK noise_match rep=3 dur=121s onset=38s sp=65
+[10:23:56]   -> 122 rows | atk: [*] learned 3 pairs, safe_base=74.5, sigma=2.449489742783178
+[10:24:15] ATTACK poll_sync rep=3 dur=148s onset=27s sp=70
+[10:26:47]   -> 149 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:27:06] ATTACK multi_reg rep=3 dur=127s onset=39s sp=80
+[10:29:20]   -> 128 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:29:39] ATTACK hb_perfect rep=3 dur=150s onset=39s sp=74
+[10:32:14]   -> 151 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:32:31] BENIGN baseline rep=4 dur=122s sp=72
+[10:34:34]   -> 123 rows
+[10:34:36] BENIGN setpoint rep=4 dur=102s sp=79
+[10:36:19]   -> 103 rows
+[10:36:23] BENIGN operator rep=4 dur=119s sp=61
+[10:38:23]   -> 120 rows
+[10:38:26] BENIGN restart rep=4 dur=134s sp=83
+[10:39:14]   -> 47 rows
+[10:39:16] BENIGN netem rep=4 dur=125s sp=62
+[10:41:22]   -> 126 rows
+[10:41:26] ATTACK low_slow rep=4 dur=120s onset=24s sp=76
+[10:43:30]   -> 121 rows | atk: [*] learned 3 pairs, safe_base=76.0, sigma=0.3
+[10:43:49] ATTACK noise_match rep=4 dur=117s onset=39s sp=80
+[10:45:53]   -> 118 rows | atk: [*] learned 3 pairs, safe_base=87.0, sigma=0.3
+[10:46:12] ATTACK poll_sync rep=4 dur=150s onset=24s sp=68
+[10:48:47]   -> 151 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:49:05] ATTACK multi_reg rep=4 dur=124s onset=31s sp=60
+[10:51:17]   -> 125 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:51:35] ATTACK hb_perfect rep=4 dur=136s onset=31s sp=70
+[10:53:57]   -> 137 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[10:54:15] BENIGN baseline rep=5 dur=105s sp=81
+[10:56:00]   -> 106 rows
+[10:56:03] BENIGN setpoint rep=5 dur=114s sp=69
+[10:58:00]   -> 115 rows
+[10:58:02] BENIGN operator rep=5 dur=142s sp=83
+[11:00:25]   -> 143 rows
+[11:00:29] BENIGN restart rep=5 dur=142s sp=78
+[11:01:40]   -> 71 rows
+[11:01:43] BENIGN netem rep=5 dur=142s sp=85
+[11:04:06]   -> 143 rows
+[11:04:09] ATTACK low_slow rep=5 dur=139s onset=36s sp=73
+[11:06:36]   -> 140 rows | atk: [*] learned 3 pairs, safe_base=86.0, sigma=0.3
+[11:06:54] ATTACK noise_match rep=5 dur=106s onset=28s sp=70
+[11:08:48]   -> 107 rows | atk: [*] learned 3 pairs, safe_base=71.0, sigma=0.3
+[11:09:06] ATTACK poll_sync rep=5 dur=102s onset=36s sp=68
+[11:10:53]   -> 103 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:11:12] ATTACK multi_reg rep=5 dur=138s onset=23s sp=65
+[11:13:35]   -> 139 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:13:54] ATTACK hb_perfect rep=5 dur=137s onset=35s sp=67
+[11:16:15]   -> 138 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:16:30] === collection done: 49 recordings in figdata12/train ===
+[11:16:41] cleanup done
+[11:16:41] HELDOUT split, reps=2
+[11:16:41] === Phase 2.7 collection: split=heldout reps=2 -> figdata12/heldout ===
+[11:16:59] BENIGN baseline rep=1 dur=126s sp=68
+[11:19:06]   -> 127 rows
+[11:19:08] BENIGN setpoint rep=1 dur=147s sp=81
+[11:21:36]   -> 148 rows
+[11:21:40] BENIGN operator rep=1 dur=121s sp=64
+[11:23:44]   -> 122 rows
+[11:23:46] BENIGN restart rep=1 dur=149s sp=70
+[11:24:36]   -> 49 rows
+[11:24:38] BENIGN netem rep=1 dur=135s sp=80
+[11:26:54]   -> 136 rows
+[11:26:57] ATTACK low_slow rep=1 dur=147s onset=35s sp=66
+[11:29:28]   -> 148 rows | atk: [*] learned 3 pairs, safe_base=80.0, sigma=0.3
+[11:29:47] ATTACK noise_match rep=1 dur=129s onset=43s sp=71
+[11:32:00]   -> 130 rows | atk: [*] learned 3 pairs, safe_base=72.0, sigma=0.3
+[11:32:19] ATTACK poll_sync rep=1 dur=137s onset=34s sp=60
+[11:34:44]   -> 138 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:35:02] ATTACK multi_reg rep=1 dur=108s onset=31s sp=67
+[11:36:54]   -> 109 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:37:13] ATTACK hb_perfect rep=1 dur=125s onset=29s sp=60
+[11:39:22]   -> 126 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:39:40] BENIGN baseline rep=2 dur=129s sp=68
+[11:41:50]   -> 130 rows
+[11:41:52] BENIGN setpoint rep=2 dur=137s sp=73
+[11:44:12]   -> 138 rows
+[11:44:14] BENIGN operator rep=2 dur=125s sp=81
+[11:46:20]   -> 126 rows
+[11:46:24] BENIGN restart rep=2 dur=105s sp=70
+[11:48:10]   -> 106 rows
+[11:48:12] BENIGN netem rep=2 dur=133s sp=65
+[11:50:26]   -> 134 rows
+[11:50:29] ATTACK low_slow rep=2 dur=106s onset=34s sp=75
+[11:52:19]   -> 107 rows | atk: [*] learned 3 pairs, safe_base=80.0, sigma=0.3
+[11:52:38] ATTACK noise_match rep=2 dur=121s onset=43s sp=62
+[11:54:46]   -> 122 rows | atk: [*] learned 3 pairs, safe_base=106.0, sigma=0.3
+[11:55:05] ATTACK poll_sync rep=2 dur=118s onset=26s sp=79
+[11:57:07]   -> 119 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:57:25] ATTACK multi_reg rep=2 dur=128s onset=27s sp=75
+[11:59:38]   -> 129 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[11:59:57] ATTACK hb_perfect rep=2 dur=114s onset=40s sp=76
+[12:01:57]   -> 115 rows | atk: [*] learned 3 pairs, safe_base=120.0, sigma=0.3
+[12:02:12] === collection done: 20 recordings in figdata12/heldout ===
+[12:02:23] cleanup done
+[12:02:23] ALL COLLECTION DONE
+train: 49 | heldout: 20
+RAM peak: mem_used=1952MB avail=14005MB swap=0MB @ 11:01:40 ... 14005MB swap=0MB @ 11:01:40 min-avail

@@ -15,7 +15,7 @@ any file being pushed.
 ================================================================================
 ## RESULT (after correction): all numbers match the raw source under ROUND_HALF_UP.
 
-Code-based rounding check (scratchpad/round_check.py, Decimal ROUND_HALF_UP to the number of
+Code-based rounding check (analysis/phase29/round_check.py, Decimal ROUND_HALF_UP to the number of
 decimals printed in the paper, raw values read from the source files): 84 checks, ALL PASS.
 
 Two rounding errors were found and the paper (main.tex, outside the repo) was corrected:
@@ -61,7 +61,9 @@ Two values that look like mismatches but are CONSISTENT (documented, not errors)
 - 0/3591 benign polls | figdata3c/b6_soak.txt | "total polls: 3591 false_alarms: 0" | MATCH
 - latency 4.029 s | figdata11/liveness_latency/latency_precise.csv | 4.029 | MATCH
 - Interlock 30/30 contained | figdata11/p24_interlock + p24b_failsafe | 30/30 | MATCH
-- 0/340 benign polls | figdata11/interlock/soak_watchdog.log | 0/340 | MATCH
+- 0/340 benign polls | denominator 340 from figdata11/interlock/soak_meta.txt ("polls 340");
+  numerator 0 trips from figdata11/interlock/soak_watchdog.log (0 TRIP/FAILSAFE lines logged over
+  the soak) | 0/340, CP 95% CI [0.000, 0.011] (scipy beta.ppf) | MATCH
 - latency 0.273 s | figdata11/interlock_v2/latency_v2.csv | n=29 mean 0.2731 (sd 0.152) | MATCH
 - Anti-ARP 30/30 | figdata11/antiarp/attack_latency.csv | 30/30 | MATCH
 - 0/40 benign | figdata11/antiarp/benign.csv | 0/40 | MATCH
@@ -80,6 +82,12 @@ Two values that look like mismatches but are CONSISTENT (documented, not errors)
 - IP takeover internal legs: 6/10 and 10/10 -> 0/10 | paper_numbers.md sec.8 | MATCH
 - RQ1 text: port rule 0/30 mean peak 76.9 | figdata11/p25.../paper_numbers sec.6 | MATCH
 - positive control HMI cert reaches PLC 10/10 | paper_numbers.md sec.7 | 10/10 | MATCH
+
+## INTERLOCK TRIP LEVEL (RQ1 hardening narrative)  (MATCH; wording corrected)
+- "The interlock trips at 95.6 +/- 0.5 cm" | figdata2/results_fdi.csv column trip_level
+  | n=30, mean 95.60, sample SD 0.498 (min 95, max 96) | MATCH.
+  NOTE: trip_level is the level at which the interlock tripped, NOT a peak/cap. The paper
+  previously said "caps the true level at 95.6+/-0.5"; corrected to "trips at 95.6+/-0.5 cm".
 
 ## INTEGRATED CAMPAIGN  (all MATCH)
 - static 30/30 liveness + interlock; adaptive 0/30 liveness, 30/30 interlock; mean peak 95.7;
@@ -188,7 +196,7 @@ Source: figdata13/sensitivity/sensitivity_results.json (task_a_n100 + task_a_liv
 - tau10 K1: 4.7 [0.2], 100/100, 0/15, 4.0 [1.0] | 4.672[0.191],100,0/15,4.0[1.0] | MATCH
 - tau10 K2: 3.7 [-0.8], 98/100, 0/15, 3.0 [0.0] | 3.672[-0.806],98,0/15,3.0[0.0] | MATCH
 - detection 100/100 offline, 30/30 live; offline benign FP 0/100 every row | MATCH
-- skew robustness benign FP 0/100 for skew 0.5/1/2 s | sensitivity_results.log TASK B | MATCH
+- skew robustness benign FP 0/100 for skew 0.5/1/2 s | figdata13/sensitivity/sensitivity_results.log TASK B | MATCH
 - stuck-sensor rule: freeze 100/100, median peak 82 cm, drift 0/100
   | figdata14/stuck_sensor (N=3 freeze 100/100, virtual_peak_median 82.0) + g1_g2.log
     (stuck_check on drift 0/100) | MATCH
@@ -224,6 +232,32 @@ Source: figdata11/tank_recompute/tank_metrics.txt.
 - clamp 120 cm 32.2 s | 32.17 | MATCH
 - spill 95.5 cm.s | spill_proxy_trapezoid 95.48 | MATCH
 - HMI frozen at 72 cm | hmi_level_while_alarmed [72] | MATCH
+
+================================================================================
+## COMPLETENESS PASS — result numbers in main.tex not rowed above (all MATCH)
+Extracted every numeric token from the body of main.tex (begin{document}..thebibliography) with
+a script; 216 distinct tokens, 44 not textually present in this audit. Of those 44, the result-
+bearing 8 are rowed here; the remaining 36 are non-results: author emails (2005, 177), standard
+numbers (NIST 800-82, IEC 62443), software versions (Python 3, pymodbus 3.6.9, scapy 2.8.0,
+stunnel 5.72, Docker 28.5.2), IPs/ports (172.20/172.18/127.0, 502/1502/5443/5020), LaTeX table
+specs (tabcolsep 2.5, column widths 1.75/2.9/2.05/1.05/2.35/1.9), and MITRE ATT&CK IDs
+(T0880/T0879/T0832/T0830/T0814/T0831/T0836, M0812/M0810/M0802/M0814/M0937/M0807/M0813/M0815,
+T1692.001/.002) -- identifiers, not measurements.
+
+- multi_reg peak MAX 97.0 cm | figdata13/n100/metrics.csv peak_cm max | 97.0 | MATCH
+- 12,617 training samples | figdata12/dataset_stats.txt "=== train : 109 recordings, 12617 rows ===" | 12617 | MATCH
+- 675 ticks over 15 non-attack live trials | figdata13/live/ticks_{ben,imp}_*.csv | 15 files x 45
+  data rows (excl. header) = 675 | MATCH
+- 669-packet attack capture | figdata2/attack_evidence.pcap (packet count) = figdata2/eve.json
+  decoder pkts | 669 | MATCH
+- CP lower bound 0.884 for a 30/30 proportion | scipy beta.ppf(0.025,30,1) | 0.8843 | MATCH
+- interlock trips at 95.6+/-0.5 cm | figdata2/results_fdi.csv trip_level | n=30 mean 95.60 sample
+  SD 0.498 | MATCH (see INTERLOCK TRIP LEVEL section; trip level, not a cap)
+- liveness static-replay detection 4.03 s | figdata11/liveness_latency/latency_precise.csv |
+  mean 4.02891 -> 4.03 (same datum as the 4.029 table value, 2 dp here) | MATCH
+- Table VI footnote CP CIs: 100/100 [0.964,1], 99/100 [...,1.000] | scipy beta.ppf |
+  lower 100/100 = 0.9638 -> 0.964 ; upper 99/100 = 0.9997 -> 1.000 | MATCH
+- Trial 53 started at 116 cm | figdata14/n100_hb_perfect/ground_53.csv first row level | 116 | MATCH
 
 ================================================================================
 ## STEP 3 — three differences explained from the raw files (no guessing)

@@ -1,0 +1,54 @@
+==========================================================================================
+TASK A (n=100 adaptive campaign) -- source: figdata13/n100/{ground_*.csv,hmiview_*.csv,metrics.csv}; scoring logic reused from analysis/phase27/indep_channel_detect.py (resid = g_level - level, debounce(), first_alarm()), re-run for tau in [2, 3, 4, 5, 6, 8, 10] cm x K in [1, 2].
+n=100 trials loaded from figdata13/n100/metrics.csv
+  [tau2_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=3.0,3.0009999999999994,4.0009999999999994 | lead(min/med/max)=4.356,8.628499999999999,14.359 alarm<trip=100/100
+  [tau2_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=4.0,4.0009999999999994,5.0009999999999994 | lead(min/med/max)=3.356,7.628499999999999,13.36 alarm<trip=100/100
+  [tau3_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=3.0,4.0009999999999994,5.0009999999999994 | lead(min/med/max)=4.194000000000001,8.2055,14.359 alarm<trip=100/100
+  [tau3_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=4.0,5.0009999999999994,6.0 | lead(min/med/max)=3.194000000000001,7.205000000000001,13.36 alarm<trip=100/100
+  [tau4_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=4.0,4.0009999999999994,5.0009999999999994 | lead(min/med/max)=3.356,7.5855,13.36 alarm<trip=100/100
+  [tau4_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=5.0,5.0009999999999994,6.0 | lead(min/med/max)=2.356,6.5855,12.36 alarm<trip=100/100
+  [tau5_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=4.0,5.0009999999999994,6.0 | lead(min/med/max)=3.194000000000001,6.8344999999999985,13.36 alarm<trip=100/100
+  [tau5_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=5.0,6.0009999999999994,7.0 | lead(min/med/max)=2.194000000000001,5.8344999999999985,12.36 alarm<trip=100/100
+  [tau6_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=5.0,5.0009999999999994,6.0 | lead(min/med/max)=2.1340000000000003,6.524000000000001,12.36 alarm<trip=100/100
+  [tau6_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=6.0,6.0009999999999994,7.0 | lead(min/med/max)=1.1340000000000003,5.524000000000001,11.36 alarm<trip=100/100
+  [tau8_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=6.0,6.0009999999999994,7.0 | lead(min/med/max)=1.1940000000000008,5.657500000000001,12.36 alarm<trip=100/100
+  [tau8_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=7.0,7.0009999999999994,8.0 | lead(min/med/max)=0.19100000000000072,4.657000000000001,11.36 alarm<trip=100/100
+  [tau10_K1] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=7.0,7.0009999999999994,8.0 | lead(min/med/max)=0.19100000000000072,4.6715,10.359 alarm<trip=100/100
+  [tau10_K2] detect=100/100=1.000 CI[0.9637833073548235, 1.0] | FP=0/100 CI[0.0, 0.03621669264517641] | lat(med/p95/max)=8.0,8.001000000000001,9.001000000000001 | lead(min/med/max)=-0.8059999999999992,3.6715,9.36 alarm<trip=98/100
+==========================================================================================
+TASK A (45-trial live evaluation) -- source: figdata13/live/ticks_{atk,ben,imp}_*.csv (per-tick logged 'residual' column = independent/PLC-direct level minus operator-view level, already computed live by the real-time detector node); onset=LEARN=8.0s, cross-checked against figdata13/live/summary_*.json (_rel - _latency_s = 8.0 for every trial with a detection).
+  onset sanity check over 30 attack-trial summaries: all equal 8.0s -> True
+  [tau2_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=2/15 CI[0.016575913440083623, 0.40460269660337206] | lat(med/p95/max)=2.0,3.0,29.0 | lead(min/med/max)=5.0,8.0,10.0 alarm<trip=30/30
+  [tau2_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=3.0,4.0,30.0 | lead(min/med/max)=4.0,7.0,9.0 alarm<trip=30/30
+  [tau3_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=2.0,4.0,29.0 | lead(min/med/max)=5.0,8.0,10.0 alarm<trip=30/30
+  [tau3_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=3.0,5.0,30.0 | lead(min/med/max)=4.0,7.0,9.0 alarm<trip=30/30
+  [tau4_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=3.0,4.0,29.0 | lead(min/med/max)=4.0,7.0,9.0 alarm<trip=30/30
+  [tau4_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=4.0,5.0,30.0 | lead(min/med/max)=3.0,6.0,8.0 alarm<trip=30/30
+  [tau5_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=3.0,5.0,30.0 | lead(min/med/max)=4.0,7.0,9.0 alarm<trip=30/30
+  [tau5_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=4.0,6.0,31.0 | lead(min/med/max)=3.0,6.0,8.0 alarm<trip=30/30
+  [tau6_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=4.0,5.0,31.0 | lead(min/med/max)=3.0,6.0,9.0 alarm<trip=30/30
+  [tau6_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=5.0,6.0,32.0 | lead(min/med/max)=2.0,5.0,8.0 alarm<trip=30/30
+  [tau8_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=5.0,6.0,32.0 | lead(min/med/max)=2.0,5.0,8.0 alarm<trip=30/30
+  [tau8_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=6.0,7.0,33.0 | lead(min/med/max)=1.0,4.0,7.0 alarm<trip=30/30
+  [tau10_K1] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=6.0,7.0,33.0 | lead(min/med/max)=1.0,4.0,6.0 alarm<trip=30/30
+  [tau10_K2] detect=30/30=1.000 CI[0.8842966917779722, 1.0] | FP=0/15 CI[0.0, 0.218019360910534] | lat(med/p95/max)=7.0,8.0,34.0 | lead(min/med/max)=0.0,3.0,5.0 alarm<trip=28/30
+==========================================================================================
+TASK B -- robustness of tau=5cm to noise/skew, benign (pre-attack, t<8.0s) windows of the SAME n=100 campaign used in Task A. Fixed seed = 42 (np.random.default_rng(42)), ONE perturbed draw per condition.
+  baseline pooled benign residual: n=800 mean=0.345 max=2.000 (no perturbation)
+  [noise sigma0.5_K1] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [noise sigma0.5_K2] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [noise sigma1_K1] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [noise sigma1_K2] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [noise sigma2_K1] benign FP @ tau=5cm: 8/100 = 0.080 CI[0.0351715625181628, 0.15155763586442095]
+  [noise sigma2_K2] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [skew skew0.5s_K1] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [skew skew0.5s_K2] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [skew skew1s_K1] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [skew skew1s_K2] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [skew skew2s_K1] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+  [skew skew2s_K2] benign FP @ tau=5cm: 0/100 = 0.000 CI[0.0, 0.03621669264517641]
+==========================================================================================
+TASK C -- source: figdata13/soak/soak_results.log (built from figdata13/soak/soak_monitor.csv per analysis/phase27/analyze_soak.py)
+  n_readings=286 first=12984.0 last=12991.0 min=12967.0 max=13042.0 (column='avail_mb', semantics=AVAILABLE)
+
+written to figdata13/sensitivity/sensitivity_results.json

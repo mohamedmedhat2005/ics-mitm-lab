@@ -1,0 +1,12 @@
+imported mac_verify_tick from liveness_monitor.py (HB_MAC_WINDOW_TICKS=3)
+Phase 2.9 Task F: heartbeat MAC verifier test matrix (4 x 30 trials, seed=42)
+window = HB_MAC_WINDOW_TICKS=3 ticks (liveness_monitor.py default, ~3s at the 1Hz poll rate)
+per-message overhead (mac16 HMAC-SHA256 compute + window bookkeeping): 4.26 us/message (measured, n=1000 calls)
+1. forged_no_key: detection=30/30
+2. replay_outside_window: detection=30/30
+3. replay_inside_window_substitute: detection=0/30, accepted(undetected)=30/30
+4. benign_netem: false_alarm=0/30 (p_drop=0.1, bounded 1-step reorder)
+
+written to figdata14/hb_mac_verifier/hb_mac_verifier_results.json
+
+WHY replay inside the window is or is not detected: a bounded anti-replay window (here, HB_MAC_WINDOW_TICKS=3) can only reject a counter it has NO memory of as 'fresh', or one it has ALREADY explicitly marked seen. An on-path attacker who SUPPRESSES the genuine packet for a tick and SUBSTITUTES an old captured valid pair for that SAME, never-yet-delivered tick is indistinguishable from legitimate reordering (which the window must tolerate to avoid false alarms under netem) -- so it is ACCEPTED, undetected. A straightforward DUPLICATE of an already-delivered counter, in contrast, is caught by the seen-set. This is a genuine, stated limitation of sequence-number-based replay protection against an on-path suppress-and-substitute adversary, not a bug in this implementation -- the same class of attacker that is already assumed throughout this project (ARP MITM).
