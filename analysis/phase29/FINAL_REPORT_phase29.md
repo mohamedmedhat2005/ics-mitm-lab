@@ -291,6 +291,27 @@ consistent with the external watchdog process itself missing several consecutive
 cycles, but its own log for that specific trial was overwritten by the next trial's
 per-trial log-clear before this session's analysis, and is not recoverable.
 
+> **CORRECTION 2026-12-23 (supersedes the two paragraphs above).**
+> Source: `analysis/phase29/trial52_alias_replay.py` (full 10 Hz trace, not resampled) +
+> the interlock-heartbeat change intervals in `figdata14/stall_inject/arm_{A,B}/trace_*.csv`.
+> Verified outputs: poll period median **0.5029 s** (range 0.5002–0.5350), pump toggle cycle
+> **0.5031 s** (rise-to-rise on `ground_52.csv`), pump-on fraction at level≥95 **51.1%**,
+> poll phases that miss the entire window **27.2%** (of 1000 phases), level-only misses **0**.
+> The claim above that "pump is 1 with **zero** toggles for ~12 s" was itself an artifact of
+> resampling at 0.5 s: that resample is aliased against a pump that actually toggles at ~2 Hz,
+> so it happened to land on the pump-on phase and reported a frozen pump. On the real 10 Hz
+> trace the pump is on only **51.1%** of the time at level≥95, toggling every ~0.5031 s.
+> Because the interlock polls every ~0.5029 s — within 0.2 ms of the pump cycle — a poll that
+> starts in the pump-off phase stays phase-locked to the pump-off phase and never observes
+> `pump==1 AND level≥95`, so the `pump==1` guard is never satisfied and the trip is missed for
+> the whole crossing. 27.2% of possible start phases produce a total miss; the remaining phases
+> trip. The two pump writers are `attacker/.../fdi27.py force_pump()` (writes `pump=1` every
+> 0.5 s → the 2 Hz rises) and the operator `analysis/phase27/hmi_ctl.py` (writes `pump=0`,
+> its loop dropping to 0.5 s on the read errors the MITM induces → the falls). This is the
+> **sufficient and most likely explanation, not confirmed**: it supersedes the "unlogged
+> watchdog process stall" guess above, which the aliased resample had made look necessary.
+> Pinning the exact `pump=0` write edges needs the per-poll pump log that STEP 2 records.
+
 ### 9.4 H1d — level-only counterfactual (drop the pump==1 guard)
 
 Source: `analysis/phase29/h1d_h1e_levelonly.py` → `figdata14/h1d_h1e/h1d_h1e_results.json`
@@ -339,6 +360,19 @@ failed in trial 52's own dangerous window. The true root cause of trial 52 remai
 **UNDETERMINED** (§9.3), most plausibly an unlogged watchdog process stall, not a
 sensor/pump-register race.
 
+> **CORRECTION 2026-12-23 (supersedes the "pump==1 rate" column and the conclusion above).**
+> Source: `analysis/phase29/trial52_alias_replay.py`. The table's "pump==1 at those instants"
+> rates (91.5% / 86.5% / 89.0%) were measured on the watchdog's 0.5 s resample, which is
+> aliased against the ~2 Hz pump toggle and therefore over-counts pump-on. On the full 10 Hz
+> trace, trial 52's pump-on fraction at level≥95 is **51.1%**, not 86.5%. The corrected root
+> cause of trial 52 is **not** an unlogged watchdog stall but the near-equality of the
+> interlock poll period (0.5029 s) and the pump toggle cycle (0.5031 s): a poll that begins in
+> the pump-off phase stays phase-locked there and never sees `pump==1 AND level≥95`. 27.2% of
+> start phases miss the whole crossing; the level-only rule (no `pump==1` guard) misses 0/1000
+> phases. This is the **sufficient and most likely explanation, not confirmed**. It does not
+> change §9.4's conclusion that dropping the `pump==1` guard fixes trial 52 (99/100) with 0
+> benign false trips; it explains *why* the guard failed.
+
 ---
 
 ## 10. Summary of what changed in this final pass vs earlier chat claims
@@ -357,6 +391,18 @@ sensor/pump-register race.
 - Trial 52's true root cause (beyond "not the race, not the MITM, not the PLC fail-safe since
   it was off") remains UNDETERMINED — stated plainly rather than resolved into a tidy single
   cause that the evidence does not actually support.
+
+> **CORRECTION 2026-12-23 (supersedes the bullet above).** With `trial52_alias_replay.py` the
+> trial-52 root cause is no longer left UNDETERMINED: the most likely cause is **aliasing**
+> between the interlock poll period (0.5029 s) and the pump toggle cycle (0.5031 s), which
+> phase-locks a pump-off poll so the `pump==1` guard is never satisfied during the crossing
+> (27.2% of start phases miss; level-only misses 0). The earlier "pump on for ~12 s with zero
+> toggles" was an artifact of the aliased 0.5 s resample; true pump-on at level≥95 is 51.1%.
+> Stated as the **sufficient and most likely explanation, not confirmed**. STEP 1b
+> (`matched_channel_comparison.py`, versions xgboost 3.5.0 / scikit-learn 1.10.0) reproduced
+> the matched-channel comparison exactly: LR 162/298, XGBoost seed 42 189/225, rule 297 — no
+> leakage or unfair choice found; the O+R/rule advantage is the independent off-path channel
+> `x_r`, which is the treatment under study, not a modelling shortcut.
 
 ---
 
