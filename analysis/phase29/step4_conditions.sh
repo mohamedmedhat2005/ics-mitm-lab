@@ -65,16 +65,21 @@ assert_interlock(){ local ctx="$1" n a b
   log "interlock assert ($ctx) FAILED (wd=$n reg9 $a->$b)"; return 1; }
 # per-block positive control: NO attacker, drive the TRUE level to >=95 with pump on; the
 # interlock MUST trip (reg4->1). Caller stops the campaign on failure. Releases+drains after.
-positive_control(){ local cond="$1" lvl pump sf i tripped=NO
+positive_control(){ local cond="$1" rate lvl pump sf tripped=NO t0 budget el
+  rate=$(cond_rate "$cond")
   start_interlock; assert_interlock "pc $cond" || return 1
   docker exec "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502);c.connect();c.write_register(4,0);c.write_register(1,1);c.write_register(2,0);c.write_register(3,99);c.close()" 2>/dev/null
-  for i in $(seq 1 30); do
+  # rate-aware wall-clock budget: time to fill from a fresh ~50 cm to 95 at this pump rate + margin
+  budget=$(( (110 - 45) / rate + 25 )); t0=$(date +%s); el=0
+  while [ "$el" -lt "$budget" ]; do
     read lvl pump sf < <(docker exec -i "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502,timeout=1);c.connect();r=c.read_holding_registers(0,count=7).registers;print(max(r[0],r[6]),r[1],r[4])" 2>/dev/null)
-    [ "${sf:-0}" = 1 ] && { tripped=YES; log "cond $cond POSITIVE CONTROL: interlock TRIPPED t=${i}s (level=$lvl pump=$pump)"; break; }
+    el=$(( $(date +%s) - t0 ))
+    [ "${sf:-0}" = 1 ] && { tripped=YES; log "cond $cond POSITIVE CONTROL: interlock TRIPPED after ${el}s (level=$lvl pump=$pump)"; break; }
     sleep 1
   done
   docker exec "$PLCC" python3 -c "from pymodbus.client import ModbusTcpClient as M;c=M('127.0.0.1',port=502);c.connect();c.write_register(4,0);c.write_register(1,0);c.write_register(2,1);c.close()" 2>/dev/null
-  { echo "$(date '+%F %H:%M:%S'),$cond,positive_control,tripped=$tripped,last_level=${lvl:-NA}"; } >> "$OUT/rate_check.csv"
+  { echo "$(date '+%F %H:%M:%S'),$cond,positive_control,tripped=$tripped,last_level=${lvl:-NA},budget=${budget}s"; } >> "$OUT/rate_check.csv"
+  [ "$tripped" = YES ] || log "cond $cond POSITIVE CONTROL: NO TRIP within ${budget}s (last level=${lvl:-NA})"
   [ "$tripped" = YES ]; }
 
 # bring plc+ids up TOGETHER with the condition mount (netns-safe), verify rate+failsafe, interlock
