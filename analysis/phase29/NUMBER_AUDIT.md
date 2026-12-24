@@ -286,3 +286,59 @@ T1692.001/.002) -- identifiers, not measurements.
     The PAPER (main.tex, Table III) prints only the latency 0.273 s and NO SD, so neither 0.152
     nor 0.154 is a paper number. REPORT_AR.md (internal Arabic report, not the paper) prints
     "0.273 +/- 0.154", i.e. the sample SD (0.1543 -> 0.154). Immaterial to the paper audit.
+
+---
+
+## SUPPLEMENT (release tag `ipcs2027`) — paper-number verification, 2026-12-24
+
+Every number the paper's supplement (`docs/supplement/supplement.pdf`) states was recomputed
+from the raw files below, in this session, and matched. Tolerances: counts exact; times to the
+decimal places the supplement prints. All 24 checks PASSED; none required a correction.
+
+### S2 — Matched channel-vs-detector comparison (timely detections of 300)
+Source: `figdata14/matched_channel/results_v2.json` (generator `matched_channel_comparison.py`,
+xgboost 3.5.0 / scikit-learn 1.10.0). Per-config provenance in `figdata14/matched_channel/README.md`.
+- LR operator -> operator+x_r = **102 -> 204** | MATCH
+- XGBoost seed 42 operator -> operator+x_r = **200 -> 224** | MATCH
+- XGBoost operator+x_r over seeds {42,1,7} = {224,224,222} = **222 to 224** | MATCH
+- rule x_r - x_o > 5 cm, timely = **297** | MATCH
+
+### S1 — Adaptive campaigns, recorded trip times
+Source: same run, `rule.*.trip_time_available` (trip = ground `g_safety==1` after onset, over
+the three profiles figdata13/n100 + figdata14/n100_hb_perfect + figdata14/n100_poll_sync).
+- recorded trip times = **296** of 300 | MATCH
+
+### S5 — Interlock trip condition (component test, n=30 per arm)
+Source: `figdata14/step2/metrics.csv`. arm G = "level and pump on" (pump guard); arm L = "level only".
+- delay > 1 s: G **8/30**, L **0/30** | MATCH
+- max crossing-to-trip delay: G **7.943 s -> 7.9**, L **0.512 s** | MATCH
+- reading >= 100 cm: G **2/30**, L **0/30** | MATCH
+- Fisher exact (scipy), delays contingency [[8,22],[0,30]] = **p 0.00458**;
+  peaks contingency [[2,28],[0,30]] = **p 0.492** | MATCH
+
+### S6 — Level-matched interlock stall injection (n=30 per arm)
+Source: `figdata14/step3/arm_OFF/metrics.csv`, `figdata14/step3/arm_ON/metrics.csv`.
+- median stall (`level_at_stop`): OFF **89 cm**, ON **89 cm** | MATCH
+- peak >= 100 cm (overflow): OFF **30/30**, ON **0/30** | MATCH
+- time from stall to safe (ON, `time_to_safe_from_stop_s`): median **1.979 -> 1.98 s**,
+  max **3.006 -> 3.01 s** | MATCH
+- peak range with fail-safe on (`peak_cm`): **90 to 92 cm** | MATCH
+
+### S7 — New operating conditions (frozen detector; 30 attack + 10 benign per condition)
+Source: `figdata14/step4/<A,B,C>/metrics.csv`, `summary_<tag>.json`, `ticks_<tag>.csv`;
+XGBoost onset split from `analysis/phase29/step4_xgb_onset.py` -> `figdata14/step4/xgb_alarm_onset.csv`.
+- cross-channel alarm = **84/90** (A 25, B 29, C 30) | MATCH
+- reached 95 cm = **83/90** (A 24, B 29, C 30) | MATCH
+- tripped of those that reached 95 cm = **83/83** | MATCH
+- reading >= 100 cm = **0/90** | MATCH
+- XGBoost alarms in attack trials = **6/90**, of which **5** first fire before the 8 s onset
+  (A trials 6, 8, 12, 23; B trial 28); the 6th (A trial 27) at 44 s | MATCH
+- warning-time MAE (mean |warn_err| over measured-warn trials): A **1.53 s**, B **0.55 s**,
+  C **0.43 s** | MATCH
+
+### S3 — Missed trip in hb_perfect trial 52 (poll/pump aliasing replay)
+Source: `analysis/phase29/trial52_alias_replay.py` run from the repo root on the recorded trace
+`figdata14/n100_hb_perfect/ground_52.csv` (poll periods from `figdata14/stall_inject/arm_{A,B}/trace_*.csv`);
+saved output `figdata14/trial52_replay.json`.
+- missed phases at the median poll period 0.5029 s = **0.272 = 272 of 1000** | MATCH
+  (supporting: pump-on fraction at >=95 cm 0.511; pump cycle 0.503 s; level-only misses 0)
