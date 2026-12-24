@@ -1,9 +1,16 @@
 # STEP 4 run1 — interlock-never-tripped diagnosis (read-only)
 
-Date: 2026-12-24. The first STEP 4 run (gate PID 1137951) was STOPPED mid-run after 47 finished
-attack trials because the interlock (level-95 backstop) never tripped in ANY of them. The run is
-resumable (do_one skips completed `pred_<tag>.json`), so stopping discarded no data; the data stays
-in `figdata14/step4/` pending the sub-cause decision below.
+Date: 2026-12-24. The first STEP 4 run (gate PID 1137951) was STOPPED because the interlock
+(level-95 backstop) never tripped in ANY attack trial. The run is resumable (do_one skips completed
+`pred_<tag>.json`), so stopping discarded no data.
+
+**Count reconciliation (fixes the 47-vs-50 inconsistency):** this diagnosis was written from a
+mid-stop snapshot of **47** finished attack trials (A=20, B=17, C=10). The final archived run1 holds
+**50** attack trials (A=20, B=20, C=10) — the three remaining B trials flushed before the stop
+completed. The on-disk archive count is authoritative; the conclusion is identical for both counts
+(0 interlock trips, every attack trial reached ≥100 cm). See
+`figdata14/step4_run1_no_interlock/WHY_STOPPED.txt` (50 attack + 15 benign + 6 smoke rows). The
+per-condition lines below are the 47-trial snapshot (B shown as 17/17) and are preserved as written.
 
 ## What the saved traces show (source: `figdata14/step4/<cond>/ground_<tag>.csv`, `summary_<tag>.json`)
 Per-trial table + per-condition summary: `analysis/phase29/step4_interlock_diag.py`,

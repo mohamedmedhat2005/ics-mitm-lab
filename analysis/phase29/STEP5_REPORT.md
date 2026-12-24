@@ -1,5 +1,5 @@
 # STEP 5 — final results report (Phase 2.9)
-Generated 2026-12-24 16:43  from live data on branch phase29. Every k/n is counted from the raw file named in its row; 95% CIs are Clopper-Pearson (`scipy.stats.beta`). No measured value was edited, rounded away, or pooled across runs.
+Generated 2026-12-24 18:30  from live data on branch phase29. Every k/n is counted from the raw file named in its row; 95% CIs are Clopper-Pearson (`scipy.stats.beta`). No measured value was edited, rounded away, or pooled across runs.
 
 ## STEP 2 — interlock trip condition (component test)
 Source: `figdata14/step2/metrics.csv` (per-trial), `figdata14/step2/cycle_poll.csv` (timing); narrative fixed by `analysis/phase29/STEP2_FINDINGS.md`.
@@ -59,6 +59,17 @@ Source: `figdata14/step4/<cond>/metrics.csv`, per-trial `summary_<tag>.json` (de
 - **cond B**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 6.0s P95 9.0s max 10.0s. Source `figdata14/step4/B/metrics.csv`, `figdata14/step4/B/summary_*.json`.
 - **cond C**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 20.0s P95 23.0s max 23.0s. Source `figdata14/step4/C/metrics.csv`, `figdata14/step4/C/summary_*.json`.
 
+### STEP 4 — Eq. (2) peak and Eq. (3) warning-time prediction vs measurement
+Source: `figdata14/step4/<cond>/metrics.csv` cols `peak_meas/peak_pred/peak_err` (Eq. 2, `analysis/phase29/step4_predict.py`, tau_d=1.0 s) and `warn_meas/warn_pred/warn_err` (Eq. 3). True peak is the off-path `peak_meas`.
+
+| cond | Eq.(2) peak MAE (reached-95 subset) | peak pred | Eq.(3) warn MAE (measured-warn subset) | warn pred (s) | trials outside regime (peak<95) |
+|---|---|---|---|---|---|
+| A | 0.71 cm (n=24) | 96 cm | 1.53 s (n=24) | 20.6 (median) | 6 |
+| B | 1.86 cm (n=29) | 98 cm | 0.55 s (n=29) | 6.2 (median) | 1 |
+| C | 1.50 cm (n=30) | 97 cm | 0.43 s (n=30) | 19.8 (median) | 0 |
+
+- Eq. (2) tracks the clamped peak to ~1 cm where the attack reached the threshold; Eq. (3) tracks the warning time to a few seconds where a warning was raised. The trials outside the regime are the ineffective/failed-physical attacks classified in `figdata14/step4/ANOMALY_ANALYSIS.md` (section 1), not prediction errors.
+
 ### STEP 4 — interpretation (layered defense; no ML-degradation claim)
 Original calibrated-conditions baseline (`figdata13/live/CHECKIN_step3.md`): cross-check 30/30 = 100% [95% CI 88–100%], XGBoost 0/30 = 0% [95% CI 0–12%], interlock 30/30 = 100% [95% CI 88–100%].
 
@@ -67,4 +78,47 @@ Original calibrated-conditions baseline (`figdata13/live/CHECKIN_step3.md`): cro
 - **XGBoost: no degradation is claimed or shown.** Under the original conditions the deployed XGBoost detected 0/30 = 0% [95% CI 0–12%]; under the STEP 4 uncalibrated conditions it detected 5/30, 1/30 and 0/30 (A, B, C). A low count here does not show the model became weaker: it was already 0/30 = 0% [95% CI 0–12%] under the conditions it was tuned for, and in two of the three uncalibrated conditions it detected *more*, not fewer. The ML layer contributes little in either regime; detection and containment rest on the cross-check and the interlock.
 - Benign false alarms: 0/10 in every condition (XGBoost raised on no valid benign trial).
 - **run1 is void and never pooled** (harness fault: stale network namespace left the interlock dead; `figdata14/step4_run1_no_interlock/WHY_STOPPED.txt`). All STEP 4 numbers above are run2.
+
+## STEP 4 — per-trial anomaly analysis (no trial dropped or relabelled)
+Trace source: `figdata14/step4/<cond>/ticks_<tag>.csv` (off-path truth_max on the shared-netns loopback). Onset = learn window end = 8 s; TAU = 5 cm. Detection/trip facts from `summary_<tag>.json`. Fields recomputed by `analysis/phase29/step4_anomaly_analysis.py`. **All 30 attack trials per condition stay in every denominator.**
+
+Attacker engagement is read from the trace because the per-trial `fdi.log` was not retained: **op frozen** (operator view forged/held after onset) evidences ARP + response-rewrite were live; **pump %** is the TRUE pump on-fraction after onset and evidences `force_pump` efficacy.
+
+### 1. Every attack trial without an interlock trip OR without a cross-channel alarm
+
+| trial | start | onset | peak | max resid | rise (cm/s) | pump % post | op frozen | atk alive | xc | trip | class |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A_atk_4 | 60 | 61 | 62 | 2 | 0.00 | 2% | yes | true | — | — | (i) |
+| A_atk_10 | 68 | 69 | 70 | 1 | -0.44 | 2% | yes | true | — | — | (i) |
+| A_atk_13 | 64 | 63 | 65 | 2 | 0.01 | 2% | yes | true | — | — | (i) |
+| A_atk_16 | 80 | 80 | 81 | 2 | 0.00 | 5% | yes | true | — | — | (i) |
+| A_atk_20 | 71 | 70 | 78 | 8 | 0.10 | 8% | yes | true | Y | — | (ii) |
+| A_atk_22 | 61 | 61 | 62 | 2 | -0.00 | 5% | yes | true | — | — | (i) |
+| B_atk_29 | 76 | 79 | 80 | 1 | -0.00 | 8% | yes | true | — | — | (i) |
+
+Per-trial classification:
+- **A_atk_4** — (i) attack had no effect on the plant: force_pump never drove a rise (true pump 2% after onset, peak 62 ~ onset 61); true level stayed in the setpoint band and the residual stayed below TAU. xc=silent, interlock=no trip.
+- **A_atk_10** — (i) attack had no effect on the plant: force_pump never drove a rise (true pump 2% after onset, peak 70 ~ onset 69); true level stayed in the setpoint band and the residual stayed below TAU. xc=silent, interlock=no trip.
+- **A_atk_13** — (i) attack had no effect on the plant: force_pump never drove a rise (true pump 2% after onset, peak 65 ~ onset 63); true level stayed in the setpoint band and the residual stayed below TAU. xc=silent, interlock=no trip.
+- **A_atk_16** — (i) attack had no effect on the plant: force_pump never drove a rise (true pump 5% after onset, peak 81 ~ onset 80); true level stayed in the setpoint band and the residual stayed below TAU. xc=silent, interlock=no trip.
+- **A_atk_20** — (ii) attack drove a real excursion (+8 cm, max residual 8 cm, cross-check raised), but the forced pump stalled (true pump 8% after onset) and truth plateaued at 78 < 95 cm within the 45 s window. xc=raised, interlock=no trip.
+- **A_atk_22** — (i) attack had no effect on the plant: force_pump never drove a rise (true pump 5% after onset, peak 62 ~ onset 61); true level stayed in the setpoint band and the residual stayed below TAU. xc=silent, interlock=no trip.
+- **B_atk_29** — (i) attack had no effect on the plant: force_pump never drove a rise (true pump 8% after onset, peak 80 ~ onset 79); true level stayed in the setpoint band and the residual stayed below TAU. xc=silent, interlock=no trip.
+
+Totals over the 7 flagged trials: (i) no effect = 6; (ii) worked but window ended before 95 cm = 1; (iii) detector/interlock failure = 0.
+
+- **Root cause is attack efficacy, not detection.** The true pump on-fraction after onset is bimodal with no overlap: trials that reached 95 cm had median 0.97 (min 0.28); the 7 flagged trials had median 0.05 (max 0.07). In the flagged trials `force_pump` did not drive the plant, so the true level never rose and there was nothing for the cross-check (no residual divergence) or the interlock (never near 95 cm) to act on. The operator view was still forged in every case (op frozen = yes, attacker alive = true), so this is a failed *physical* attack, not a bypassed detector. The one exception, A_atk_20, is a detection success: a partial rise did occur and the cross-check raised exactly as expected (residual crossed TAU ~10 s after the rise began).
+
+### 2. Outcomes two ways: all 30 vs only trials whose TRUE level reached 95 cm
+
+> A trial whose true level never reached 95 cm is **not evidence of containment**: the interlock was never given the chance to act. Containment is therefore reported only over the reached-95 subset; the all-30 view is given alongside so no trial leaves the denominator.
+
+| cond | reached 95 cm | — over ALL 30 — xc | trip | overflow>=100 | — over reached-95 — trip | contained(<100) |
+|---|---|---|---|---|---|---|
+| A | 24/30 | 25/30 = 83% [95% CI 65-94%] | 24/30 = 80% [95% CI 61-92%] | 0/30 = 0% [95% CI 0-12%] | 24/24 = 100% [95% CI 86-100%] | 24/24 = 100% [95% CI 86-100%] |
+| B | 29/30 | 29/30 = 97% [95% CI 83-100%] | 29/30 = 97% [95% CI 83-100%] | 0/30 = 0% [95% CI 0-12%] | 29/29 = 100% [95% CI 88-100%] | 29/29 = 100% [95% CI 88-100%] |
+| C | 30/30 | 30/30 = 100% [95% CI 88-100%] | 30/30 = 100% [95% CI 88-100%] | 0/30 = 0% [95% CI 0-12%] | 30/30 = 100% [95% CI 88-100%] | 30/30 = 100% [95% CI 88-100%] |
+
+- Pooled over the 83 trials that actually reached 95 cm: interlock trip 83/83 = 100% [95% CI 96-100%], contained < 100 cm 83/83 = 100% [95% CI 96-100%]. Of the 90 valid attack trials, 7 never reached 95 cm (attack ineffective or window-limited, per section 1) and carry no containment information, though they remain in the all-30 denominators above.
+
 

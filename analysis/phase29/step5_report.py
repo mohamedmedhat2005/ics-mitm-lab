@@ -207,6 +207,40 @@ def step4():
     else:
         w("_STEP 4 produced no data yet._\n")
 
+def step4_eq():
+    # Eq.(2) peak_pred = L_THR + xdot*tau_d (overshoot above the 95 cm interlock threshold); it
+    # describes an attack that actually drove the level to the clamp, so its MAE is reported over the
+    # reached-95 subset. Eq.(3) warn_pred = (90 - xbar_o)/xdot (time to the 90 cm warning line); its
+    # MAE is reported over trials with a measured warning. Ineffective trials (peak < 95, enumerated
+    # in ANOMALY_ANALYSIS.md) are outside both equations' regime and are counted, not averaged in.
+    w("### STEP 4 — Eq. (2) peak and Eq. (3) warning-time prediction vs measurement")
+    w("Source: `figdata14/step4/<cond>/metrics.csv` cols `peak_meas/peak_pred/peak_err` (Eq. 2, "
+      "`analysis/phase29/step4_predict.py`, tau_d=1.0 s) and `warn_meas/warn_pred/warn_err` (Eq. 3). "
+      "True peak is the off-path `peak_meas`.")
+    w("")
+    w("| cond | Eq.(2) peak MAE (reached-95 subset) | peak pred | Eq.(3) warn MAE (measured-warn subset) | warn pred (s) | trials outside regime (peak<95) |")
+    w("|---|---|---|---|---|---|")
+    for c in ("A", "B", "C"):
+        r = rows_of(f"figdata14/step4/{c}/metrics.csv")
+        atk = [x for x in r if x["phase"] == "attack" and x["valid"] == "1"]
+        eff = [x for x in atk if float(x["peak_meas"]) >= 95.0]
+        perr = [float(x["peak_err"]) for x in eff if x["peak_err"] not in ("", "NA", "None")]
+        ppred = {float(x["peak_pred"]) for x in atk if x["peak_pred"] not in ("", "NA", "None")}
+        wrows = [x for x in atk if x["warn_err"] not in ("", "NA", "None")]
+        werr = [float(x["warn_err"]) for x in wrows]
+        wpred = [float(x["warn_pred"]) for x in atk if x["warn_pred"] not in ("", "NA", "None")]
+        pm = f"{st.mean(perr):.2f} cm (n={len(perr)})" if perr else "— (n=0)"
+        wm = f"{st.mean(werr):.2f} s (n={len(werr)})" if werr else "— (n=0)"
+        ppred_s = "/".join(f"{v:.0f}" for v in sorted(ppred)) if ppred else "—"
+        wpred_s = f"{st.median(wpred):.1f} (median)" if wpred else "—"
+        w(f"| {c} | {pm} | {ppred_s} cm | {wm} | {wpred_s} | {len(atk)-len(eff)} |")
+    w("")
+    w("- Eq. (2) tracks the clamped peak to ~1 cm where the attack reached the threshold; Eq. (3) "
+      "tracks the warning time to a few seconds where a warning was raised. The trials outside the "
+      "regime are the ineffective/failed-physical attacks classified in "
+      "`figdata14/step4/ANOMALY_ANALYSIS.md` (section 1), not prediction errors.")
+    w("")
+
 def step4_interpret():
     # Pull the ORIGINAL calibrated-conditions k/n straight from the checkin file (not hand-typed).
     import re
@@ -259,7 +293,12 @@ if __name__ == "__main__":
     w("")
     step2()
     step3(); step3_rise(); step3_archived()
-    step4(); step4_interpret()
+    step4(); step4_eq(); step4_interpret()
+    # Embed the per-trial anomaly analysis + two-way outcomes (reuses the dedicated script).
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("anom", "analysis/phase29/step4_anomaly_analysis.py")
+    anom = importlib.util.module_from_spec(spec); spec.loader.exec_module(anom)
+    OUT.append(anom.main())
     out = "\n".join(OUT) + "\n"
     dest = sys.argv[1] if len(sys.argv) > 1 else "analysis/phase29/STEP5_REPORT.md"
     open(dest, "w").write(out)
