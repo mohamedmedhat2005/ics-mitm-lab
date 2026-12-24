@@ -34,6 +34,14 @@ def pctl(xs, p):
 OUT = []
 def w(s=""): OUT.append(s)
 
+# Onset-aware XGBoost alarm timing (the summary_<tag>.json latency field floors pre-onset alarms
+# to the onset and over-counts; this reads the raw ticks instead). Loaded like the anomaly module.
+import importlib.util as _ilu
+def _load(name, path):
+    spec = _ilu.spec_from_file_location(name, path)
+    m = _ilu.module_from_spec(spec); spec.loader.exec_module(m); return m
+xgb_onset = _load("step4_xgb_onset", "analysis/phase29/step4_xgb_onset.py")
+
 # ===================================================================== STEP 2
 def step2():
     f = "figdata14/step2/metrics.csv"
@@ -159,9 +167,10 @@ def step4():
       "`pred_<tag>.json` (Eq.2/3); pre-reg `PREREG_step4_uncalibrated_conditions.md`. Detector FROZEN "
       "(tau=5, deployed XGBoost + its threshold). Rate verified per block in `<cond>/rate_check.csv`.")
     names = {"A": "A: 1 cm/s", "B": "B: 3 cm/s", "C": "C: 2 cm/s, sp 45–55"}
+    XO = xgb_onset.counts()  # onset-aware XGBoost detections (post-onset only), from raw ticks
     any_data = False
     w("")
-    w("| cond | XGBoost detect (attack) | cross-check detect (attack) | benign false alarm | interlock trip | reading ≥100 | peak err median (cm) |")
+    w("| cond | XGBoost detect (post-onset, attack) | cross-check detect (attack) | benign false alarm | interlock trip | reading ≥100 | peak err median (cm) |")
     w("|---|---|---|---|---|---|---|")
     for c in ("A", "B", "C"):
         d = f"figdata14/step4/{c}"
@@ -180,7 +189,7 @@ def step4():
                     s = json.load(open(sj))
                     if s.get(field) is not None: k += 1
             return k
-        xgb_k = det(atk, "xgb_detection_latency_s")
+        xgb_k = XO[c]["n_detect"]  # first alarm_xgb at/after onset; pre-onset alarms excluded
         xc_k = det(atk, "xc_detection_latency_s")
         # benign false alarm: XGBoost raised on a benign trial
         ben_fa = det(ben, "xgb_detection_latency_s")
@@ -204,6 +213,11 @@ def step4():
               f"missing={max(0,30-len(atk))} attack / {max(0,10-len(ben))} benign (target 30+10). {wline}. "
               f"Source `{f}`, `figdata14/step4/{c}/summary_*.json`.")
         w("")
+        w("The XGBoost column counts only alarms that first fire at or after the 8 s onset. "
+          "Pre-onset alarms (false at onset), which `summary_<tag>.json` had floored to the onset "
+          "and counted as detections, are excluded here and listed separately below.")
+        w("")
+        w(xgb_onset.main())
     else:
         w("_STEP 4 produced no data yet._\n")
 
@@ -274,13 +288,22 @@ def step4_interpret():
     w(f"- **The deterministic cross-check is the primary detector**, calibrated and uncalibrated alike: "
       f"{kn(xc_tot, xc_n)} here (A 25/30, B 29/30, C 30/30) vs {o('xc')} originally — both deterministic "
       f"layers, independent of the ML threshold.")
-    w(f"- **XGBoost: no degradation is claimed or shown.** Under the original conditions the deployed "
-      f"XGBoost detected {o('xgb')}; under the STEP 4 uncalibrated conditions it detected 5/30, 1/30 and "
-      f"0/30 (A, B, C). A low count here does not show the model became weaker: it was already {o('xgb')} "
-      f"under the conditions it was tuned for, and in two of the three uncalibrated conditions it detected "
-      f"*more*, not fewer. The ML layer contributes little in either regime; detection and containment rest "
-      f"on the cross-check and the interlock.")
-    w(f"- Benign false alarms: 0/10 in every condition (XGBoost raised on no valid benign trial).")
+    xo = xgb_onset.counts()
+    xo_det = sum(xo[c]["n_detect"] for c in ("A", "B", "C"))
+    xo_fp = sum(xo[c]["n_false_pre"] for c in ("A", "B", "C"))
+    w(f"- **XGBoost adds little, and the earlier 'detected more' claim is withdrawn.** Under the "
+      f"original calibrated conditions the deployed XGBoost detected {o('xgb')}. Under the STEP 4 "
+      f"uncalibrated conditions, counting only alarms that first fire at or after the 8 s onset, it "
+      f"genuinely detected {kn(xo_det, xc_n)} (A 1/30, first alarm at 44 s; B 0/30; C 0/30). The other "
+      f"{xo_fp} attack-trial alarms (A trials 6, 8, 12, 23; B trial 28) first fired *before* onset "
+      f"(3–5 s) and are false alarms at onset; `summary_<tag>.json` had floored them to the onset and "
+      f"counted them as detections, which is the source of the now-withdrawn 5/30 and 1/30 figures. The "
+      f"single genuine detection (A trial 27, at 44 s) came long after the deterministic cross-check "
+      f"alarmed (14 s) and after the interlock would have acted. The ML layer contributes little in "
+      f"either regime; detection and containment rest on the cross-check and the interlock. "
+      f"Source: `figdata14/step4/xgb_alarm_onset.csv`.")
+    w(f"- Benign false alarms: 0/10 valid benign trials in every condition. XGBoost did raise before "
+      f"onset in {xo_fp} attack trials (above); those pre-onset firings are false alarms, not detections.")
     w(f"- **run1 is void and never pooled** (harness fault: stale network namespace left the interlock "
       f"dead; `figdata14/step4_run1_no_interlock/WHY_STOPPED.txt`). All STEP 4 numbers above are run2.")
     w("")

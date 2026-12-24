@@ -1,0 +1,7 @@
+cond,tag,first_alarm_op_t_rel_s,classification
+A,A_atk_27,44.001,post_onset_detection
+A,A_atk_12,3.0,pre_onset_false_alarm
+A,A_atk_23,3.0,pre_onset_false_alarm
+A,A_atk_6,5.0,pre_onset_false_alarm
+A,A_atk_8,3.0,pre_onset_false_alarm
+B,B_atk_28,4.001,pre_onset_false_alarm

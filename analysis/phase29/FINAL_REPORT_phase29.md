@@ -398,11 +398,23 @@ sensor/pump-register race.
 > phase-locks a pump-off poll so the `pump==1` guard is never satisfied during the crossing
 > (27.2% of start phases miss; level-only misses 0). The earlier "pump on for ~12 s with zero
 > toggles" was an artifact of the aliased 0.5 s resample; true pump-on at level≥95 is 51.1%.
-> Stated as the **sufficient and most likely explanation, not confirmed**. STEP 1b
-> (`matched_channel_comparison.py`, versions xgboost 3.5.0 / scikit-learn 1.10.0) reproduced
-> the matched-channel comparison exactly: LR 162/298, XGBoost seed 42 189/225, rule 297 — no
-> leakage or unfair choice found; the O+R/rule advantage is the independent off-path channel
-> `x_r`, which is the treatment under study, not a modelling shortcut.
+> Stated as the **sufficient and most likely explanation, not confirmed**.
+>
+> **CORRECTION 2026-12-24 (supersedes the STEP 1b sentence that was here).** An external review
+> of `matched_channel_comparison.py` found two issues that had inflated the operator-only (O)
+> baseline and weakened the alignment: (1) `x_r` was merged with `direction="nearest"`, which
+> could borrow a slightly later off-path reading — now `"backward"`, so no sample uses a future
+> reading; (2) trials 71-100 of the two training profiles contributed attack rows to training
+> AND benign rows to the threshold — now threshold-only. The corrected primary analysis
+> (`figdata14/matched_channel/results_v2.json`, xgboost 3.5.0 / scikit-learn 1.10.0, backward
+> align, no shared recordings) gives **timely detections out of 300: LR 102 -> 204, XGBoost seed
+> 42 200 -> 224, rule 297 (strict 295 of 296)**. The pre-correction numbers (LR 162/298, XGBoost
+> seed 42 189/225) came from the shared-recordings + nearest-align configuration; they are
+> retained exactly, unchanged, as the reproduced original in
+> `figdata14/matched_channel/v1_reproduced.json` (see that folder's `README.md`) and are
+> superseded. After the fix no remaining leakage favouring the model arms was found; the
+> O+R-over-O and rule advantages are the independent off-path channel `x_r`, the treatment under
+> study, not a modelling shortcut.
 
 ---
 

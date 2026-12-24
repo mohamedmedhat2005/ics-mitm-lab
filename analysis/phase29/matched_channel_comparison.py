@@ -7,14 +7,19 @@ EXPLORATORY re-analysis of recorded telemetry (no new trials). Fixed before the 
                      the third); benign soak episodes split by episode: 0-9 train,
                      10-19 validation, 20-29 test; the 15 live non-attack trials are test only
   threshold        : highest validation benign score (zero validation false alarms), K=1
-  primary metric   : alarm in the attack window and before the interlock trip
+  primary metric   : timely alarm = alarm after onset and before the trip, or with no recorded
+                     trip time; the strict count needs a recorded trip time (reported beside it)
+  revision 2       : (after external review) x_r is aligned backward in time, so no sample uses a
+                     later off-path reading; trials 71-100 of the training profiles only set the
+                     threshold and give no training rows. --align nearest --shared-recordings
+                     reproduces the original analysis.
   same in both arms: model family, hyperparameters, training rows, seed, threshold rule
   inputs O         : operator channel only
   inputs O+R       : the same inputs plus the off-path level x_r and its rate
   rule             : x_r - x_o > 5 cm, K=1 (same two channels as O+R)
 The raw heartbeat counter is excluded from every arm: its absolute value identifies the session.
 """
-import json, sys
+import json, sys, argparse
 import numpy as np, pandas as pd
 from scipy.stats import beta, binomtest
 from sklearn.linear_model import LogisticRegression
@@ -22,6 +27,12 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 
+ap = argparse.ArgumentParser()
+ap.add_argument("out")
+ap.add_argument("--align", default="backward", choices=["backward", "nearest"])
+ap.add_argument("--shared-recordings", action="store_true", help="original split: trials 71-100 give attack rows to training and benign rows to the threshold")
+args = ap.parse_args()
+ALIGN, SPLIT = args.align, not args.shared_recordings
 ONSET, GRACE = 8.0, 2.0
 PROFILES = {"multi_reg": "figdata13/n100", "hb_perfect": "figdata14/n100_hb_perfect",
             "poll_sync": "figdata14/n100_poll_sync"}
@@ -39,7 +50,7 @@ def load(op_path, gr_path):
     d = pd.read_csv(op_path).sort_values("t_rel")
     g = pd.read_csv(gr_path, header=None, names=["t_rel", "x_r", "g_pump", "g_safety"]).sort_values("t_rel")
     trip = g.loc[(g.g_safety == 1) & (g.t_rel > ONSET), "t_rel"]
-    d = pd.merge_asof(d, g[["t_rel", "x_r"]], on="t_rel", direction="nearest", tolerance=1.0)
+    d = pd.merge_asof(d, g[["t_rel", "x_r"]], on="t_rel", direction=ALIGN, tolerance=1.0)
     d = d.dropna(subset=["x_r", "level"]).reset_index(drop=True)
     d["dlevel"] = d.level.diff().fillna(0.); d["hb_inc"] = d.heartbeat.diff().fillna(1.)
     d["resid"] = d.level - d.redundant; d["abs_resid"] = d.resid.abs()
@@ -66,8 +77,9 @@ live = {f"{k}_{i}": load(f"figdata13/live/hmiview_{k}_{i}.csv", f"figdata13/live
 
 def outcome(score, thr, d, trip):
     t = d.t_rel.values; hit = t[(score > thr) & (t >= ONSET)]
-    if not len(hit): return 0, 0, None
-    return 1, int(trip is None or hit[0] < trip), float(hit[0]-ONSET)
+    if not len(hit): return 0, 0, None, 0
+    # third outcome: strict, needs a recorded trip time and an earlier alarm
+    return 1, int(trip is None or hit[0] < trip), float(hit[0]-ONSET), int(trip is not None and hit[0] < trip)
 
 
 def run(kind, seed):
@@ -78,7 +90,8 @@ def run(kind, seed):
         for p in tr:
             for t, (d, trip) in atk[p].items():
                 end = trip if trip else 1e9
-                A.append(d[(d.t_rel >= ONSET+GRACE) & (d.t_rel < end)])
+                if t <= 70 or not SPLIT:
+                    A.append(d[(d.t_rel >= ONSET+GRACE) & (d.t_rel < end)])
                 (B if t <= 70 else V).append(d[d.t_rel < ONSET])
         B += [soak[i] for i in range(0, 10)]; V += [soak[i] for i in range(10, 20)]
         A, B, V = map(pd.concat, (A, B, V))
@@ -123,7 +136,8 @@ def summ(r):
     for p, v in r.items():
         L = [o[2] for o in v["o"].values() if o[1]]
         k = sum(o[1] for o in v["o"].values())
-        out[p] = dict(before_trip=k, ci95=cp(k, 100), any_time=sum(o[0] for o in v["o"].values()),
+        out[p] = dict(before_trip=k, strict_before_recorded_trip=sum(o[3] for o in v["o"].values()),
+                      trip_time_available=sum(atk[p][t][1] is not None for t in v["o"]), ci95=cp(k, 100), any_time=sum(o[0] for o in v["o"].values()),
                       latency_median=float(np.median(L)) if L else None, latency_p95=float(np.percentile(L, 95)) if L else None,
                       **{q: v[q] for q in ("thr", "fp_pre", "fp_soak", "fp_soak_rows", "fp_live")})
     return out
@@ -135,5 +149,5 @@ for kind, seeds in (("XGB", (42, 1, 7)), ("LR", (42,))):
         r = run(kind, sd)
         out["models"][f"{kind}_seed{sd}"] = {"O": summ(r["O"]), "O+R": summ(r["O+R"]),
             "channel_effect_O_to_O+R": paired(r["O"], r["O+R"]), "detector_effect_O+R_to_rule": paired(r["O+R"], R)}
-json.dump(out, open(sys.argv[1], "w"), indent=1)
+json.dump(out, open(args.out, "w"), indent=1)
 print(json.dumps(out, indent=1))

@@ -1,5 +1,5 @@
 # STEP 5 — final results report (Phase 2.9)
-Generated 2026-12-24 18:30  from live data on branch phase29. Every k/n is counted from the raw file named in its row; 95% CIs are Clopper-Pearson (`scipy.stats.beta`). No measured value was edited, rounded away, or pooled across runs.
+Generated 2026-12-24 22:06  from live data on branch phase29. Every k/n is counted from the raw file named in its row; 95% CIs are Clopper-Pearson (`scipy.stats.beta`). No measured value was edited, rounded away, or pooled across runs.
 
 ## STEP 2 — interlock trip condition (component test)
 Source: `figdata14/step2/metrics.csv` (per-trial), `figdata14/step2/cycle_poll.csv` (timing); narrative fixed by `analysis/phase29/STEP2_FINDINGS.md`.
@@ -49,15 +49,26 @@ Source: per-trial `figdata14/step3/arm_*/trace_*.csv` + `stall_*.json`, via `ana
 ## STEP 4 — uncalibrated conditions (frozen detector)
 Source: `figdata14/step4/<cond>/metrics.csv`, per-trial `summary_<tag>.json` (detector) and `pred_<tag>.json` (Eq.2/3); pre-reg `PREREG_step4_uncalibrated_conditions.md`. Detector FROZEN (tau=5, deployed XGBoost + its threshold). Rate verified per block in `<cond>/rate_check.csv`.
 
-| cond | XGBoost detect (attack) | cross-check detect (attack) | benign false alarm | interlock trip | reading ≥100 | peak err median (cm) |
+| cond | XGBoost detect (post-onset, attack) | cross-check detect (attack) | benign false alarm | interlock trip | reading ≥100 | peak err median (cm) |
 |---|---|---|---|---|---|---|
-| A: 1 cm/s | 5/30 = 17% [95% CI 6–35%] | 25/30 = 83% [95% CI 65–94%] | 0/10 = 0% [95% CI 0–31%] | 24/30 = 80% [95% CI 61–92%] | 0/30 = 0% [95% CI 0–12%] | 1 |
-| B: 3 cm/s | 1/30 = 3% [95% CI 0–17%] | 29/30 = 97% [95% CI 83–100%] | 0/10 = 0% [95% CI 0–31%] | 29/30 = 97% [95% CI 83–100%] | 0/30 = 0% [95% CI 0–12%] | 2 |
+| A: 1 cm/s | 1/30 = 3% [95% CI 0–17%] | 25/30 = 83% [95% CI 65–94%] | 0/10 = 0% [95% CI 0–31%] | 24/30 = 80% [95% CI 61–92%] | 0/30 = 0% [95% CI 0–12%] | 1 |
+| B: 3 cm/s | 0/30 = 0% [95% CI 0–12%] | 29/30 = 97% [95% CI 83–100%] | 0/10 = 0% [95% CI 0–31%] | 29/30 = 97% [95% CI 83–100%] | 0/30 = 0% [95% CI 0–12%] | 2 |
 | C: 2 cm/s, sp 45–55 | 0/30 = 0% [95% CI 0–12%] | 30/30 = 100% [95% CI 88–100%] | 0/10 = 0% [95% CI 0–31%] | 30/30 = 100% [95% CI 88–100%] | 0/30 = 0% [95% CI 0–12%] | 2 |
 
 - **cond A**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 19.0s P95 29.0s max 30.0s. Source `figdata14/step4/A/metrics.csv`, `figdata14/step4/A/summary_*.json`.
 - **cond B**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 6.0s P95 9.0s max 10.0s. Source `figdata14/step4/B/metrics.csv`, `figdata14/step4/B/summary_*.json`.
 - **cond C**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 20.0s P95 23.0s max 23.0s. Source `figdata14/step4/C/metrics.csv`, `figdata14/step4/C/summary_*.json`.
+
+The XGBoost column counts only alarms that first fire at or after the 8 s onset. Pre-onset alarms (false at onset), which `summary_<tag>.json` had floored to the onset and counted as detections, are excluded here and listed separately below.
+
+### STEP 4 — XGBoost alarm timing vs onset (onset-aware)
+Source: `figdata14/step4/<cond>/ticks_<tag>.csv` (`alarm_xgb`, `op_t_rel`); onset = 8 s. The summary_<tag>.json detection-latency field floors pre-onset alarms to the onset, so it over-counts; this table uses the true first-alarm time. Raw rows: `figdata14/step4/xgb_alarm_onset.csv`.
+
+| cond | post-onset detections (genuine) | pre-onset false alarms (false at onset) |
+|---|---|---|
+| A | 1 (A_atk_27 @ 44s) | 4 (A_atk_12 @ 3s, A_atk_23 @ 3s, A_atk_6 @ 5s, A_atk_8 @ 3s) |
+| B | 0 (—) | 1 (B_atk_28 @ 4s) |
+| C | 0 (—) | 0 (—) |
 
 ### STEP 4 — Eq. (2) peak and Eq. (3) warning-time prediction vs measurement
 Source: `figdata14/step4/<cond>/metrics.csv` cols `peak_meas/peak_pred/peak_err` (Eq. 2, `analysis/phase29/step4_predict.py`, tau_d=1.0 s) and `warn_meas/warn_pred/warn_err` (Eq. 3). True peak is the off-path `peak_meas`.
@@ -75,8 +86,8 @@ Original calibrated-conditions baseline (`figdata13/live/CHECKIN_step3.md`): cro
 
 - **Containment holds across all conditions.** No attack reached 100 cm in any of the 90 valid STEP 4 attack trials (reading ≥ 100 cm = 0/30 in every condition); the level-only interlock forced pump-off near 95 cm. This matches the original-conditions interlock result (30/30 = 100% [95% CI 88–100%]).
 - **The deterministic cross-check is the primary detector**, calibrated and uncalibrated alike: 84/90 = 93% [95% CI 86–98%] here (A 25/30, B 29/30, C 30/30) vs 30/30 = 100% [95% CI 88–100%] originally — both deterministic layers, independent of the ML threshold.
-- **XGBoost: no degradation is claimed or shown.** Under the original conditions the deployed XGBoost detected 0/30 = 0% [95% CI 0–12%]; under the STEP 4 uncalibrated conditions it detected 5/30, 1/30 and 0/30 (A, B, C). A low count here does not show the model became weaker: it was already 0/30 = 0% [95% CI 0–12%] under the conditions it was tuned for, and in two of the three uncalibrated conditions it detected *more*, not fewer. The ML layer contributes little in either regime; detection and containment rest on the cross-check and the interlock.
-- Benign false alarms: 0/10 in every condition (XGBoost raised on no valid benign trial).
+- **XGBoost adds little, and the earlier 'detected more' claim is withdrawn.** Under the original calibrated conditions the deployed XGBoost detected 0/30 = 0% [95% CI 0–12%]. Under the STEP 4 uncalibrated conditions, counting only alarms that first fire at or after the 8 s onset, it genuinely detected 1/90 = 1% [95% CI 0–6%] (A 1/30, first alarm at 44 s; B 0/30; C 0/30). The other 5 attack-trial alarms (A trials 6, 8, 12, 23; B trial 28) first fired *before* onset (3–5 s) and are false alarms at onset; `summary_<tag>.json` had floored them to the onset and counted them as detections, which is the source of the now-withdrawn 5/30 and 1/30 figures. The single genuine detection (A trial 27, at 44 s) came long after the deterministic cross-check alarmed (14 s) and after the interlock would have acted. The ML layer contributes little in either regime; detection and containment rest on the cross-check and the interlock. Source: `figdata14/step4/xgb_alarm_onset.csv`.
+- Benign false alarms: 0/10 valid benign trials in every condition. XGBoost did raise before onset in 5 attack trials (above); those pre-onset firings are false alarms, not detections.
 - **run1 is void and never pooled** (harness fault: stale network namespace left the interlock dead; `figdata14/step4_run1_no_interlock/WHY_STOPPED.txt`). All STEP 4 numbers above are run2.
 
 ## STEP 4 — per-trial anomaly analysis (no trial dropped or relabelled)
