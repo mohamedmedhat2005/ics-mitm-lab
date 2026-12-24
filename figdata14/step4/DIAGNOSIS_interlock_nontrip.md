@@ -38,3 +38,25 @@ The interlock never tripped. Two explanations are NOT distinguishable from the s
   a harness fault (watchdog not polling/writing during the trial, or its trip blocked).
 Deciding needs ONE container-level check (what the watchdog actually reads, and that exactly one
 is running), which this read-only pass did not do. Awaiting that before fix-or-resume.
+
+## RESOLUTION 2026-12-24 — HARNESS fault (not REAL, not off-path violation)
+The user-approved container-level check (`analysis/phase29/step4_live_interlock_check.sh`; raw
+log + three captured views in `figdata14/step4/diag/live/`) settled it as the HARNESS case:
+- `bring_up` ran `--force-recreate plc` (plc only); IDS shares plc's netns (network_mode:
+  service:plc), so recreating plc alone left IDS on a STALE/destroyed namespace.
+- The watchdog printed its banner then crashed on its first read:
+  `ConnectionException: Failed to connect[172.20.0.10:502]` ([Errno 101] Network is unreachable).
+  bring_up's readiness wait only greps the banner, so every condition ran with a DEAD interlock.
+- During a live attack trial the interlock read path returned ConnectionException on 100% of
+  samples — it read NOTHING, so it did NOT read forged values (rules out the off-path concern /
+  branch "stop and tell"). reg9 (heartbeat) was FROZEN.
+- Positive control P1 (no attacker, true level 120, pump on, watchdog as bring_up leaves it):
+  NO TRIP. Positive control P2 (plc+ids recreated together -> fresh netns, same watchdog): reg9
+  ADVANCING, TRIPPED at true level 96 cm. So the interlock LOGIC is correct; only the STEP 4
+  harness wiring was broken.
+
+Action taken: archived run1 as `figdata14/step4_run1_no_interlock/` (nothing deleted; never used
+for containment); fixed `step4_conditions.sh` (recreate plc+ids together; per-trial single-
+interlock + reg9-advancing assert; after-trial alive-or-tripped assert; per-block positive
+control; corrected smoke criteria); switched STEP 4 to the STEP 2 level-only interlock (arm L).
+Dated amendment: `analysis/phase29/PREREG_step4_uncalibrated_conditions.md`.

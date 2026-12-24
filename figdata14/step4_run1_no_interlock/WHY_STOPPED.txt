@@ -1,0 +1,51 @@
+STEP 4 run1 — ARCHIVED, NOT VALID FOR CONTAINMENT RESULTS (harness fault)
+=========================================================================
+Date archived: 2026-12-24.
+
+WHAT THIS IS
+  The first STEP 4 (uncalibrated-conditions) run. Conditions A (pump 1 cm/s), B (3 cm/s),
+  C (2 cm/s, setpoint 45-55), multi_reg MITM attacker, frozen detector settings.
+  Attack rows: A=20, B=20, C=10 (50 total). Benign rows: A=7, B=4, C=4 (15 total).
+  Interlock trips: 0 / 50 attack rows. Reached >=100 cm: 50 / 50 attack rows.
+  (numbers from each condition's metrics.csv, fields trip ($15) and ge100 ($16).)
+
+WHY IT IS INVALID FOR CONTAINMENT / INTERLOCK RESULTS
+  The safety interlock (defense/watchdog.py, running in the IDS container) was DEAD for the
+  entire run. It is a HARNESS FAULT, not real attack behaviour. Proven by a live container-level
+  check on 2026-12-24 (analysis/phase29/step4_live_interlock_check.sh; raw log and the three
+  captured views in figdata14/step4/diag/live/, summary in
+  figdata14/step4/DIAGNOSIS_interlock_nontrip.md):
+
+  ROOT CAUSE: step4_conditions.sh bring_up ran `docker compose up -d --force-recreate plc`
+  (plc ONLY). The IDS container shares the PLC network namespace (network_mode: service:plc).
+  Recreating plc alone destroyed the namespace IDS was attached to, leaving IDS on a STALE
+  netns. The watchdog started there printed its banner line and then crashed on its first
+  Modbus read:
+      pymodbus ConnectionException: Failed to connect[ModbusTcpClient 172.20.0.10:502]
+      ([Errno 101] Network is unreachable)
+  bring_up's readiness wait only greps for the banner line, which is printed BEFORE the first
+  read, so every condition proceeded with NO functioning interlock.
+
+  LIVE EVIDENCE (condition C reproduction):
+   - AFTER `--force-recreate plc`: ids NetworkMode pointed at the OLD (removed) plc id -> stale.
+   - Interlock read path (172.20.0.10 read from inside IDS) during an attack trial:
+     ConnectionException on 100% of samples -> the interlock read NOTHING. It did NOT read
+     forged values (so this is NOT an off-path-design violation).
+   - reg9 (interlock heartbeat) FROZEN (0 -> 0) during bring-up -> watchdog not polling/writing.
+   - Positive control P1 (no attacker, true level driven to 120 cm, pump on, watchdog exactly
+     as bring_up leaves it): NO TRIP.
+   - Positive control P2 (plc+ids recreated TOGETHER so the netns is fresh, same watchdog):
+     reg9 ADVANCING, TRIPPED at true level 96 cm / pump 1 at t=12 s. So the interlock LOGIC is
+     correct; only the STEP 4 harness wiring was broken.
+
+  Ground traces are read on the PLC loopback and are TRUE values, so they remain usable for
+  non-interlock observations (e.g. that the true level overflowed, and detector behaviour on the
+  operator feed). The MITM demonstrably spoofed the operator view (true 117/pump 1 vs HMI feed
+  76/pump 0 in run1 A_atk_1). But NONE of these rows may be used to claim anything about whether
+  the interlock contains the attack: there was no interlock.
+
+DISPOSITION
+  Nothing deleted. Superseded by STEP 4 run2, which fixes bring_up (recreate plc+ids together),
+  kills stale watchdogs, asserts exactly one live interlock with an advancing reg9 before every
+  trial, runs a per-block positive control, and uses the STEP 2 level-only interlock (arm L).
+  See analysis/phase29/PREREG_step4_uncalibrated_conditions.md (dated amendment 2026-12-24).
