@@ -1,0 +1,8 @@
+STOPPED (archived as partial): 5 OFF + 5 ON valid trials, then the HMI container died.
+- The hmi_client / attacker entrypoints have no reconnect loop and exit on a modbus
+  ConnectionException ("Failed to connect[ModbusTcpClient 172.20.0.10:502]", confirmed in the HMI
+  docker logs). Once the HMI died mid-arm, nothing revived it, so trials 6-30 all failed the
+  "exactly one liveness monitor" assert (ASSERT FAIL nwd=1 nliv=).
+- Fixed by adding ensure_up (revive any dead container before each trial) + an end-of-trial
+  container check. The fix was validated and used in run2 and in the final run (figdata14/step3).
+Do NOT pool with run2 (step3_run2_unmatched) or the fixed run (figdata14/step3). Kept for the record.
