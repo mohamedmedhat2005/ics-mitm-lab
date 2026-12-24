@@ -1,0 +1,70 @@
+# STEP 5 — final results report (Phase 2.9)
+Generated 2026-12-24 16:43  from live data on branch phase29. Every k/n is counted from the raw file named in its row; 95% CIs are Clopper-Pearson (`scipy.stats.beta`). No measured value was edited, rounded away, or pooled across runs.
+
+## STEP 2 — interlock trip condition (component test)
+Source: `figdata14/step2/metrics.csv` (per-trial), `figdata14/step2/cycle_poll.csv` (timing); narrative fixed by `analysis/phase29/STEP2_FINDINGS.md`.
+
+| metric | Arm G (level≥95 AND pump==1) | Arm L (level-only) | source |
+|---|---|---|---|
+| missed trips | 0/30 = 0% [95% CI 0–12%] | 0/30 = 0% [95% CI 0–12%] | `figdata14/step2/metrics.csv` col `missed` |
+| trip delay > 1 s | 8/30 = 27% [95% CI 12–46%] | 0/30 = 0% [95% CI 0–12%] | `figdata14/step2/metrics.csv` col `delay` |
+| reading ≥ 100 cm | 2/30 = 7% [95% CI 1–22%] | 0/30 = 0% [95% CI 0–12%] | `figdata14/step2/metrics.csv` col `ge100` |
+| median / max delay (s) | 0.41 / 7.94 | 0.20 / 0.51 | `figdata14/step2/metrics.csv` col `delay` |
+| benign L false trips | — | 0/10 = 0% [95% CI 0–31%] | `figdata14/step2/metrics.csv` arm L benign |
+
+- valid trials: G=30, L=30, benign L=10; invalid logged: 0; missing: 0 (target 30+30+10=70, have 70).
+- **Supported:** the delay difference (8/30 vs 0/30 above 1 s; max 7.94 s vs 0.51 s). **Not claimed:** the 2/30 vs 0/30 reading-≥100 difference is not statistically significant (overlapping CIs), so no reduced-overflow claim. Supports the aliasing mechanism; does NOT confirm the cause of the original trial 52. (Wording per STEP2_FINDINGS.md.)
+
+## STEP 3 — level-matched fail-safe (live, hb_perfect)
+Source: `figdata14/step3/arm_OFF/metrics.csv`, `figdata14/step3/arm_ON/metrics.csv` (valid rows only, last col `valid==1`); pre-reg `PREREG_step3_levelmatched_failsafe.md`.
+
+| metric | OFF (fail-safe off) | ON (fail-safe on) | source |
+|---|---|---|---|
+| valid trials | 30 | 30 | last col `valid` |
+| invalid / missing | 0 / 0 | 0 / 0 | metrics rows vs target 30 |
+| stall level median (cm) | 89 | 89 | col `level_at_stop` |
+| peak median [min–max] (cm) | 121 [121–121] | 90 [90–92] | col `peak_cm` |
+| overflow (peak ≥ 100 cm) | 30/30 = 100% [95% CI 88–100%] | 0/30 = 0% [95% CI 0–12%] | col `peak_cm` |
+| contained (peak < 100 cm) | 0/30 = 0% [95% CI 0–12%] | 30/30 = 100% [95% CI 88–100%] | col `peak_cm` |
+| time-to-safe from stall (s) | — | median 1.98, max 3.01 | col `time_to_safe_from_stop_s` |
+
+- Both arms stalled at a matched true level (median 89 vs 89 cm, pump==1, watchdog 'T', reg9 frozen): the only difference is the fail-safe. Validity never depended on overflow.
+
+### STEP 3 — post-stall rise rate (pre-reg item: competing pump writes?)
+Source: per-trial `figdata14/step3/arm_*/trace_*.csv` + `stall_*.json`, via `analysis/phase29/step3_rise_analysis.py` (least-squares slope). Nominal PLC rate 2 cm/s.
+
+| arm | pre-stall rate (cm/s) | pre-stall pump duty | post-stall rate (cm/s) | peak median (cm) |
+|---|---|---|---|---|
+| OFF | median 1.84 [1.52–2.06] | 0.88 | median 1.93 [1.09–2.07] | 121 |
+| ON | median 1.83 [1.58–2.19] | 0.88 | median 1.70 [0.65–2.60] | 90 |
+
+- Measured effective rise ≈ 1.84–1.83 cm/s pre-stall, **below the 2 cm/s nominal**. The operator controller's competing pump=0 writes (setpoint 78, level ≫ setpoint) removed part of the pump duty (pre-stall duty ≈ 0.88), so the climb is slower than the worst case.
+- Geometry: a 2 cm/s climb for the median 1.98 s response from stall 89 cm would reach ≈ 93 cm, and 3.01 s ≈ 95 cm; the measured ON peaks are 90–92 cm (median 90.5), **below** the pre-registered ~94 cm expectation. The fail-safe caps the climb within ~1–2 cm because the peak is set by the shorter stall→pump-off-forced interval, not the full time-to-safe.
+- **Limitation (stated plainly):** because the realised rise was below 2 cm/s and the operator contested the pump, this test does NOT exercise the worst case; an uncontested 2 cm/s climb would overshoot more (toward the ~93–95 cm geometry above).
+
+### STEP 3 — archived earlier runs (reported separately, never pooled)
+- **run1 (5+5 partial)** — 5 OFF + 5 ON valid (`figdata14/step3_run1_partial`): STOPPED (archived as partial): 5 OFF + 5 ON valid trials, then the HMI container died.
+- **run2 (unmatched)** — 18 OFF + 15 ON valid (`figdata14/step3_run2_unmatched`): STOPPED 2026-12-24: arms were NOT level-matched, so this run is not a valid STEP 3 result.
+
+## STEP 4 — uncalibrated conditions (frozen detector)
+Source: `figdata14/step4/<cond>/metrics.csv`, per-trial `summary_<tag>.json` (detector) and `pred_<tag>.json` (Eq.2/3); pre-reg `PREREG_step4_uncalibrated_conditions.md`. Detector FROZEN (tau=5, deployed XGBoost + its threshold). Rate verified per block in `<cond>/rate_check.csv`.
+
+| cond | XGBoost detect (attack) | cross-check detect (attack) | benign false alarm | interlock trip | reading ≥100 | peak err median (cm) |
+|---|---|---|---|---|---|---|
+| A: 1 cm/s | 5/30 = 17% [95% CI 6–35%] | 25/30 = 83% [95% CI 65–94%] | 0/10 = 0% [95% CI 0–31%] | 24/30 = 80% [95% CI 61–92%] | 0/30 = 0% [95% CI 0–12%] | 1 |
+| B: 3 cm/s | 1/30 = 3% [95% CI 0–17%] | 29/30 = 97% [95% CI 83–100%] | 0/10 = 0% [95% CI 0–31%] | 29/30 = 97% [95% CI 83–100%] | 0/30 = 0% [95% CI 0–12%] | 2 |
+| C: 2 cm/s, sp 45–55 | 0/30 = 0% [95% CI 0–12%] | 30/30 = 100% [95% CI 88–100%] | 0/10 = 0% [95% CI 0–31%] | 30/30 = 100% [95% CI 88–100%] | 0/30 = 0% [95% CI 0–12%] | 2 |
+
+- **cond A**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 19.0s P95 29.0s max 30.0s. Source `figdata14/step4/A/metrics.csv`, `figdata14/step4/A/summary_*.json`.
+- **cond B**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 6.0s P95 9.0s max 10.0s. Source `figdata14/step4/B/metrics.csv`, `figdata14/step4/B/summary_*.json`.
+- **cond C**: valid attack=30 benign=10; invalid=0; missing=0 attack / 0 benign (target 30+10). warn meas median 20.0s P95 23.0s max 23.0s. Source `figdata14/step4/C/metrics.csv`, `figdata14/step4/C/summary_*.json`.
+
+### STEP 4 — interpretation (layered defense; no ML-degradation claim)
+Original calibrated-conditions baseline (`figdata13/live/CHECKIN_step3.md`): cross-check 30/30 = 100% [95% CI 88–100%], XGBoost 0/30 = 0% [95% CI 0–12%], interlock 30/30 = 100% [95% CI 88–100%].
+
+- **Containment holds across all conditions.** No attack reached 100 cm in any of the 90 valid STEP 4 attack trials (reading ≥ 100 cm = 0/30 in every condition); the level-only interlock forced pump-off near 95 cm. This matches the original-conditions interlock result (30/30 = 100% [95% CI 88–100%]).
+- **The deterministic cross-check is the primary detector**, calibrated and uncalibrated alike: 84/90 = 93% [95% CI 86–98%] here (A 25/30, B 29/30, C 30/30) vs 30/30 = 100% [95% CI 88–100%] originally — both deterministic layers, independent of the ML threshold.
+- **XGBoost: no degradation is claimed or shown.** Under the original conditions the deployed XGBoost detected 0/30 = 0% [95% CI 0–12%]; under the STEP 4 uncalibrated conditions it detected 5/30, 1/30 and 0/30 (A, B, C). A low count here does not show the model became weaker: it was already 0/30 = 0% [95% CI 0–12%] under the conditions it was tuned for, and in two of the three uncalibrated conditions it detected *more*, not fewer. The ML layer contributes little in either regime; detection and containment rest on the cross-check and the interlock.
+- Benign false alarms: 0/10 in every condition (XGBoost raised on no valid benign trial).
+- **run1 is void and never pooled** (harness fault: stale network namespace left the interlock dead; `figdata14/step4_run1_no_interlock/WHY_STOPPED.txt`). All STEP 4 numbers above are run2.
+

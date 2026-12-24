@@ -1,0 +1,13 @@
+{
+ "cond": "B",
+ "xdot": 3.0,
+ "xbar_o": 75.0,
+ "peak_meas": 97.0,
+ "peak_pred": 98.0,
+ "peak_err": 1.0,
+ "warn_meas": 4.9990000000000006,
+ "warn_pred": 5.0,
+ "warn_err": 0.0009999999999994458,
+ "interlock_trip_latency_s": 8.0,
+ "ge100": 0
+}

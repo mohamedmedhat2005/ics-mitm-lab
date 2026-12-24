@@ -1,0 +1,3 @@
+[*] Watchdog INTERLOCK_MODE=level_only (level>=95, pump ignored), per-poll logged
+2026-12-24T13:11:52.914685  WATCHDOG  SAFETY TRIP (level-only) safe_level=96 (primary=96, pump=1)
+2026-12-24T13:12:28.614388  WATCHDOG  SAFETY TRIP (level-only) safe_level=97 (primary=96, pump=1)

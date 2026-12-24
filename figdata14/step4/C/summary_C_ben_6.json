@@ -1,0 +1,17 @@
+{
+  "tag": "C_ben_6",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": null,
+  "xc_detection_latency_s": null,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": null,
+  "interlock_trip_latency_s": null,
+  "cpu_pct_mean": 3.0044444444444443,
+  "cpu_pct_max": 28.1,
+  "rss_mb_mean": 210.9047694222223,
+  "rss_mb_max": 211.1488,
+  "ticks": 45
+}

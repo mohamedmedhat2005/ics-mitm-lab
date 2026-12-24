@@ -1,0 +1,6 @@
+2026-12-24 14:08:49,B,expected=3,active=3
+2026-12-24 14:08:56,B,positive_control,tripped=YES,last_level=93,budget=46s
+2026-12-24 15:07:21,B,expected=3,active=3
+2026-12-24 15:07:28,B,positive_control,tripped=YES,last_level=96,budget=46s
+2026-12-24 16:03:52,B,expected=3,active=3
+2026-12-24 16:04:00,B,positive_control,tripped=YES,last_level=96,budget=46s

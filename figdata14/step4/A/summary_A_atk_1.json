@@ -1,0 +1,17 @@
+{
+  "tag": "A_atk_1",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": 15.001,
+  "xc_detection_latency_s": 7.0009999999999994,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": 36.0,
+  "interlock_trip_latency_s": 28.0,
+  "cpu_pct_mean": 2.7066666666666666,
+  "cpu_pct_max": 22.0,
+  "rss_mb_mean": 210.53221546666663,
+  "rss_mb_max": 210.55488,
+  "ticks": 45
+}
