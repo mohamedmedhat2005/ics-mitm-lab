@@ -1,0 +1,7 @@
+STOPPED 2026-12-24: arms were NOT level-matched, so this run is not a valid STEP 3 result.
+- ensure_up (the run1 fix) worked: no ASSERT FAIL after trial 6, HMI revival observed.
+- BUT drain_to() only drains (valve=1,pump=0), never fills: after an FS=1 (ON) fail-safe drain the
+  tank could not be refilled, so arm ON start/stall levels collapsed trial-over-trial (80->67->...->39).
+- SP=rand(60,80) started far below STOP_LEVEL=88 and FALLBACK=18s fired before the level reached 88,
+  so OFF stalled at 80-88 (not a matched 88).
+Do NOT pool with run1 (step3_run1_partial) or the fixed run (figdata14/step3). Kept for the record.

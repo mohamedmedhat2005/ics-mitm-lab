@@ -1,0 +1,7 @@
+services:
+  plc:
+    volumes:
+      - ./plc/plc_server.py:/app/plc_server.py:ro
+      - ./analysis/phase29/step4_configs/config_C.py:/app/shared/config.py:ro
+    environment:
+      - INTERLOCK_FAILSAFE=0

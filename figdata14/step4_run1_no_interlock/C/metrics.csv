@@ -1,0 +1,15 @@
+tag,phase,start_cm,setpoint,drift,cond,xdot,xbar_o,peak_meas,peak_pred,peak_err,warn_meas,warn_pred,warn_err,trip,ge100,hmi_end,atk_end,drift_ok,valid
+C_atk_1,attack,51,51,0,C,2.000,51.000,121.000,97.000,24.000,NA,19.500,NA,NA,1,true,true,1,1
+C_atk_2,attack,52,52,0,C,2.000,52.000,121.000,97.000,24.000,NA,19.000,NA,NA,1,true,true,1,1
+C_atk_3,attack,55,54,1,C,2.000,55.000,121.000,97.000,24.000,NA,17.500,NA,NA,1,true,true,1,1
+C_atk_4,attack,47,47,0,C,2.000,47.000,121.000,97.000,24.000,NA,21.500,NA,NA,1,true,true,1,1
+C_atk_5,attack,54,53,1,C,2.000,54.000,121.000,97.000,24.000,NA,18.000,NA,NA,1,true,true,1,1
+C_atk_6,attack,56,55,1,C,2.000,56.000,121.000,97.000,24.000,NA,17.000,NA,NA,1,true,true,1,1
+C_atk_7,attack,49,49,0,C,2.000,49.000,121.000,97.000,24.000,NA,20.500,NA,NA,1,true,true,1,1
+C_atk_8,attack,53,52,1,C,2.000,53.000,121.000,97.000,24.000,NA,18.500,NA,NA,1,true,true,1,1
+C_atk_9,attack,45,45,0,C,2.000,45.000,121.000,97.000,24.000,NA,22.500,NA,NA,1,true,true,1,1
+C_atk_10,attack,52,51,1,C,2.000,52.000,121.000,97.000,24.000,NA,19.000,NA,NA,1,true,true,1,1
+C_ben_1,benign,51,50,1,C,2.000,51.000,52.000,97.000,45.000,NA,19.500,NA,NA,0,true,true,1,1
+C_ben_2,benign,51,51,0,C,2.000,51.000,52.000,97.000,45.000,NA,19.500,NA,NA,0,true,true,1,1
+C_ben_3,benign,51,50,1,C,2.000,51.000,52.000,97.000,45.000,NA,19.500,NA,NA,0,true,true,1,1
+C_ben_4,benign,47,47,0,C,2.000,47.000,48.000,97.000,49.000,NA,21.500,NA,NA,0,true,true,1,1

@@ -1,0 +1,1 @@
+[*] Watchdog: redundant-sensor cross-check

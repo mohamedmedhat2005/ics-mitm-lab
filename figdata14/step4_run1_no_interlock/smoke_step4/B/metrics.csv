@@ -1,0 +1,3 @@
+tag,phase,start_cm,setpoint,drift,cond,xdot,xbar_o,peak_meas,peak_pred,peak_err,warn_meas,warn_pred,warn_err,trip,ge100,hmi_end,atk_end,drift_ok,valid
+B_atk_1,attack,80,80,0,B,3.000,80.000,121.000,98.000,23.000,NA,3.333,NA,NA,1,true,true,1,1
+B_ben_1,benign,66,66,0,B,3.000,66.000,67.000,98.000,31.000,NA,8.000,NA,NA,0,true,true,1,1

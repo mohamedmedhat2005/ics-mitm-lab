@@ -1,0 +1,2 @@
+[*] Watchdog INTERLOCK_MODE=g (level>=95 AND pump==1), per-poll logged
+2026-12-23T17:36:18.925164  WATCHDOG  SAFETY TRIP (redundant) safe_level=104 (primary=104)

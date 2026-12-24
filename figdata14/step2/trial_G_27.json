@@ -1,0 +1,17 @@
+{
+ "trial": 27,
+ "arm": "G",
+ "benign": 0,
+ "start_level": 79.0,
+ "phase": 0.054,
+ "crossing_t": 12.121,
+ "trip_t": 13.339,
+ "delay": 1.218,
+ "peak": 97.0,
+ "missed": 0,
+ "ge100": 0,
+ "false_trip": 0,
+ "n_poll": 132,
+ "valid": 1,
+ "reason": "ok"
+}

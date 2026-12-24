@@ -1,0 +1,4 @@
+trial,setpoint,start_level,peak_cm,overflow95,overflow100,overflow120,stopped,n_wd_stopped,wd_state,ihb_frozen,reg9_updating_pre,safety_at_stop,level_at_stop,failsafe_activation,time_to_safe_from_stop_s,time_to_safe_from_ihb_s,valid
+13,64,56,86,0,0,0,1,1,T,1,YES,0,82,1,2.2790049266815195,2.7890000000000015,0
+14,67,32,77,0,0,0,1,1,T,1,YES,0,73,1,2.585119277954103,3.091000000000001,0
+15,77,23,65,0,0,0,1,1,T,1,YES,0,61,1,2.78735573577881,3.2970000000000006,0
