@@ -59,3 +59,25 @@ Frozen thresholds, no mid-run change, fixed seed. Cleanup on EXIT restores the r
 `shared/config.py` (unmount) and normal containers. Stop if free disk < 3 GB. No new trial
 after 02:40 Cairo. If the night is short, Step 4 may stay incomplete; n in Steps 2–3 is never
 lowered to make room, and the reached n is reported.
+
+## AMENDMENT 2026-12-24 (before any STEP 4 trial; no result seen)
+Registered before the STEP 4 smoke or any STEP 4 trial was run. Three procedural additions,
+none of which changes a detector setting, a prediction, or a validity criterion's intent:
+1. **Invalid-run guard (same as STEP 3).** The campaign stops if 3 trials in a row are invalid,
+   or if more than 5 trials in one condition are invalid; the reason is written to
+   `figdata14/step4/STATUS.md`. This operationalises the existing "up to 5 replacements per
+   condition" rule as a hard stop so a broken condition cannot run indefinitely.
+2. **Explicit start-level drift check (operationalises V5).** Each trial logs the fill-and-drain
+   start level and the setpoint; if `|start - setpoint| > 3 cm` the trial is marked INVALID
+   (`drift_ok=0`) and the guard counts it. This is checked every trial, i.e. every block, and
+   confirms no level drift accumulates between trials after a trip drains the tank (the drain-
+   only-reset drift found in STEP 3).
+3. **Per-block pump-rate record (operationalises V1).** The active `PUMP_RATE_CM` read inside the
+   PLC container at each condition bring-up is appended to `figdata14/step4/<cond>/rate_check.csv`
+   (bring_up already aborts the condition on a rate mismatch); this gives a citable per-block
+   record that the intended rate was active.
+
+Run context: STEP 4 is run in daytime 2026-12-24 after STEP 3 reached 30 valid/arm; per the
+operator's instruction the overnight 02:40 cutoff no longer applies (DEADLINE unset), so the
+02:40 line above is inactive for this run. All other pre-registered items are unchanged.
+New metrics.csv columns: `start_cm, setpoint, drift, ..., drift_ok, valid`.

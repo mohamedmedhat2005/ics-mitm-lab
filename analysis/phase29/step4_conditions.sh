@@ -17,6 +17,9 @@ PLCC=ics-mitm-lab-plc-1; HMIC=ics-mitm-lab-hmi-1; ATKC=ics-mitm-lab-attacker-1; 
 CFGDIR=analysis/phase29/step4_configs; mkdir -p "$CFGDIR"
 BASE_COMPOSE="docker compose -f docker-compose.yml -f docker-compose.override.yml"
 LEARN=8
+STATUSF="${STATUSF:-figdata14/step4/STATUS.md}"
+DRIFT_TOL=3   # a trial whose fill-and-drain start level is >DRIFT_TOL cm from the setpoint is a
+              # drift failure (the reset did not land) -> invalid, same spirit as STEP 3 start_ok
 log(){ echo "[$(date '+%m-%d %H:%M:%S')] STEP4 $*"; }
 rand(){ echo $(( $1 + RANDOM % ($2 - $1 + 1) )); }
 
@@ -105,12 +108,31 @@ ensure_ctl(){ docker exec "$HMIC" sh -c '[ -f /tmp/ctl.pid ] && kill -0 $(cat /t
 run_cond(){ local cond="$1" NA="$2" NB="$3" DUR="$4" OUT="$5"; local rate splo sphi
   rate=$(cond_rate "$cond"); splo=$(cond_splo "$cond"); sphi=$(cond_sphi "$cond"); mkdir -p "$OUT"
   make_config "$cond"; bring_up "$cond" || return 1
+  # per-block record of the ACTIVE PLC pump rate (bring_up already verified+aborts on mismatch)
+  local active_rate; active_rate=$(docker exec -i "$PLCC" python3 -c "import sys;sys.path.insert(0,'/app');from shared.config import PUMP_RATE_CM;print(PUMP_RATE_CM)" 2>/dev/null | tr -dc 0-9)
+  { echo "$(date '+%F %H:%M:%S'),$cond,expected=$rate,active=$active_rate"; } >> "$OUT/rate_check.csv"
   local CSV="$OUT/metrics.csv"
-  [ -f "$CSV" ] || echo "tag,phase,cond,xdot,xbar_o,peak_meas,peak_pred,peak_err,warn_meas,warn_pred,warn_err,trip,ge100,hmi_end,atk_end,valid" > "$CSV"
+  [ -f "$CSV" ] || echo "tag,phase,start_cm,setpoint,drift,cond,xdot,xbar_o,peak_meas,peak_pred,peak_err,warn_meas,warn_pred,warn_err,trip,ge100,hmi_end,atk_end,drift_ok,valid" > "$CSV"
+  # invalid-run guard, same as STEP 3: 3 invalid in a row, or >5 invalid in this condition, stop.
+  # consec resets per `run` invocation (as in STEP 3); cond_invalid is reconstructed from the CSV.
+  local consec_invalid=0 cond_invalid
+  cond_invalid=$(awk -F, 'NR>1 && $NF==0' "$CSV" 2>/dev/null | wc -l)
+  stop_campaign(){ local why="$1"; mkdir -p "$(dirname "$STATUSF")"
+    { echo "## STEP 4 cond $cond STOPPED $(date '+%F %H:%M %Z')"; echo "- reason: $why"; echo "- cond_invalid so far: $cond_invalid, consecutive: $consec_invalid"; } >> "$STATUSF"
+    log "GUARD: $why -> stopping cond $cond"; exit 7; }
+  note_invalid(){ consec_invalid=$((consec_invalid+1)); cond_invalid=$((cond_invalid+1))
+    log "TRIAL invalid (consec=$consec_invalid cond_total=$cond_invalid)"
+    [ "$consec_invalid" -ge 3 ] && stop_campaign "3 invalid trials in a row"
+    [ "$cond_invalid" -gt 5 ] && stop_campaign "more than 5 invalid trials in cond $cond"; }
+  note_valid(){ consec_invalid=0; }
   do_one(){ local tag="$1" phase="$2" sp="$3"
     [ -f "$OUT/pred_${tag}.json" ] && { log "$tag done, skip"; return 0; }
     ensure_up
-    level_to_s4 "$sp"; sleep 2; ensure_ctl   # fill-and-drain to the setpoint (no start-level drift)
+    # fill-and-drain to the setpoint, then CHECK the start level did not drift from the setpoint
+    local start_cm; start_cm=$(level_to_s4 "$sp" | tr -dc '0-9-'); [ -z "$start_cm" ] && start_cm=-1
+    sleep 2; ensure_ctl
+    local drift=$(( start_cm - sp )); local adrift=${drift#-}
+    local drift_ok=1; [ "$adrift" -le "$DRIFT_TOL" ] || { drift_ok=0; log "$tag DRIFT: start=$start_cm setpoint=$sp (|drift|=$adrift > $DRIFT_TOL cm)"; }
     docker exec "$PLCC" rm -f /tmp/samp.csv 2>/dev/null; docker exec "$HMIC" rm -f /tmp/hmiview.csv 2>/dev/null
     local lbl=1; [ "$phase" = attack ] || lbl=0
     docker exec -d "$PLCC" sh -c "python3 /tmp/samp.py $((DUR + 5)) & echo \$! > /tmp/samp.pid"
@@ -129,9 +151,12 @@ run_cond(){ local cond="$1" NA="$2" NB="$3" DUR="$4" OUT="$5"; local rate splo s
     local hmi_end atk_end valid
     hmi_end=$(docker inspect -f '{{.State.Running}}' "$HMIC" 2>/dev/null)
     atk_end=$(docker inspect -f '{{.State.Running}}' "$ATKC" 2>/dev/null)
-    valid=1; { [ "$hmi_end" = true ] && [ "$atk_end" = true ]; } || { valid=0; log "$tag INVALID: hmi=$hmi_end atk=$atk_end at trial end"; }
+    valid=1
+    { [ "$hmi_end" = true ] && [ "$atk_end" = true ]; } || { valid=0; log "$tag INVALID: hmi=$hmi_end atk=$atk_end at trial end"; }
+    [ "$drift_ok" = 1 ] || { valid=0; log "$tag INVALID: start-level drift"; }
     local row; row=$("$VENV" analysis/phase29/step4_predict.py "$cond" "$rate" "$OUT/ground_${tag}.csv" "$OUT/summary_${tag}.json" "$OUT/hmiview_${tag}.csv" "$OUT/pred_${tag}.json")
-    echo "${tag},${phase},${row},${hmi_end},${atk_end},${valid}" | tee -a "$CSV"
+    echo "${tag},${phase},${start_cm},${sp},${drift},${row},${hmi_end},${atk_end},${drift_ok},${valid}" | tee -a "$CSV"
+    [ "$valid" = 1 ] && note_valid || note_invalid   # invalid-run guard (3 in a row / >5 per cond)
     docker compose restart attacker >/dev/null 2>&1; sleep 4; ensure_ctl
   }
   log "cond $cond: $NA attack + $NB benign (xdot=$rate, sp $splo-$sphi)"
@@ -184,6 +209,9 @@ case "$MODE" in
       for cond in A B C; do
         [ -n "${DEADLINE:-}" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { log "past 02:40; STEP 4 stopped, resumable tomorrow"; break 2; }
         bash "$0" run "$cond" "$na" "$nb" 45
+        rc=$?
+        [ "$rc" = 7 ] && { log "cond $cond hit an invalid-run guard (see $STATUSF); stopping STEP 4"; break 2; }
+        [ "$rc" != 0 ] && log "cond $cond (na=$na nb=$nb) returned rc=$rc"
       done
     done
     log "=== STEP 4 gate done ==="
