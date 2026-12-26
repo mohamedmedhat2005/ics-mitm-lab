@@ -23,6 +23,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--plc", default="172.20.0.10")
 ap.add_argument("--hmi-container", default="ics-mitm-lab-hmi-1")
 ap.add_argument("--hmiview", default="/tmp/hmiview.csv")
+ap.add_argument("--hmiview-file", default=None,
+                help="Local path to the bind-mounted shared hmiview.csv. When set, the operator "
+                     "view is read directly from this file instead of `docker exec <hmi> tail`. "
+                     "Used by the full-stack run, where this detector is a container inside the "
+                     "PLC netns and cannot docker-exec the HMI. Input plumbing only -- the "
+                     "detection logic (tau, K, residual, features, threshold) is unchanged.")
 ap.add_argument("--duration", type=float, default=45.0)
 ap.add_argument("--learn", type=float, default=8.0)
 ap.add_argument("--tau", type=float, default=5.0)
@@ -53,11 +59,35 @@ tickf = open(os.path.join(args.out, f"ticks_{args.tag}.csv"), "w")
 tickf.write("epoch,op_t_rel,skew_s,truth_max,reg0,reg6,reg1_pump,reg4_safety,op_level,op_pump,"
             "op_hb,op_redundant,residual,proba_xgb,alarm_xc,alarm_xgb\n")
 
-def op_latest():
-    """Return the operator's latest sample dict, or None."""
+def _last_line_from_file(path):
+    """Return the last non-empty line of a local (bind-mounted) file, or ''."""
+    last = ""
     try:
-        out = subprocess.run(["docker", "exec", args.hmi_container, "tail", "-n", "1", args.hmiview],
-                             capture_output=True, text=True, timeout=4).stdout.strip()
+        with open(path, "r") as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if ln:
+                    last = ln
+    except Exception:
+        return ""
+    return last
+
+def op_latest():
+    """Return the operator's latest sample dict, or None.
+
+    Operator-view SOURCE only (input plumbing). The parsing and the values returned are
+    identical to the original; the detection logic that consumes this dict is unchanged.
+      * --hmiview-file set -> read the last line of the bind-mounted shared hmiview.csv
+        directly (full-stack run: the detector is a container in the PLC netns and cannot
+        docker-exec the HMI).
+      * otherwise           -> original `docker exec <hmi> tail -n1` behaviour (back-compat).
+    """
+    try:
+        if args.hmiview_file:
+            out = _last_line_from_file(args.hmiview_file)
+        else:
+            out = subprocess.run(["docker", "exec", args.hmi_container, "tail", "-n", "1", args.hmiview],
+                                 capture_output=True, text=True, timeout=4).stdout.strip()
         if not out or out.startswith("ts_epoch"):
             return None
         p = out.split(",")

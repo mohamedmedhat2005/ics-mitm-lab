@@ -1,0 +1,17 @@
+{
+  "tag": "B_14",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": null,
+  "xc_detection_latency_s": null,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": null,
+  "interlock_trip_latency_s": null,
+  "cpu_pct_mean": 28.862222222222226,
+  "cpu_pct_max": 1123.9,
+  "rss_mb_mean": 228.6760391111111,
+  "rss_mb_max": 228.732928,
+  "ticks": 45
+}

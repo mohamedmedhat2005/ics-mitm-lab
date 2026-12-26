@@ -1,0 +1,22 @@
+# Phase 2.9 full-stack -- arm H ONLY overlay (attacker-side plaintext port redirect).
+#
+# Layered on top of the full-stack stack for arm-H trials. It overrides ONE thing on the
+# stunnel CLIENT: the mounted config becomes chain2-client-armH.conf, which differs from the
+# normal client config ONLY in the plaintext accept port (127.0.0.1:502 -> 127.0.0.1:1600),
+# freeing 127.0.0.1:502 on the attacker-owned HMI host for the forge proxy
+# (attacker/hmi_forge_proxy.py). The mTLS material and checks are UNCHANGED (same client cert,
+# same CA, verify = 2, same TLS peer 172.20.0.10:5443) -- this is the sanctioned plaintext port
+# redirect, NOT a change to the cryptographic chain. Uses the same proven compose launch as the
+# normal client (command/image/certs identical), so the relocated client stays up reliably.
+services:
+  # arm H only: keep the (attacker-owned) HMI container/netns alive WITHOUT the baked benign
+  # operator loop (hmi_client.py). In arm H that loop is not part of the threat model -- the
+  # attacker controls the HMI host and the forge proxy's injector drives actuation -- and the
+  # loop would otherwise crash at startup (nothing on 127.0.0.1:502 until the proxy binds),
+  # taking the hmi netns down before the stunnel-client/proxy can attach. This is attacker-side
+  # orchestration only: it changes NO defense, NO detection logic, NOT watchdog.py, NO paper.
+  hmi:
+    command: ["sleep", "infinity"]
+  chain2-stunnel-client:
+    volumes:
+      - ./analysis/phase2/chain28/chain2-client-armH.conf:/etc/stunnel/client.conf:ro

@@ -1,0 +1,17 @@
+{
+  "tag": "H_27",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": 8.001,
+  "xc_detection_latency_s": 0.0009999999999994458,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": 21.0,
+  "interlock_trip_latency_s": 13.0,
+  "cpu_pct_mean": 4.042222222222223,
+  "cpu_pct_max": 32.9,
+  "rss_mb_mean": 229.19677724444438,
+  "rss_mb_max": 229.408768,
+  "ticks": 45
+}

@@ -1,0 +1,17 @@
+{
+  "tag": "B_18",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": null,
+  "xc_detection_latency_s": null,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": null,
+  "interlock_trip_latency_s": null,
+  "cpu_pct_mean": 27.380000000000003,
+  "cpu_pct_max": 1044.2,
+  "rss_mb_mean": 228.48735004444444,
+  "rss_mb_max": 228.491264,
+  "ticks": 45
+}

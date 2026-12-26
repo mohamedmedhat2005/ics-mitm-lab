@@ -1,0 +1,17 @@
+{
+  "tag": "N_27",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": null,
+  "xc_detection_latency_s": null,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": null,
+  "interlock_trip_latency_s": null,
+  "cpu_pct_mean": 29.564444444444447,
+  "cpu_pct_max": 1151.6,
+  "rss_mb_mean": 227.68617244444442,
+  "rss_mb_max": 227.692544,
+  "ticks": 45
+}

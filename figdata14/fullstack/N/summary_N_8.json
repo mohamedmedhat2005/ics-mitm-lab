@@ -1,0 +1,17 @@
+{
+  "tag": "N_8",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": null,
+  "xc_detection_latency_s": null,
+  "xgb_first_alarm_rel": 20.0,
+  "xgb_detection_latency_s": 12.0,
+  "interlock_trip_rel": null,
+  "interlock_trip_latency_s": null,
+  "cpu_pct_mean": 4.104444444444444,
+  "cpu_pct_max": 35.9,
+  "rss_mb_mean": 228.1077873777778,
+  "rss_mb_max": 228.114432,
+  "ticks": 45
+}

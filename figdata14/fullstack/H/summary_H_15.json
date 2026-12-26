@@ -1,0 +1,17 @@
+{
+  "tag": "H_15",
+  "tau": 5.0,
+  "xgb_threshold": 0.6335,
+  "calibration": "isotonic",
+  "xc_first_alarm_rel": 8.0,
+  "xc_detection_latency_s": 0.0,
+  "xgb_first_alarm_rel": null,
+  "xgb_detection_latency_s": null,
+  "interlock_trip_rel": 25.0,
+  "interlock_trip_latency_s": 17.0,
+  "cpu_pct_mean": 4.2844444444444445,
+  "cpu_pct_max": 34.8,
+  "rss_mb_mean": 230.24389688888894,
+  "rss_mb_max": 230.25664,
+  "ticks": 45
+}

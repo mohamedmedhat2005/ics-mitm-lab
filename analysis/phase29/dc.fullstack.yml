@@ -1,0 +1,26 @@
+# Phase 2.9 full-stack experiment overlay (STEP 1 build; not run yet).
+#
+# Layered ON TOP of:
+#   docker-compose.yml
+#   docker-compose.override.yml
+#   analysis/phase2/chain28/dc.chain28fix.yml   (loopback-collapsed hardened chain)
+#
+# It adds only two things and changes NO defense logic:
+#   1. PLC-side SIS loss-of-signal fail-safe is enabled (INTERLOCK_FAILSAFE=1), exactly
+#      as fullstack_n100_failsafe.sh expects (env only; plc_server.py untouched).
+#   2. A host directory is bind-mounted into the HMI container at /live, so the collector
+#      can write the operator-view CSV (hmiview) to a path the detector container (which
+#      runs in the PLC netns) can read directly -- this is the "bind-mounted shared
+#      hmiview.csv" the doctor approved for live_detectors.py op_latest().
+#
+# The live detector itself is NOT a service here: it is launched per trial with
+# `docker run --network container:<plc>` from fullstack_arms.sh, using the
+# ics-fullstack-detector image (detector/Dockerfile), so it joins the PLC netns
+# sudo-free and reads 127.0.0.1:502 over loopback.
+services:
+  plc:
+    environment:
+      - INTERLOCK_FAILSAFE=1
+  hmi:
+    volumes:
+      - ./figdata14/fullstack/live:/live

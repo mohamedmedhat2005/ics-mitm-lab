@@ -1,0 +1,4 @@
+ics-mitm-lab-plc-1 2.53%
+ics-mitm-lab-hmi-1 0.35%
+ics-mitm-lab-ids-1 0.18%
+ics-mitm-lab-attacker-1 0.00%
