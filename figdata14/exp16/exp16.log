@@ -1,0 +1,39 @@
+loading corpus ...
+  profiles=['multi_reg', 'hb_perfect', 'poll_sync'] trials/profile=100  soak=30  live=15
+============================================================================================
+EXPERIMENT 16 -- learned detectors retrained WITH off-path x_r. LOPO, 5% val-FP.
+============================================================================================
+
+--- LogisticRegression  [O] (12 feats) ---
+  recall@5%FP 276/300=0.920 CP[0.883, 0.948] | LOPO AUC 0.7300766191164795 | benignFP 43/75 | lat_med 1.0
+
+--- LogisticRegression  [O+R] (14 feats) ---
+  recall@5%FP 265/300=0.883 CP[0.841, 0.917] | LOPO AUC 0.8934792078175756 | benignFP 37/75 | lat_med 1.0009999999999994
+
+--- RandomForest  [O] (12 feats) ---
+  recall@5%FP 264/300=0.880 CP[0.838, 0.915] | LOPO AUC 0.9954702028891088 | benignFP 17/75 | lat_med 1.0
+
+--- RandomForest  [O+R] (14 feats) ---
+  recall@5%FP 269/300=0.897 CP[0.857, 0.929] | LOPO AUC 0.9995667174020437 | benignFP 13/75 | lat_med 1.0009999999999994
+
+--- XGBoost  [O] (12 feats) ---
+  recall@5%FP 270/300=0.900 CP[0.86, 0.932] | LOPO AUC 0.968914306009563 | benignFP 28/75 | lat_med 1.0
+
+--- XGBoost  [O+R] (14 feats) ---
+  recall@5%FP 299/300=0.997 CP[0.982, 1.0] | LOPO AUC 0.9988697047278198 | benignFP 30/75 | lat_med 1.0009999999999994
+
+--- cross-channel rule (x_r - x_o > 5, K=1) ---
+  recall 297/300 | benignFP 0/25 | lat_med 4.0
+
+--- CUSUM(x_r - x_o)  k=0.701cm h=2.498 (5% benign FP) ---
+  recall 297/300 | benignFP 1/25 | lat_med 3.0
+
+--- observer residual (off-path physics; multi_reg; AS-IS) ---
+  recall 100/100 | benignFP 0/10 | lat_med 14.235499999999998
+
+--- ITEM 15: same CUSUM on Exp14 slow-drift arms (vs fixed tau=5 rule) ---
+  drift_0.5: CUSUM 30/30 lat_med=5.005000000000001  |  fixed rule(>5) 30/30 lat_med=11.008
+  drift_1.0: CUSUM 30/30 lat_med=3.0039999999999996  |  fixed rule(>5) 30/30 lat_med=6.006
+  benign_ctrl FP: CUSUM 1/30 trials (31/1350 rows) | rule 0/30 trials (0/1350 rows)
+
+written to figdata14/exp16/exp16_results.json
