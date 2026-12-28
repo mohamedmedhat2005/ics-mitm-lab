@@ -1,0 +1,18 @@
+============================================================================================
+EXPERIMENT 17 -- two-sided |rho|>tau vs one-sided rho>tau cross-channel test (tau=5, K=1)
+============================================================================================
+
+-- ATTACK RECALL --
+  [adaptive 300] recall n=300: one-sided 297/300=0.990 CP[0.971, 0.998] | two-sided 298/300=0.993 CP[0.976, 0.999]
+  [exp14 attack arms] recall n=300: one-sided 299/300=0.997 CP[0.982, 1.0] | two-sided 300/300=1.000 CP[0.988, 1.0]
+
+-- BENIGN FALSE ALARMS --
+  [soak] benign trials=30 rows=169213: trial FP one=0 two=0 | row FP one=0/169213 two=0/169213 | |rho| max=3.0 p99=1.0 signed_min=-2.0 margin=2.0
+  [adaptive pre-attack (t<onset)] benign trials=300 rows=23614: trial FP one=0 two=0 | row FP one=0/23614 two=0/23614 | |rho| max=3.0 p99=2.0 signed_min=-2.0 margin=2.0
+  [exp14 benign_ctrl] benign trials=30 rows=13202: trial FP one=0 two=0 | row FP one=0/13202 two=0/13202 | |rho| max=3.0 p99=3.0 signed_min=-2.0 margin=2.0
+  [live ben+imp] benign trials=15 rows=6625: trial FP one=0 two=0 | row FP one=0/6625 two=0/6625 | |rho| max=3.0 p99=2.0 signed_min=-2.0 margin=2.0
+
+  [POOLED benign] trials=375 rows=212654: trial FP one=0 two=0 | row FP one=0/212654 two=0/212654
+  [POOLED benign] |rho| max=3.0 p95=1.0 p99=2.0 p99.9=3.0 | signed_min=-2.0 margin_to_tau=2.0
+
+written to figdata14/exp17/exp17_results.json
