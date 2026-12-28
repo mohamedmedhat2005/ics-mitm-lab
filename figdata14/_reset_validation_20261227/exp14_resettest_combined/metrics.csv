@@ -1,0 +1,5 @@
+trial,setpoint,mode,fault,fault_param,peak_cm,overflow95,overflow100,overflow120,cc_alarm,cc_latency_s,stuck_alarm,stuck_latency_s,latch_forced,latch_time_s,trip_source,attacker_learned,init_level
+1,67,combined,bias,-5,81,0,0,0,1,7.003976345062256,1,11.005101442337036,1,7.003976345062256,cc,1,65
+2,60,combined,bias,-5,75,0,0,0,1,7.004459857940674,1,11.005464553833008,1,7.004459857940674,cc,1,57
+3,69,combined,bias,-5,81,0,0,0,1,6.002591848373413,1,13.004658460617065,1,6.002591848373413,cc,1,68
+4,73,combined,bias,-5,79,0,0,0,1,5.0034027099609375,1,9.004681825637817,1,5.0034027099609375,cc,1,51

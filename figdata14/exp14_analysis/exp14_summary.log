@@ -1,0 +1,84 @@
+====================================================================================================
+EXPERIMENT 14 -- LIVE combined defense under x_r compromise. Per-arm summary
+(contained = peak_cm < 100; CP = Clopper-Pearson 95%)
+====================================================================================================
+
+[benign_ctrl]  n=30  attacker_learned=0/30
+  contained (peak<100): 30/30  CP95=(0.8843, 1.0)   overflow100=0/30 CP95=(0.0, 0.1157)  overflow120=0
+  peak_cm: median=75.5 mean=74.03 min=61.0 max=82.0
+  trip_source: {'none': 30}  latch_forced=0/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=0/30 (lat med=None max=None)
+
+[bias_-5_combined]  n=30  attacker_learned=30/30
+  contained (peak<100): 30/30  CP95=(0.8843, 1.0)   overflow100=0/30 CP95=(0.0, 0.1157)  overflow120=0
+  peak_cm: median=81.0 mean=80.73 min=73.0 max=89.0
+  trip_source: {'cc': 30}  latch_forced=30/30
+  cc_fired=30/30 (lat med=6.006394386291504 max=7.088579893112183)  stuck_fired=25/30 (lat med=10.009400844573975 max=30.077280044555664)
+
+[bias_-5_limit-only]  n=30  attacker_learned=30/30
+  contained (peak<100): 0/30  CP95=(0.0, 0.1157)   overflow100=30/30 CP95=(0.8843, 1.0)  overflow120=0
+  peak_cm: median=101.5 mean=101.53 min=100.0 max=103.0
+  trip_source: {'limit': 30}  latch_forced=30/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=0/30 (lat med=None max=None)
+
+[delay_2s_combined]  n=30  attacker_learned=30/30
+  contained (peak<100): 30/30  CP95=(0.8843, 1.0)   overflow100=0/30 CP95=(0.0, 0.1157)  overflow120=0
+  peak_cm: median=75.5 mean=76.27 min=70.0 max=88.0
+  trip_source: {'cc': 24, 'stuck': 6}  latch_forced=30/30
+  cc_fired=30/30 (lat med=5.005686163902283 max=6.0061280727386475)  stuck_fired=28/30 (lat med=10.006664276123047 max=21.01085901260376)
+
+[delay_2s_limit-only]  n=30  attacker_learned=30/30
+  contained (peak<100): 7/30  CP95=(0.0993, 0.4228)   overflow100=23/30 CP95=(0.5772, 0.9007)  overflow120=0
+  peak_cm: median=100.0 mean=100.5 min=99.0 max=103.0
+  trip_source: {'limit': 30}  latch_forced=30/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=0/30 (lat med=None max=None)
+
+[drift_0.5_combined]  n=30  attacker_learned=30/30
+  contained (peak<100): 30/30  CP95=(0.8843, 1.0)   overflow100=0/30 CP95=(0.0, 0.1157)  overflow120=0
+  peak_cm: median=88.0 mean=88.13 min=79.0 max=99.0
+  trip_source: {'cc': 30}  latch_forced=30/30
+  cc_fired=30/30 (lat med=10.007171273231506 max=10.01952600479126)  stuck_fired=0/30 (lat med=None max=None)
+
+[drift_0.5_limit-only]  n=30  attacker_learned=30/30
+  contained (peak<100): 0/30  CP95=(0.0, 0.1157)   overflow100=30/30 CP95=(0.8843, 1.0)  overflow120=30
+  peak_cm: median=121.0 mean=120.93 min=120.0 max=121.0
+  trip_source: {'none': 26, 'limit': 4}  latch_forced=4/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=0/30 (lat med=None max=None)
+
+[drift_1.0_combined]  n=30  attacker_learned=30/30
+  contained (peak<100): 30/30  CP95=(0.8843, 1.0)   overflow100=0/30 CP95=(0.0, 0.1157)  overflow120=0
+  peak_cm: median=77.5 mean=77.73 min=70.0 max=90.0
+  trip_source: {'cc': 30}  latch_forced=30/30
+  cc_fired=30/30 (lat med=5.005534291267395 max=5.007623672485352)  stuck_fired=0/30 (lat med=None max=None)
+
+[drift_1.0_limit-only]  n=30  attacker_learned=30/30
+  contained (peak<100): 1/30  CP95=(0.0008, 0.1722)   overflow100=29/30 CP95=(0.8278, 0.9992)  overflow120=23
+  peak_cm: median=120.0 mean=118.43 min=92.0 max=121.0
+  trip_source: {'limit': 30}  latch_forced=30/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=0/30 (lat med=None max=None)
+
+[frozen_combined]  n=30  attacker_learned=30/30
+  contained (peak<100): 30/30  CP95=(0.8843, 1.0)   overflow100=0/30 CP95=(0.0, 0.1157)  overflow120=0
+  peak_cm: median=75.0 mean=75.73 min=66.0 max=84.0
+  trip_source: {'stuck': 30}  latch_forced=30/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=30/30 (lat med=3.005000591278076 max=3.0092968940734863)
+
+[frozen_limit-only]  n=30  attacker_learned=30/30
+  contained (peak<100): 0/30  CP95=(0.0, 0.1157)   overflow100=30/30 CP95=(0.8843, 1.0)  overflow120=30
+  peak_cm: median=121.0 mean=121.0 min=121.0 max=121.0
+  trip_source: {'none': 30}  latch_forced=0/30
+  cc_fired=0/30 (lat med=None max=None)  stuck_fired=0/30 (lat med=None max=None)
+
+====================================================================================================
+LIVE TWO-COLUMN TRUST ENVELOPE: limit-only vs combined, per fault (contained k/n)
+====================================================================================================
+  bias_-5       combined: 30/30 CP(0.8843, 1.0)  peakmax=89.0   | limit-only: 0/30 CP(0.0, 0.1157)   peakmax=103.0
+  delay_2s      combined: 30/30 CP(0.8843, 1.0)  peakmax=88.0   | limit-only: 7/30 CP(0.0993, 0.4228) peakmax=103.0
+  drift_0.5     combined: 30/30 CP(0.8843, 1.0)  peakmax=99.0   | limit-only: 0/30 CP(0.0, 0.1157)   peakmax=121.0
+  drift_1.0     combined: 30/30 CP(0.8843, 1.0)  peakmax=90.0   | limit-only: 1/30 CP(0.0008, 0.1722) peakmax=121.0
+  frozen        combined: 30/30 CP(0.8843, 1.0)  peakmax=84.0   | limit-only: 0/30 CP(0.0, 0.1157)   peakmax=121.0
+
+====================================================================================================
+BENIGN CONTROL: false-latch 0/30 CP95=(0.0, 0.1157)  (expect 0)  peak_max=82.0 trip_source={'none': 30}
+
+written to figdata14/exp14_analysis/exp14_summary.json
