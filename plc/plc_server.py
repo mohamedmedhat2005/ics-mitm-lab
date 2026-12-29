@@ -51,7 +51,7 @@ async def simulate():
         if pump == 1: true_level += PUMP_RATE_CM
         if valve == 1: true_level -= DRAIN_RATE_CM
         true_level = max(0, min(true_level, TANK_MAX_CM + 20))
-        store.setValues(3, REG_SENSOR_B, [max(0, true_level + random.choice([-1,0,0,1]))])
+        store.setValues(3, REG_SENSOR_B, [max(0, true_level + random.choice([-(_n:=int(os.environ.get("PLC_NOISE_CM") or 1)),0,0,_n]))])
         store.setValues(3, REG_TANK_LEVEL, [max(0, true_level - bias)])
         await asyncio.sleep(TICK_SECONDS)
 async def main():

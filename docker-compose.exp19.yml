@@ -1,0 +1,13 @@
+# Phase 2.9 Experiment 19 OVERRIDE (ADDITIVE -- does NOT modify docker-compose.yml).
+# Runs the plc service from the plc:exp19 image (env-guarded physics shim) and passes the three
+# sweep env vars through to it. Every default is nominal: with these vars unset/empty the shim
+# reproduces the stock physics (noise +/-1 cm via random.choice([-1,0,0,1]); pump 2 / drain 1 cm/s).
+# Use only via:  docker compose -f docker-compose.yml -f docker-compose.exp19.yml <cmd>
+# The stock ics-mitm-lab-plc image and prior-experiment images are untouched.
+services:
+  plc:
+    image: plc:exp19
+    environment:
+      - PLC_NOISE_CM=${PLC_NOISE_CM:-}
+      - PUMP_RATE_CM=${PUMP_RATE_CM:-}
+      - DRAIN_RATE_CM=${DRAIN_RATE_CM:-}

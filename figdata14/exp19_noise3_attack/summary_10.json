@@ -1,0 +1,22 @@
+{
+  "tag": "10",
+  "mode": "combined",
+  "latch": "on",
+  "fault": "none",
+  "fault_param": 0.0,
+  "tau": 5.0,
+  "kdeb": 1,
+  "nstuck": 3,
+  "learn": 8.0,
+  "duration": 45.0,
+  "onset_val": 69,
+  "cc_first_alarm_rel": 10.00438642501831,
+  "cc_latency_s": 2.0043864250183105,
+  "stuck_first_alarm_rel": 16.00629448890686,
+  "stuck_latency_s": 8.00629448890686,
+  "latched": 1,
+  "latch_rel": 10.00438642501831,
+  "latch_latency_s": 2.0043864250183105,
+  "trip_source": "cc",
+  "ticks": 45
+}

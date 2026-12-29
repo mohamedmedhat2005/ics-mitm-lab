@@ -1,0 +1,1203 @@
+=== exp19 campaign START Mon Dec 28 09:12:12 PM EET 2026 (N=30 DUR=45) ===
+
+=== ARM noise2_attack  atk=multi_reg noise=2 pump=2 drain=1 delay=none  START 21:12:12 ===
+[21:12:12] exp19 arm 'noise2_attack': noise=2 pump=2 drain=1 delay=none attack=multi_reg
+[21:12:12] recreating plc+ids from plc:exp19 (env applied)
+[21:12:36]   netem: none (nominal)
+[21:12:42]   level-reset: target=50 achieved=50 sp=75 prev_end=57
+[21:12:45] TRIAL 1/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=75 dur=45s
+1,75,combined,none,0,77,0,0,0,1,2.009249448776245,1,7.0117387771606445,1,2.009249448776245,cc,1,54,2,2,none,22
+[21:14:07]   level-reset: target=61 achieved=64 sp=63 prev_end=28
+[21:14:09] TRIAL 2/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+2,63,combined,none,0,70,0,0,0,1,3.0054373741149902,1,9.00832748413086,1,3.0054373741149902,cc,1,64,2,2,none,27
+[21:15:29]   level-reset: target=52 achieved=52 sp=72 prev_end=20
+[21:15:31] TRIAL 3/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+3,72,combined,none,0,78,0,0,0,1,2.004631996154785,1,5.0058512687683105,1,2.004631996154785,cc,1,54,2,2,none,28
+[21:17:02]   level-reset: target=50 achieved=50 sp=78 prev_end=76
+[21:17:04] TRIAL 4/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=78 dur=45s
+4,78,combined,none,0,75,0,0,0,1,2.0085480213165283,1,19.033268928527832,1,2.0085480213165283,cc,1,52,2,2,none,28
+[21:18:20]   level-reset: target=63 achieved=63 sp=63 prev_end=74
+[21:18:22] TRIAL 5/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+5,63,combined,none,0,71,0,0,0,1,3.0045831203460693,1,12.007190942764282,1,3.0045831203460693,cc,1,63,2,2,none,27
+[21:19:47]   level-reset: target=50 achieved=50 sp=62 prev_end=70
+[21:19:49] TRIAL 6/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=62 dur=45s
+6,62,combined,none,0,71,0,0,0,1,4.004512071609497,1,9.005920648574829,1,4.004512071609497,cc,1,56,2,2,none,24
+[21:21:12]   level-reset: target=58 achieved=57 sp=77 prev_end=75
+[21:21:14] TRIAL 7/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+7,77,combined,none,0,79,0,0,0,0,NA,1,3.0050933361053467,1,3.0050933361053467,stuck,1,61,2,2,none,33
+[21:22:39]   level-reset: target=65 achieved=66 sp=80 prev_end=26
+[21:22:41] TRIAL 8/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=80 dur=45s
+8,80,combined,none,0,86,0,0,0,1,3.0047500133514404,1,6.005780220031738,1,3.0047500133514404,cc,1,68,2,2,none,27
+[21:23:52]   level-reset: target=48 achieved=48 sp=77 prev_end=36
+[21:23:54] TRIAL 9/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+9,77,combined,none,0,74,0,0,0,1,3.0049893856048584,1,13.010068416595459,1,3.0049893856048584,cc,1,50,2,2,none,27
+[21:25:17]   level-reset: target=57 achieved=57 sp=64 prev_end=75
+[21:25:19] TRIAL 10/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+10,64,combined,none,0,72,0,0,0,1,3.0050995349884033,0,NA,1,3.0050995349884033,cc,1,61,2,2,none,27
+[21:26:35]   level-reset: target=61 achieved=61 sp=69 prev_end=74
+[21:26:37] TRIAL 11/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+11,69,combined,none,0,79,0,0,0,1,4.005312204360962,1,13.009380340576172,1,4.005312204360962,cc,1,63,2,2,none,23
+[21:28:04]   level-reset: target=57 achieved=57 sp=64 prev_end=79
+[21:28:06] TRIAL 12/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+12,64,combined,none,0,71,0,0,0,1,3.0053441524505615,1,24.013501167297363,1,3.0053441524505615,cc,1,63,2,2,none,26
+[21:29:22]   level-reset: target=61 achieved=61 sp=65 prev_end=72
+[21:29:24] TRIAL 13/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=65 dur=45s
+13,65,combined,none,0,73,0,0,0,1,4.004977703094482,1,10.007931232452393,1,4.004977703094482,cc,1,67,2,2,none,23
+[21:30:46]   level-reset: target=60 achieved=60 sp=79 prev_end=24
+[21:30:48] TRIAL 14/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=79 dur=45s
+14,79,combined,none,0,86,0,0,0,1,3.0042035579681396,1,9.006437063217163,1,3.0042035579681396,cc,1,64,2,2,none,25
+[21:32:03]   level-reset: target=54 achieved=55 sp=70 prev_end=33
+[21:32:06] TRIAL 15/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+15,70,combined,none,0,77,0,0,0,1,2.0075361728668213,1,9.01089334487915,1,2.0075361728668213,cc,1,59,2,2,none,30
+[21:33:42]   level-reset: target=46 achieved=45 sp=65 prev_end=76
+[21:33:44] TRIAL 16/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=65 dur=45s
+16,65,combined,none,0,67,0,0,0,0,NA,1,3.0059099197387695,1,3.0059099197387695,stuck,1,49,2,2,none,32
+[21:34:56]   level-reset: target=61 achieved=61 sp=65 prev_end=69
+[21:34:59] TRIAL 17/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=65 dur=45s
+17,65,combined,none,0,71,0,0,0,1,3.0049612522125244,1,6.005656003952026,1,3.0049612522125244,cc,1,63,2,2,none,25
+[21:36:12]   level-reset: target=64 achieved=64 sp=63 prev_end=72
+[21:36:14] TRIAL 18/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+18,63,combined,none,0,70,0,0,0,1,3.0048892498016357,0,NA,1,3.0048892498016357,cc,1,64,2,2,none,27
+[21:37:38]   level-reset: target=52 achieved=52 sp=60 prev_end=71
+[21:37:40] TRIAL 19/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+19,60,combined,none,0,70,0,0,0,1,4.00576639175415,1,12.009607791900635,1,4.00576639175415,cc,1,56,2,2,none,24
+[21:39:13]   level-reset: target=45 achieved=45 sp=77 prev_end=73
+[21:39:15] TRIAL 20/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+20,77,combined,none,0,71,0,0,0,1,2.0025503635406494,0,NA,1,2.0025503635406494,cc,1,51,2,2,none,28
+[21:40:30]   level-reset: target=61 achieved=61 sp=75 prev_end=71
+[21:40:32] TRIAL 21/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=75 dur=45s
+21,75,combined,none,0,83,0,0,0,1,4.004529237747192,1,14.009708642959595,1,4.004529237747192,cc,1,65,2,2,none,24
+[21:42:08]   level-reset: target=54 achieved=54 sp=62 prev_end=87
+[21:42:10] TRIAL 22/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=62 dur=45s
+22,62,combined,none,0,72,0,0,0,1,4.0045201778411865,1,16.00867748260498,1,4.0045201778411865,cc,1,58,2,2,none,24
+[21:43:32]   level-reset: target=56 achieved=57 sp=63 prev_end=23
+[21:43:34] TRIAL 23/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+23,63,combined,none,0,73,0,0,0,1,4.003148078918457,1,10.00534200668335,1,4.003148078918457,cc,1,59,2,2,none,24
+[21:44:53]   level-reset: target=49 achieved=50 sp=75 prev_end=22
+[21:44:56] TRIAL 24/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=75 dur=45s
+24,75,combined,none,0,76,0,0,0,1,1.0044572353363037,1,4.006040811538696,1,1.0044572353363037,cc,1,54,2,2,none,31
+[21:46:08]   level-reset: target=65 achieved=65 sp=64 prev_end=73
+[21:46:11] TRIAL 25/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+25,64,combined,none,0,73,0,0,0,1,4.0065248012542725,1,7.008200645446777,1,4.0065248012542725,cc,1,65,2,2,none,23
+[21:47:38]   level-reset: target=52 achieved=52 sp=80 prev_end=75
+[21:47:41] TRIAL 26/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=80 dur=45s
+26,80,combined,none,0,78,0,0,0,1,2.0045535564422607,1,5.006689548492432,1,2.0045535564422607,cc,1,58,2,2,none,28
+[21:49:01]   level-reset: target=64 achieved=63 sp=73 prev_end=80
+[21:49:03] TRIAL 27/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=73 dur=45s
+27,73,combined,none,0,81,0,0,0,1,4.006170749664307,1,8.008010625839233,1,4.006170749664307,cc,1,69,2,2,none,23
+[21:50:15]   level-reset: target=45 achieved=48 sp=68 prev_end=32
+[21:50:17] TRIAL 28/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=68 dur=45s
+28,68,combined,none,0,74,0,0,0,1,2.0056309700012207,1,8.008434057235718,1,2.0056309700012207,cc,1,50,2,2,none,29
+[21:51:33]   level-reset: target=64 achieved=64 sp=72 prev_end=77
+[21:51:35] TRIAL 29/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+29,72,combined,none,0,78,0,0,0,1,2.0066590309143066,1,8.00858998298645,1,2.0066590309143066,cc,1,66,2,2,none,28
+[21:53:04]   level-reset: target=52 achieved=52 sp=73 prev_end=76
+[21:53:06] TRIAL 30/30 arm=noise2_attack noise=2 pump=2 drain=1 delay=none attack=multi_reg sp=73 dur=45s
+30,73,combined,none,0,79,0,0,0,1,2.004747152328491,1,6.00636625289917,1,2.004747152328491,cc,1,56,2,2,none,27
+[21:54:11] === exp19 arm 'noise2_attack' done: 30 trials -> figdata14/exp19_noise2_attack ===
+  n=30 mean_peak=75.2 overflow100=0/30 latch_forced=30/30 cc_alarm=28/30
+[21:54:22] cleanup done (netem cleared)
+=== ARM noise2_attack DONE rc=0 21:54:22 ===
+
+=== ARM noise2_benign  atk=none noise=2 pump=2 drain=1 delay=none  START 21:54:22 ===
+[21:54:22] exp19 arm 'noise2_benign': noise=2 pump=2 drain=1 delay=none attack=none
+[21:54:22] recreating plc+ids from plc:exp19 (env applied)
+[21:54:46]   netem: none (nominal)
+[21:54:48]   level-reset: target=60 achieved=60 sp=70 prev_end=58
+[21:54:50] TRIAL 1/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=70 dur=45s
+1,70,combined,none,0,72,0,0,0,0,NA,0,NA,0,NA,none,0,64,2,2,none,2
+[21:56:00]   level-reset: target=49 achieved=49 sp=63 prev_end=69
+[21:56:02] TRIAL 2/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=63 dur=45s
+2,63,combined,none,0,65,0,0,0,0,NA,0,NA,0,NA,none,0,51,2,2,none,2
+[21:56:52]   level-reset: target=64 achieved=64 sp=77 prev_end=64
+[21:56:54] TRIAL 3/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=77 dur=45s
+3,77,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,64,2,2,none,2
+[21:58:11]   level-reset: target=50 achieved=50 sp=68 prev_end=77
+[21:58:14] TRIAL 4/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=68 dur=45s
+4,68,combined,none,0,70,0,0,0,0,NA,0,NA,0,NA,none,0,54,2,2,none,4
+[21:59:20]   level-reset: target=50 achieved=50 sp=68 prev_end=69
+[21:59:22] TRIAL 5/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=68 dur=45s
+5,68,combined,none,0,70,0,0,0,0,NA,0,NA,0,NA,none,0,52,2,2,none,4
+[22:00:27]   level-reset: target=52 achieved=52 sp=64 prev_end=67
+[22:00:30] TRIAL 6/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=64 dur=45s
+6,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,54,2,2,none,4
+[22:01:21]   level-reset: target=62 achieved=61 sp=65 prev_end=63
+[22:01:24] TRIAL 7/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=65 dur=45s
+7,65,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,63,2,2,none,2
+[22:02:25]   level-reset: target=52 achieved=52 sp=76 prev_end=64
+[22:02:27] TRIAL 8/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=76 dur=45s
+8,76,combined,none,0,78,0,0,0,0,NA,0,NA,0,NA,none,0,56,2,2,none,4
+[22:03:28]   level-reset: target=64 achieved=64 sp=79 prev_end=75
+[22:03:31] TRIAL 9/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=79 dur=45s
+9,79,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,68,2,2,none,4
+[22:04:52]   level-reset: target=49 achieved=48 sp=64 prev_end=79
+[22:04:54] TRIAL 10/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=64 dur=45s
+10,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,52,2,2,none,2
+[22:06:02]   level-reset: target=45 achieved=45 sp=70 prev_end=63
+[22:06:04] TRIAL 11/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=70 dur=45s
+11,70,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,51,2,2,none,4
+[22:07:16]   level-reset: target=48 achieved=48 sp=74 prev_end=70
+[22:07:18] TRIAL 12/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=74 dur=45s
+12,74,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,50,2,2,none,4
+[22:08:18]   level-reset: target=64 achieved=63 sp=67 prev_end=73
+[22:08:20] TRIAL 13/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=67 dur=45s
+13,67,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,65,2,2,none,2
+[22:09:13]   level-reset: target=63 achieved=63 sp=66 prev_end=66
+[22:09:15] TRIAL 14/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=66 dur=45s
+14,66,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,67,2,2,none,2
+[22:10:07]   level-reset: target=65 achieved=64 sp=73 prev_end=68
+[22:10:09] TRIAL 15/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=73 dur=45s
+15,73,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,66,2,2,none,4
+[22:11:13]   level-reset: target=59 achieved=59 sp=63 prev_end=75
+[22:11:16] TRIAL 16/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=63 dur=45s
+16,63,combined,none,0,65,0,0,0,0,NA,0,NA,0,NA,none,0,65,2,2,none,2
+[22:12:06]   level-reset: target=63 achieved=64 sp=78 prev_end=62
+[22:12:08] TRIAL 17/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=78 dur=45s
+17,78,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,68,2,2,none,4
+[22:13:23]   level-reset: target=52 achieved=52 sp=80 prev_end=79
+[22:13:26] TRIAL 18/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=80 dur=45s
+18,80,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,54,2,2,none,4
+[22:14:48]   level-reset: target=47 achieved=46 sp=73 prev_end=81
+[22:14:51] TRIAL 19/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=73 dur=45s
+19,73,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,50,2,2,none,4
+[22:16:08]   level-reset: target=46 achieved=46 sp=80 prev_end=74
+[22:16:10] TRIAL 20/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=80 dur=45s
+20,80,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,50,2,2,none,4
+[22:17:19]   level-reset: target=60 achieved=60 sp=62 prev_end=79
+[22:17:21] TRIAL 21/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=62 dur=45s
+21,62,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,62,2,2,none,2
+[22:18:22]   level-reset: target=50 achieved=50 sp=64 prev_end=61
+[22:18:24] TRIAL 22/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=64 dur=45s
+22,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,52,2,2,none,2
+[22:19:15]   level-reset: target=64 achieved=67 sp=70 prev_end=63
+[22:19:17] TRIAL 23/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=70 dur=45s
+23,70,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,71,2,2,none,2
+[22:20:29]   level-reset: target=51 achieved=51 sp=77 prev_end=73
+[22:20:31] TRIAL 24/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=77 dur=45s
+24,77,combined,none,0,79,0,0,0,0,NA,0,NA,0,NA,none,0,55,2,2,none,4
+[22:21:52]   level-reset: target=46 achieved=45 sp=76 prev_end=76
+[22:21:54] TRIAL 25/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=76 dur=45s
+25,76,combined,none,0,79,0,0,0,0,NA,0,NA,0,NA,none,0,49,2,2,none,4
+[22:23:12]   level-reset: target=52 achieved=51 sp=78 prev_end=81
+[22:23:15] TRIAL 26/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=78 dur=45s
+26,78,combined,none,0,81,0,0,0,0,NA,0,NA,0,NA,none,0,55,2,2,none,2
+[22:24:35]   level-reset: target=49 achieved=47 sp=62 prev_end=78
+[22:24:37] TRIAL 27/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=62 dur=45s
+27,62,combined,none,0,65,0,0,0,0,NA,0,NA,0,NA,none,0,53,2,2,none,4
+[22:25:45]   level-reset: target=48 achieved=47 sp=64 prev_end=67
+[22:25:48] TRIAL 28/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=64 dur=45s
+28,64,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,53,2,2,none,4
+[22:26:50]   level-reset: target=51 achieved=51 sp=60 prev_end=64
+[22:26:53] TRIAL 29/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=60 dur=45s
+29,60,combined,none,0,63,0,0,0,0,NA,0,NA,0,NA,none,0,55,2,2,none,4
+[22:27:51]   level-reset: target=55 achieved=54 sp=76 prev_end=63
+[22:27:54] TRIAL 30/30 arm=noise2_benign noise=2 pump=2 drain=1 delay=none attack=none sp=76 dur=45s
+30,76,combined,none,0,78,0,0,0,0,NA,0,NA,0,NA,none,0,58,2,2,none,4
+[22:28:43] === exp19 arm 'noise2_benign' done: 30 trials -> figdata14/exp19_noise2_benign ===
+  n=30 mean_peak=72.6 overflow100=0/30 latch_forced=0/30 cc_alarm=0/30
+[22:28:54] cleanup done (netem cleared)
+=== ARM noise2_benign DONE rc=0 22:28:54 ===
+
+=== ARM noise3_attack  atk=multi_reg noise=3 pump=2 drain=1 delay=none  START 22:28:54 ===
+[22:28:54] exp19 arm 'noise3_attack': noise=3 pump=2 drain=1 delay=none attack=multi_reg
+[22:28:54] recreating plc+ids from plc:exp19 (env applied)
+[22:29:18]   netem: none (nominal)
+[22:29:27]   level-reset: target=47 achieved=47 sp=69 prev_end=55
+[22:29:29] TRIAL 1/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+1,69,combined,none,0,73,0,0,0,1,3.0053482055664062,0,NA,1,3.0053482055664062,cc,1,51,3,2,none,27
+[22:30:57]   level-reset: target=65 achieved=66 sp=63 prev_end=20
+[22:30:59] TRIAL 2/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+2,63,combined,none,0,74,0,0,0,1,4.004979372024536,1,8.006621837615967,1,4.004979372024536,cc,1,69,3,2,none,24
+[22:32:16]   level-reset: target=48 achieved=52 sp=73 prev_end=25
+[22:32:19] TRIAL 3/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=73 dur=45s
+3,73,combined,none,0,77,0,0,0,1,3.0082969665527344,1,13.015269756317139,1,3.0082969665527344,cc,1,53,3,2,none,26
+[22:33:50]   level-reset: target=51 achieved=51 sp=65 prev_end=81
+[22:33:53] TRIAL 4/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=65 dur=45s
+4,65,combined,none,0,72,0,0,0,1,2.0055038928985596,0,NA,1,2.0055038928985596,cc,1,53,3,2,none,30
+[22:35:05]   level-reset: target=61 achieved=61 sp=69 prev_end=69
+[22:35:08] TRIAL 5/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+5,69,combined,none,0,78,0,0,0,1,3.0066514015197754,1,8.008832693099976,1,3.0066514015197754,cc,1,63,3,2,none,26
+[22:36:28]   level-reset: target=60 achieved=60 sp=71 prev_end=76
+[22:36:31] TRIAL 6/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=71 dur=45s
+6,71,combined,none,0,81,0,0,0,1,4.004561185836792,1,7.005826711654663,1,4.004561185836792,cc,1,64,3,2,none,24
+[22:37:57]   level-reset: target=61 achieved=61 sp=60 prev_end=82
+[22:37:59] TRIAL 7/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+7,60,combined,none,0,70,0,0,0,1,4.00614333152771,1,10.00885534286499,1,4.00614333152771,cc,1,61,3,2,none,23
+[22:39:23]   level-reset: target=56 achieved=58 sp=72 prev_end=20
+[22:39:25] TRIAL 8/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+8,72,combined,none,0,80,0,0,0,1,3.005831241607666,1,8.0082368850708,1,3.005831241607666,cc,1,64,3,2,none,24
+[22:40:50]   level-reset: target=61 achieved=61 sp=67 prev_end=81
+[22:40:52] TRIAL 9/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=67 dur=45s
+9,67,combined,none,0,74,0,0,0,1,3.0056867599487305,1,8.007741212844849,1,3.0056867599487305,cc,1,65,3,2,none,27
+[22:42:20]   level-reset: target=51 achieved=51 sp=68 prev_end=74
+[22:42:22] TRIAL 10/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=68 dur=45s
+10,68,combined,none,0,76,0,0,0,1,2.0043864250183105,1,8.00629448890686,1,2.0043864250183105,cc,1,58,3,2,none,30
+[22:43:49]   level-reset: target=64 achieved=66 sp=64 prev_end=19
+[22:43:52] TRIAL 11/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+11,64,combined,none,0,71,0,0,0,1,3.006890296936035,1,6.008212089538574,1,3.006890296936035,cc,1,65,3,2,none,27
+[22:45:23]   level-reset: target=45 achieved=45 sp=62 prev_end=72
+[22:45:26] TRIAL 12/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=62 dur=45s
+12,62,combined,none,0,70,0,0,0,1,2.003999710083008,1,23.013489246368408,1,2.003999710083008,cc,1,47,3,2,none,30
+[22:46:52]   level-reset: target=58 achieved=60 sp=71 prev_end=13
+[22:46:55] TRIAL 13/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=71 dur=45s
+13,71,combined,none,0,82,0,0,0,1,4.005703687667847,1,10.008631229400635,1,4.005703687667847,cc,1,61,3,2,none,24
+[22:48:28]   level-reset: target=53 achieved=53 sp=70 prev_end=81
+[22:48:30] TRIAL 14/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+14,70,combined,none,0,78,0,0,0,1,3.0073182582855225,1,9.011619567871094,1,3.0073182582855225,cc,1,60,3,2,none,27
+[22:50:05]   level-reset: target=49 achieved=48 sp=63 prev_end=81
+[22:50:07] TRIAL 15/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+15,63,combined,none,0,72,0,0,0,1,4.006095886230469,1,8.007413864135742,1,4.006095886230469,cc,1,50,3,2,none,24
+[22:51:38]   level-reset: target=48 achieved=48 sp=60 prev_end=74
+[22:51:40] TRIAL 16/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+16,60,combined,none,0,71,0,0,0,1,4.004974126815796,1,8.00720739364624,1,4.004974126815796,cc,1,53,3,2,none,23
+[22:53:04]   level-reset: target=51 achieved=51 sp=71 prev_end=73
+[22:53:06] TRIAL 17/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=71 dur=45s
+17,71,combined,none,0,81,0,0,0,1,4.005011081695557,1,9.006525039672852,1,4.005011081695557,cc,1,58,3,2,none,24
+[22:54:17]   level-reset: target=45 achieved=45 sp=69 prev_end=30
+[22:54:19] TRIAL 18/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+18,69,combined,none,0,70,0,0,0,1,3.003913164138794,1,7.005825757980347,1,3.003913164138794,cc,1,46,3,2,none,25
+[22:55:38]   level-reset: target=48 achieved=48 sp=60 prev_end=17
+[22:55:41] TRIAL 19/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+19,60,combined,none,0,69,0,0,0,1,3.0052330493927,1,7.006868600845337,1,3.0052330493927,cc,1,47,3,2,none,27
+[22:56:51]   level-reset: target=65 achieved=65 sp=64 prev_end=71
+[22:56:54] TRIAL 20/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+20,64,combined,none,0,74,0,0,0,1,3.005140542984009,1,35.01926565170288,1,3.005140542984009,cc,1,68,3,2,none,27
+[22:58:25]   level-reset: target=46 achieved=46 sp=60 prev_end=72
+[22:58:27] TRIAL 21/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+21,60,combined,none,0,67,0,0,0,1,3.00504732131958,1,6.006204605102539,1,3.00504732131958,cc,1,51,3,2,none,27
+[22:59:38]   level-reset: target=62 achieved=60 sp=66 prev_end=67
+[22:59:41] TRIAL 22/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=66 dur=45s
+22,66,combined,none,0,74,0,0,0,1,4.005541086196899,1,8.008080244064331,1,4.005541086196899,cc,1,64,3,2,none,23
+[23:01:04]   level-reset: target=63 achieved=64 sp=76 prev_end=25
+[23:01:06] TRIAL 23/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=76 dur=45s
+23,76,combined,none,0,84,0,0,0,1,3.0051872730255127,1,6.0060248374938965,1,3.0051872730255127,cc,1,68,3,2,none,27
+[23:02:23]   level-reset: target=57 achieved=57 sp=80 prev_end=30
+[23:02:25] TRIAL 24/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=80 dur=45s
+24,80,combined,none,0,85,0,0,0,1,3.0054712295532227,1,16.01138472557068,1,3.0054712295532227,cc,1,58,3,2,none,25
+[23:03:40]   level-reset: target=52 achieved=52 sp=72 prev_end=32
+[23:03:42] TRIAL 25/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+25,72,combined,none,0,75,0,0,0,0,NA,1,3.005138635635376,1,3.005138635635376,stuck,1,56,3,2,none,30
+[23:05:06]   level-reset: target=55 achieved=55 sp=68 prev_end=74
+[23:05:09] TRIAL 26/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=68 dur=45s
+26,68,combined,none,0,79,0,0,0,1,3.004561424255371,1,7.006832599639893,1,3.004561424255371,cc,1,62,3,2,none,27
+[23:06:46]   level-reset: target=45 achieved=45 sp=77 prev_end=78
+[23:06:49] TRIAL 27/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+27,77,combined,none,0,72,0,0,0,1,2.0057640075683594,1,5.007206916809082,1,2.0057640075683594,cc,1,47,3,2,none,30
+[23:08:18]   level-reset: target=48 achieved=48 sp=72 prev_end=75
+[23:08:20] TRIAL 28/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+28,72,combined,none,0,75,0,0,0,1,2.0040314197540283,1,5.005146265029907,1,2.0040314197540283,cc,1,50,3,2,none,30
+[23:09:46]   level-reset: target=51 achieved=51 sp=64 prev_end=75
+[23:09:48] TRIAL 29/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+29,64,combined,none,0,72,0,0,0,1,2.004760980606079,1,7.007694482803345,1,2.004760980606079,cc,1,55,3,2,none,30
+[23:11:00]   level-reset: target=62 achieved=62 sp=78 prev_end=69
+[23:11:02] TRIAL 30/30 arm=noise3_attack noise=3 pump=2 drain=1 delay=none attack=multi_reg sp=78 dur=45s
+30,78,combined,none,0,85,0,0,0,1,2.0065369606018066,1,5.011292934417725,1,2.0065369606018066,cc,1,64,3,2,none,30
+[23:12:06] === exp19 arm 'noise3_attack' done: 30 trials -> figdata14/exp19_noise3_attack ===
+  n=30 mean_peak=75.4 overflow100=0/30 latch_forced=30/30 cc_alarm=29/30
+[23:12:17] cleanup done (netem cleared)
+=== ARM noise3_attack DONE rc=0 23:12:17 ===
+
+=== ARM noise3_benign  atk=none noise=3 pump=2 drain=1 delay=none  START 23:12:17 ===
+[23:12:17] exp19 arm 'noise3_benign': noise=3 pump=2 drain=1 delay=none attack=none
+[23:12:17] recreating plc+ids from plc:exp19 (env applied)
+[23:12:41]   netem: none (nominal)
+[23:12:50]   level-reset: target=47 achieved=47 sp=68 prev_end=55
+[23:12:53] TRIAL 1/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=68 dur=45s
+1,68,combined,none,0,72,0,0,0,0,NA,0,NA,0,NA,none,0,49,3,2,none,3
+[23:13:52]   level-reset: target=58 achieved=58 sp=66 prev_end=68
+[23:13:54] TRIAL 2/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=66 dur=45s
+2,66,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,65,3,2,none,5
+[23:14:47]   level-reset: target=62 achieved=62 sp=72 prev_end=65
+[23:14:50] TRIAL 3/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=72 dur=45s
+3,72,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,69,3,2,none,5
+[23:16:06]   level-reset: target=45 achieved=45 sp=60 prev_end=71
+[23:16:08] TRIAL 4/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=60 dur=45s
+4,60,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,52,3,2,none,3
+[23:17:07]   level-reset: target=50 achieved=50 sp=80 prev_end=60
+[23:17:10] TRIAL 5/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=80 dur=45s
+5,80,combined,none,0,83,0,0,0,0,NA,0,NA,0,NA,none,0,54,3,2,none,5
+[23:18:19]   level-reset: target=60 achieved=60 sp=64 prev_end=82
+[23:18:21] TRIAL 6/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=64 dur=45s
+6,64,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,67,3,2,none,3
+[23:19:16]   level-reset: target=61 achieved=61 sp=76 prev_end=66
+[23:19:18] TRIAL 7/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=76 dur=45s
+7,76,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,65,3,2,none,5
+[23:20:20]   level-reset: target=64 achieved=64 sp=74 prev_end=76
+[23:20:22] TRIAL 8/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=74 dur=45s
+8,74,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,71,3,2,none,3
+[23:21:29]   level-reset: target=56 achieved=56 sp=79 prev_end=76
+[23:21:31] TRIAL 9/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=79 dur=45s
+9,79,combined,none,0,83,0,0,0,0,NA,0,NA,0,NA,none,0,60,3,2,none,5
+[23:22:47]   level-reset: target=53 achieved=53 sp=62 prev_end=79
+[23:22:49] TRIAL 10/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=62 dur=45s
+10,62,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,57,3,2,none,5
+[23:23:57]   level-reset: target=47 achieved=47 sp=78 prev_end=65
+[23:23:59] TRIAL 11/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=78 dur=45s
+11,78,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,51,3,2,none,5
+[23:25:25]   level-reset: target=46 achieved=45 sp=80 prev_end=81
+[23:25:27] TRIAL 12/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=80 dur=45s
+12,80,combined,none,0,84,0,0,0,0,NA,0,NA,0,NA,none,0,49,3,2,none,5
+[23:26:35]   level-reset: target=63 achieved=62 sp=76 prev_end=83
+[23:26:38] TRIAL 13/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=76 dur=45s
+13,76,combined,none,0,79,0,0,0,0,NA,0,NA,0,NA,none,0,66,3,2,none,3
+[23:27:53]   level-reset: target=50 achieved=50 sp=65 prev_end=78
+[23:27:55] TRIAL 14/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=65 dur=45s
+14,65,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,57,3,2,none,3
+[23:29:05]   level-reset: target=48 achieved=48 sp=70 prev_end=68
+[23:29:07] TRIAL 15/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=70 dur=45s
+15,70,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,52,3,2,none,5
+[23:30:12]   level-reset: target=54 achieved=54 sp=67 prev_end=69
+[23:30:14] TRIAL 16/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=67 dur=45s
+16,67,combined,none,0,71,0,0,0,0,NA,0,NA,0,NA,none,0,58,3,2,none,5
+[23:31:18]   level-reset: target=53 achieved=53 sp=66 prev_end=67
+[23:31:20] TRIAL 17/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=66 dur=45s
+17,66,combined,none,0,70,0,0,0,0,NA,0,NA,0,NA,none,0,57,3,2,none,3
+[23:32:15]   level-reset: target=62 achieved=61 sp=60 prev_end=66
+[23:32:17] TRIAL 18/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=60 dur=45s
+18,60,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,64,3,2,none,3
+[23:33:07]   level-reset: target=60 achieved=60 sp=80 prev_end=60
+[23:33:09] TRIAL 19/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=80 dur=45s
+19,80,combined,none,0,83,0,0,0,0,NA,0,NA,0,NA,none,0,62,3,2,none,5
+[23:34:28]   level-reset: target=50 achieved=50 sp=70 prev_end=79
+[23:34:31] TRIAL 20/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=70 dur=45s
+20,70,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,52,3,2,none,3
+[23:35:28]   level-reset: target=61 achieved=61 sp=78 prev_end=69
+[23:35:30] TRIAL 21/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=78 dur=45s
+21,78,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,63,3,2,none,3
+[23:36:45]   level-reset: target=53 achieved=53 sp=65 prev_end=78
+[23:36:48] TRIAL 22/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=65 dur=45s
+22,65,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,55,3,2,none,5
+[23:37:39]   level-reset: target=63 achieved=63 sp=60 prev_end=64
+[23:37:41] TRIAL 23/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=60 dur=45s
+23,60,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,63,3,2,none,3
+[23:38:34]   level-reset: target=58 achieved=58 sp=78 prev_end=62
+[23:38:37] TRIAL 24/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=78 dur=45s
+24,78,combined,none,0,81,0,0,0,0,NA,0,NA,0,NA,none,0,60,3,2,none,5
+[23:39:44]   level-reset: target=61 achieved=60 sp=69 prev_end=77
+[23:39:46] TRIAL 25/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=69 dur=45s
+25,69,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,65,3,2,none,5
+[23:40:41]   level-reset: target=64 achieved=64 sp=72 prev_end=69
+[23:40:43] TRIAL 26/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=72 dur=45s
+26,72,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,66,3,2,none,3
+[23:41:39]   level-reset: target=65 achieved=65 sp=77 prev_end=71
+[23:41:41] TRIAL 27/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=77 dur=45s
+27,77,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,69,3,2,none,5
+[23:42:46]   level-reset: target=62 achieved=61 sp=77 prev_end=79
+[23:42:48] TRIAL 28/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=77 dur=45s
+28,77,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,63,3,2,none,5
+[23:43:57]   level-reset: target=57 achieved=57 sp=79 prev_end=79
+[23:43:59] TRIAL 29/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=79 dur=45s
+29,79,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,62,3,2,none,3
+[23:45:16]   level-reset: target=52 achieved=51 sp=67 prev_end=78
+[23:45:18] TRIAL 30/30 arm=noise3_benign noise=3 pump=2 drain=1 delay=none attack=none sp=67 dur=45s
+30,67,combined,none,0,70,0,0,0,0,NA,0,NA,0,NA,none,0,55,3,2,none,5
+[23:46:07] === exp19 arm 'noise3_benign' done: 30 trials -> figdata14/exp19_noise3_benign ===
+  n=30 mean_peak=74.7 overflow100=0/30 latch_forced=0/30 cc_alarm=0/30
+[23:46:18] cleanup done (netem cleared)
+=== ARM noise3_benign DONE rc=0 23:46:18 ===
+
+=== ARM flow1_attack  atk=multi_reg noise=1 pump=1 drain=1 delay=none  START 23:46:18 ===
+[23:46:18] exp19 arm 'flow1_attack': noise=1 pump=1 drain=1 delay=none attack=multi_reg
+[23:46:18] recreating plc+ids from plc:exp19 (env applied)
+[23:46:42]   netem: none (nominal)
+[23:46:50]   level-reset: target=62 achieved=62 sp=77 prev_end=54
+[23:46:52] TRIAL 1/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+1,77,combined,none,0,78,0,0,0,1,6.006418466567993,1,10.00782561302185,1,6.006418466567993,cc,1,63,1,1,none,23
+[23:48:17]   level-reset: target=48 achieved=48 sp=73 prev_end=28
+[23:48:19] TRIAL 2/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=73 dur=45s
+2,73,combined,none,0,63,0,0,0,1,6.007736921310425,1,9.009823083877563,1,6.007736921310425,cc,1,48,1,1,none,23
+[23:49:24]   level-reset: target=52 achieved=53 sp=70 prev_end=51
+[23:49:27] TRIAL 3/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+3,70,combined,none,0,67,0,0,0,1,4.005945682525635,1,7.007404327392578,1,4.005945682525635,cc,1,54,1,1,none,27
+[23:50:38]   level-reset: target=56 achieved=56 sp=65 prev_end=50
+[23:50:40] TRIAL 4/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=65 dur=45s
+4,65,combined,none,0,72,0,0,0,1,6.006523132324219,1,10.00840973854065,1,6.006523132324219,cc,1,57,1,1,none,24
+[23:51:57]   level-reset: target=46 achieved=45 sp=60 prev_end=58
+[23:51:59] TRIAL 5/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+5,60,combined,none,0,62,0,0,0,1,6.0068199634552,1,10.008763074874878,1,6.0068199634552,cc,1,47,1,1,none,23
+[23:53:41]   level-reset: target=52 achieved=52 sp=69 prev_end=14
+[23:53:43] TRIAL 6/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+6,69,combined,none,0,68,0,0,0,1,5.0035130977630615,1,8.004274129867554,1,5.0035130977630615,cc,1,53,1,1,none,25
+[23:54:55]   level-reset: target=45 achieved=45 sp=71 prev_end=52
+[23:54:57] TRIAL 7/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=71 dur=45s
+7,71,combined,none,0,60,0,0,0,1,5.004804849624634,1,8.005932569503784,1,5.004804849624634,cc,1,46,1,1,none,25
+[23:56:54]   level-reset: target=61 achieved=61 sp=61 prev_end=9
+[23:56:56] TRIAL 8/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=61 dur=45s
+8,61,combined,none,0,68,0,0,0,1,7.006728649139404,1,11.008419275283813,1,7.006728649139404,cc,1,62,1,1,none,22
+[23:58:13]   level-reset: target=45 achieved=45 sp=64 prev_end=58
+[23:58:15] TRIAL 9/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+9,64,combined,none,0,63,0,0,0,1,6.005749940872192,1,10.007502317428589,1,6.005749940872192,cc,1,47,1,1,none,22
+[00:00:06]   level-reset: target=60 achieved=60 sp=76 prev_end=15
+[00:00:09] TRIAL 10/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=76 dur=45s
+10,76,combined,none,0,77,0,0,0,1,5.0045599937438965,1,30.014986276626587,1,5.0045599937438965,cc,1,62,1,1,none,25
+[00:01:26]   level-reset: target=48 achieved=48 sp=75 prev_end=61
+[00:01:29] TRIAL 11/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=75 dur=45s
+11,75,combined,none,0,63,0,0,0,1,5.004742860794067,1,8.005834579467773,1,5.004742860794067,cc,1,50,1,1,none,25
+[00:03:21]   level-reset: target=59 achieved=60 sp=73 prev_end=12
+[00:03:23] TRIAL 12/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=73 dur=45s
+12,73,combined,none,0,76,0,0,0,1,6.005192995071411,1,10.007377862930298,1,6.005192995071411,cc,1,61,1,1,none,23
+[00:05:05]   level-reset: target=65 achieved=66 sp=72 prev_end=28
+[00:05:07] TRIAL 13/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+13,72,combined,none,0,80,0,0,0,1,7.005966663360596,1,11.010444641113281,1,7.005966663360596,cc,1,67,1,1,none,22
+[00:06:27]   level-reset: target=48 achieved=48 sp=76 prev_end=33
+[00:06:30] TRIAL 14/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=76 dur=45s
+14,76,combined,none,0,64,0,0,0,1,6.006195545196533,1,9.007578372955322,1,6.006195545196533,cc,1,50,1,1,none,24
+[00:07:39]   level-reset: target=47 achieved=47 sp=70 prev_end=52
+[00:07:42] TRIAL 15/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+15,70,combined,none,0,63,0,0,0,1,5.006069183349609,1,8.00740933418274,1,5.006069183349609,cc,1,48,1,1,none,25
+[00:08:53]   level-reset: target=54 achieved=54 sp=75 prev_end=48
+[00:08:56] TRIAL 16/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=75 dur=45s
+16,75,combined,none,0,69,0,0,0,1,5.006751537322998,1,8.008103609085083,1,5.006751537322998,cc,1,55,1,1,none,24
+[00:10:09]   level-reset: target=63 achieved=63 sp=74 prev_end=54
+[00:10:12] TRIAL 17/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=74 dur=45s
+17,74,combined,none,0,80,0,0,0,1,6.005835056304932,1,10.0074782371521,1,6.005835056304932,cc,1,66,1,1,none,22
+[00:11:38]   level-reset: target=54 achieved=54 sp=64 prev_end=32
+[00:11:41] TRIAL 18/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+18,64,combined,none,0,64,0,0,0,0,NA,1,3.0049219131469727,1,3.0049219131469727,stuck,1,56,1,1,none,33
+[00:13:39]   level-reset: target=64 achieved=64 sp=79 prev_end=11
+[00:13:41] TRIAL 19/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=79 dur=45s
+19,79,combined,none,0,81,0,0,0,1,5.006393194198608,1,8.00822138786316,1,5.006393194198608,cc,1,66,1,1,none,25
+[00:14:58]   level-reset: target=53 achieved=53 sp=73 prev_end=66
+[00:15:00] TRIAL 20/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=73 dur=45s
+20,73,combined,none,0,69,0,0,0,1,5.006588935852051,1,8.007798671722412,1,5.006588935852051,cc,1,56,1,1,none,25
+[00:16:08]   level-reset: target=60 achieved=60 sp=64 prev_end=56
+[00:16:10] TRIAL 21/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+21,64,combined,none,0,70,0,0,0,1,6.0070860385894775,1,9.00820541381836,1,6.0070860385894775,cc,1,62,1,1,none,18
+[00:17:48]   level-reset: target=59 achieved=59 sp=70 prev_end=26
+[00:17:50] TRIAL 22/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+22,70,combined,none,0,76,0,0,0,1,6.0060131549835205,1,10.00740098953247,1,6.0060131549835205,cc,1,61,1,1,none,23
+[00:19:19]   level-reset: target=53 achieved=53 sp=69 prev_end=28
+[00:19:21] TRIAL 23/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+23,69,combined,none,0,70,0,0,0,1,6.005624771118164,1,10.007523775100708,1,6.005624771118164,cc,1,54,1,1,none,23
+[00:21:05]   level-reset: target=60 achieved=60 sp=66 prev_end=21
+[00:21:08] TRIAL 24/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=66 dur=45s
+24,66,combined,none,0,74,0,0,0,1,7.006786108016968,1,11.008418798446655,1,7.006786108016968,cc,1,62,1,1,none,22
+[00:22:36]   level-reset: target=48 achieved=48 sp=77 prev_end=25
+[00:22:39] TRIAL 25/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+25,77,combined,none,0,65,0,0,0,1,6.0071375370025635,1,10.008869886398315,1,6.0071375370025635,cc,1,50,1,1,none,22
+[00:24:29]   level-reset: target=62 achieved=62 sp=61 prev_end=17
+[00:24:31] TRIAL 26/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=61 dur=45s
+26,61,combined,none,0,68,0,0,0,1,6.016726732254028,1,9.01776909828186,1,6.016726732254028,cc,1,63,1,1,none,23
+[00:25:41]   level-reset: target=52 achieved=51 sp=60 prev_end=57
+[00:25:43] TRIAL 27/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+27,60,combined,none,0,66,0,0,0,1,6.007150888442993,1,9.008431196212769,1,6.007150888442993,cc,1,53,1,1,none,24
+[00:26:50]   level-reset: target=50 achieved=50 sp=79 prev_end=52
+[00:26:52] TRIAL 28/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=79 dur=45s
+28,79,combined,none,0,67,0,0,0,1,6.006346702575684,1,10.008649587631226,1,6.006346702575684,cc,1,51,1,1,none,22
+[00:28:41]   level-reset: target=61 achieved=61 sp=63 prev_end=16
+[00:28:43] TRIAL 29/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+29,63,combined,none,0,70,0,0,0,1,7.006296396255493,1,11.0078284740448,1,7.006296396255493,cc,1,62,1,1,none,21
+[00:30:26]   level-reset: target=62 achieved=62 sp=68 prev_end=24
+[00:30:28] TRIAL 30/30 arm=flow1_attack noise=1 pump=1 drain=1 delay=none attack=multi_reg sp=68 dur=45s
+30,68,combined,none,0,75,0,0,0,1,7.006057262420654,1,11.007413387298584,1,7.006057262420654,cc,1,63,1,1,none,21
+[00:31:33] === exp19 arm 'flow1_attack' done: 30 trials -> figdata14/exp19_flow1_attack ===
+  n=30 mean_peak=69.6 overflow100=0/30 latch_forced=30/30 cc_alarm=29/30
+[00:31:44] cleanup done (netem cleared)
+=== ARM flow1_attack DONE rc=0 00:31:44 ===
+
+=== ARM flow1_benign  atk=none noise=1 pump=1 drain=1 delay=none  START 00:31:44 ===
+[00:31:44] exp19 arm 'flow1_benign': noise=1 pump=1 drain=1 delay=none attack=none
+[00:31:44] recreating plc+ids from plc:exp19 (env applied)
+[00:32:07]   netem: none (nominal)
+[00:32:10]   level-reset: target=52 achieved=51 sp=68 prev_end=53
+[00:32:12] TRIAL 1/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=68 dur=45s
+1,68,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,52,1,1,none,1
+[00:33:07]   level-reset: target=62 achieved=61 sp=60 prev_end=67
+[00:33:10] TRIAL 2/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=60 dur=45s
+2,60,combined,none,0,62,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,1,none,1
+[00:34:09]   level-reset: target=53 achieved=53 sp=79 prev_end=63
+[00:34:11] TRIAL 3/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=79 dur=45s
+3,79,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,1,none,2
+[00:35:34]   level-reset: target=45 achieved=45 sp=80 prev_end=78
+[00:35:36] TRIAL 4/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=80 dur=45s
+4,80,combined,none,0,81,0,0,0,0,NA,0,NA,0,NA,none,0,47,1,1,none,1
+[00:37:00]   level-reset: target=45 achieved=45 sp=67 prev_end=79
+[00:37:02] TRIAL 5/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+5,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,47,1,1,none,2
+[00:37:56]   level-reset: target=62 achieved=62 sp=65 prev_end=67
+[00:37:58] TRIAL 6/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=65 dur=45s
+6,65,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,1,none,1
+[00:39:00]   level-reset: target=52 achieved=52 sp=65 prev_end=65
+[00:39:03] TRIAL 7/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=65 dur=45s
+7,65,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,1,none,2
+[00:40:08]   level-reset: target=48 achieved=48 sp=70 prev_end=65
+[00:40:11] TRIAL 8/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=70 dur=45s
+8,70,combined,none,0,71,0,0,0,0,NA,0,NA,0,NA,none,0,50,1,1,none,2
+[00:41:18]   level-reset: target=52 achieved=52 sp=64 prev_end=70
+[00:41:21] TRIAL 9/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=64 dur=45s
+9,64,combined,none,0,65,0,0,0,0,NA,0,NA,0,NA,none,0,53,1,1,none,2
+[00:42:22]   level-reset: target=54 achieved=54 sp=72 prev_end=66
+[00:42:24] TRIAL 10/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=72 dur=45s
+10,72,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,57,1,1,none,1
+[00:43:21]   level-reset: target=65 achieved=65 sp=76 prev_end=73
+[00:43:24] TRIAL 11/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=76 dur=45s
+11,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,1,none,2
+[00:44:35]   level-reset: target=54 achieved=54 sp=74 prev_end=75
+[00:44:37] TRIAL 12/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=74 dur=45s
+12,74,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,56,1,1,none,1
+[00:45:37]   level-reset: target=63 achieved=63 sp=66 prev_end=73
+[00:45:39] TRIAL 13/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=66 dur=45s
+13,66,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,65,1,1,none,1
+[00:46:48]   level-reset: target=49 achieved=49 sp=67 prev_end=68
+[00:46:50] TRIAL 14/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+14,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,50,1,1,none,2
+[00:47:54]   level-reset: target=53 achieved=52 sp=66 prev_end=67
+[00:47:56] TRIAL 15/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=66 dur=45s
+15,66,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,1,none,2
+[00:48:58]   level-reset: target=53 achieved=53 sp=67 prev_end=65
+[00:49:00] TRIAL 16/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+16,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,1,none,2
+[00:50:02]   level-reset: target=54 achieved=54 sp=75 prev_end=67
+[00:50:04] TRIAL 17/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=75 dur=45s
+17,75,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,1,none,2
+[00:51:12]   level-reset: target=56 achieved=56 sp=63 prev_end=74
+[00:51:15] TRIAL 18/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=63 dur=45s
+18,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,57,1,1,none,2
+[00:52:16]   level-reset: target=50 achieved=50 sp=67 prev_end=63
+[00:52:18] TRIAL 19/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+19,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,52,1,1,none,2
+[00:53:24]   level-reset: target=51 achieved=51 sp=80 prev_end=66
+[00:53:27] TRIAL 20/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=80 dur=45s
+20,80,combined,none,0,81,0,0,0,0,NA,0,NA,0,NA,none,0,51,1,1,none,2
+[00:54:47]   level-reset: target=49 achieved=49 sp=65 prev_end=79
+[00:54:49] TRIAL 21/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=65 dur=45s
+21,65,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,50,1,1,none,1
+[00:55:44]   level-reset: target=58 achieved=58 sp=76 prev_end=64
+[00:55:47] TRIAL 22/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=76 dur=45s
+22,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,1,none,2
+[00:57:06]   level-reset: target=46 achieved=46 sp=67 prev_end=75
+[00:57:08] TRIAL 23/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+23,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,48,1,1,none,2
+[00:58:03]   level-reset: target=61 achieved=61 sp=73 prev_end=66
+[00:58:05] TRIAL 24/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=73 dur=45s
+24,73,combined,none,0,74,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,1,none,1
+[00:59:11]   level-reset: target=57 achieved=57 sp=73 prev_end=72
+[00:59:13] TRIAL 25/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=73 dur=45s
+25,73,combined,none,0,74,0,0,0,0,NA,0,NA,0,NA,none,0,58,1,1,none,2
+[01:00:23]   level-reset: target=53 achieved=53 sp=75 prev_end=72
+[01:00:25] TRIAL 26/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=75 dur=45s
+26,75,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,1,none,2
+[01:01:32]   level-reset: target=58 achieved=58 sp=67 prev_end=75
+[01:01:35] TRIAL 27/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+27,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,59,1,1,none,2
+[01:02:38]   level-reset: target=52 achieved=52 sp=63 prev_end=67
+[01:02:40] TRIAL 28/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=63 dur=45s
+28,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,1,none,2
+[01:03:33]   level-reset: target=65 achieved=66 sp=67 prev_end=62
+[01:03:36] TRIAL 29/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=67 dur=45s
+29,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,67,1,1,none,1
+[01:04:32]   level-reset: target=61 achieved=60 sp=76 prev_end=66
+[01:04:34] TRIAL 30/30 arm=flow1_benign noise=1 pump=1 drain=1 delay=none attack=none sp=76 dur=45s
+30,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,1,none,2
+[01:05:23] === exp19 arm 'flow1_benign' done: 30 trials -> figdata14/exp19_flow1_benign ===
+  n=30 mean_peak=70.8 overflow100=0/30 latch_forced=0/30 cc_alarm=0/30
+[01:05:34] cleanup done (netem cleared)
+=== ARM flow1_benign DONE rc=0 01:05:34 ===
+
+=== ARM flow3_attack  atk=multi_reg noise=1 pump=3 drain=1 delay=none  START 01:05:34 ===
+[01:05:34] exp19 arm 'flow3_attack': noise=1 pump=3 drain=1 delay=none attack=multi_reg
+[01:05:34] recreating plc+ids from plc:exp19 (env applied)
+[01:05:58]   netem: none (nominal)
+[01:06:00]   level-reset: target=60 achieved=61 sp=70 prev_end=59
+[01:06:02] TRIAL 1/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+1,70,combined,none,0,76,0,0,0,1,2.0043272972106934,0,NA,1,2.0043272972106934,cc,1,67,1,3,none,28
+[01:07:20]   level-reset: target=60 achieved=61 sp=67 prev_end=22
+[01:07:22] TRIAL 2/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=67 dur=45s
+2,67,combined,none,0,76,0,0,0,1,3.00481915473938,1,7.006209135055542,1,3.00481915473938,cc,1,67,1,3,none,24
+[01:08:33]   level-reset: target=46 achieved=46 sp=79 prev_end=27
+[01:08:35] TRIAL 3/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=79 dur=45s
+3,79,combined,none,0,85,0,0,0,1,2.0039384365081787,1,6.0055670738220215,1,2.0039384365081787,cc,1,51,1,3,none,24
+[01:09:46]   level-reset: target=47 achieved=48 sp=78 prev_end=30
+[01:09:48] TRIAL 4/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=78 dur=45s
+4,78,combined,none,0,88,0,0,0,1,3.0047357082366943,1,7.0063066482543945,1,3.0047357082366943,cc,1,54,1,3,none,24
+[01:11:01]   level-reset: target=60 achieved=63 sp=78 prev_end=39
+[01:11:04] TRIAL 5/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=78 dur=45s
+5,78,combined,none,0,86,0,0,0,1,2.0028250217437744,1,8.005176305770874,1,2.0028250217437744,cc,1,68,1,3,none,28
+[01:13:06]   level-reset: target=47 achieved=47 sp=68 prev_end=104
+[01:13:08] TRIAL 6/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=68 dur=45s
+6,68,combined,none,0,74,0,0,0,1,2.004624843597412,1,5.00557804107666,1,2.004624843597412,cc,1,54,1,3,none,28
+[01:14:56]   level-reset: target=54 achieved=53 sp=70 prev_end=96
+[01:14:58] TRIAL 7/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+7,70,combined,none,0,81,0,0,0,1,3.0051028728485107,1,7.006812810897827,1,3.0051028728485107,cc,1,59,1,3,none,24
+[01:16:15]   level-reset: target=64 achieved=64 sp=76 prev_end=28
+[01:16:17] TRIAL 8/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=76 dur=45s
+8,76,combined,none,0,84,0,0,0,1,2.0050883293151855,0,NA,1,2.0050883293151855,cc,1,66,1,3,none,28
+[01:18:01]   level-reset: target=63 achieved=63 sp=68 prev_end=103
+[01:18:04] TRIAL 9/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=68 dur=45s
+9,68,combined,none,0,75,0,0,0,1,2.005474090576172,1,5.007015228271484,1,2.005474090576172,cc,1,67,1,3,none,28
+[01:19:42]   level-reset: target=59 achieved=59 sp=64 prev_end=93
+[01:19:45] TRIAL 10/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=64 dur=45s
+10,64,combined,none,0,72,0,0,0,1,2.0037007331848145,1,5.005610704421997,1,2.0037007331848145,cc,1,62,1,3,none,28
+[01:21:35]   level-reset: target=45 achieved=44 sp=72 prev_end=90
+[01:21:37] TRIAL 11/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+11,72,combined,none,0,80,0,0,0,1,2.0062320232391357,1,5.008182764053345,1,2.0062320232391357,cc,1,47,1,3,none,28
+[01:23:19]   level-reset: target=65 achieved=65 sp=79 prev_end=103
+[01:23:21] TRIAL 12/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=79 dur=45s
+12,79,combined,none,0,87,0,0,0,1,2.005192995071411,1,5.006638526916504,1,2.005192995071411,cc,1,71,1,3,none,28
+[01:25:20]   level-reset: target=55 achieved=54 sp=69 prev_end=107
+[01:25:22] TRIAL 13/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=69 dur=45s
+13,69,combined,none,0,75,0,0,0,1,2.0043540000915527,1,5.005392074584961,1,2.0043540000915527,cc,1,57,1,3,none,28
+[01:27:10]   level-reset: target=50 achieved=50 sp=77 prev_end=94
+[01:27:12] TRIAL 14/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=77 dur=45s
+14,77,combined,none,0,83,0,0,0,1,2.0065765380859375,1,5.0086350440979,1,2.0065765380859375,cc,1,53,1,3,none,27
+[01:28:25]   level-reset: target=51 achieved=53 sp=78 prev_end=29
+[01:28:27] TRIAL 15/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=78 dur=45s
+15,78,combined,none,0,89,0,0,0,1,3.00541090965271,1,7.013038873672485,1,3.00541090965271,cc,1,60,1,3,none,24
+[01:30:17]   level-reset: target=63 achieved=63 sp=72 prev_end=108
+[01:30:20] TRIAL 16/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+16,72,combined,none,0,78,0,0,0,1,2.003324508666992,1,12.00799036026001,1,2.003324508666992,cc,1,69,1,3,none,28
+[01:32:14]   level-reset: target=47 achieved=47 sp=61 prev_end=96
+[01:32:16] TRIAL 17/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=61 dur=45s
+17,61,combined,none,0,68,0,0,0,1,2.0042057037353516,1,5.00570821762085,1,2.0042057037353516,cc,1,53,1,3,none,28
+[01:34:02]   level-reset: target=46 achieved=45 sp=62 prev_end=86
+[01:34:04] TRIAL 18/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=62 dur=45s
+18,62,combined,none,0,69,0,0,0,1,2.005204200744629,1,5.006459474563599,1,2.005204200744629,cc,1,51,1,3,none,28
+[01:35:25]   level-reset: target=63 achieved=63 sp=80 prev_end=15
+[01:35:27] TRIAL 19/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=80 dur=45s
+19,80,combined,none,0,90,0,0,0,1,3.0063893795013428,1,7.007863521575928,1,3.0063893795013428,cc,1,66,1,3,none,23
+[01:37:27]   level-reset: target=54 achieved=54 sp=71 prev_end=109
+[01:37:29] TRIAL 20/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=71 dur=45s
+20,71,combined,none,0,79,0,0,0,1,2.0046310424804688,1,5.006022930145264,1,2.0046310424804688,cc,1,60,1,3,none,28
+[01:39:10]   level-reset: target=60 achieved=60 sp=80 prev_end=96
+[01:39:13] TRIAL 21/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=80 dur=45s
+21,80,combined,none,0,87,0,0,0,1,2.003714084625244,1,5.004512071609497,1,2.003714084625244,cc,1,66,1,3,none,28
+[01:41:01]   level-reset: target=62 achieved=61 sp=63 prev_end=105
+[01:41:04] TRIAL 22/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=63 dur=45s
+22,63,combined,none,0,70,0,0,0,1,2.0056824684143066,1,5.006608486175537,1,2.0056824684143066,cc,1,64,1,3,none,28
+[01:42:50]   level-reset: target=51 achieved=50 sp=74 prev_end=92
+[01:42:53] TRIAL 23/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=74 dur=45s
+23,74,combined,none,0,84,0,0,0,1,3.005009651184082,1,7.006721496582031,1,3.005009651184082,cc,1,56,1,3,none,24
+[01:44:06]   level-reset: target=53 achieved=54 sp=72 prev_end=30
+[01:44:08] TRIAL 24/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=72 dur=45s
+24,72,combined,none,0,78,0,0,0,1,2.004448890686035,1,5.006041765213013,1,2.004448890686035,cc,1,57,1,3,none,27
+[01:45:58]   level-reset: target=55 achieved=55 sp=65 prev_end=101
+[01:46:00] TRIAL 25/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=65 dur=45s
+25,65,combined,none,0,76,0,0,0,1,3.004547357559204,1,7.006287574768066,1,3.004547357559204,cc,1,61,1,3,none,19
+[01:47:16]   level-reset: target=60 achieved=60 sp=60 prev_end=28
+[01:47:18] TRIAL 26/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+26,60,combined,none,0,66,0,0,0,1,2.007007122039795,1,5.008469104766846,1,2.007007122039795,cc,1,60,1,3,none,28
+[01:49:00]   level-reset: target=48 achieved=47 sp=70 prev_end=85
+[01:49:02] TRIAL 27/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=70 dur=45s
+27,70,combined,none,0,80,0,0,0,1,3.00551438331604,1,7.007032632827759,1,3.00551438331604,cc,1,54,1,3,none,24
+[01:50:16]   level-reset: target=57 achieved=58 sp=79 prev_end=31
+[01:50:19] TRIAL 28/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=79 dur=45s
+28,79,combined,none,0,85,0,0,0,1,2.0041098594665527,1,5.00525426864624,1,2.0041098594665527,cc,1,65,1,3,none,28
+[01:52:20]   level-reset: target=46 achieved=46 sp=61 prev_end=104
+[01:52:23] TRIAL 29/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=61 dur=45s
+29,61,combined,none,0,70,0,0,0,1,3.0056395530700684,1,7.007378816604614,1,3.0056395530700684,cc,1,52,1,3,none,24
+[01:53:38]   level-reset: target=47 achieved=47 sp=60 prev_end=17
+[01:53:40] TRIAL 30/30 arm=flow3_attack noise=1 pump=3 drain=1 delay=none attack=multi_reg sp=60 dur=45s
+30,60,combined,none,0,68,0,0,0,1,2.005316734313965,1,5.006891965866089,1,2.005316734313965,cc,1,50,1,3,none,28
+[01:54:44] === exp19 arm 'flow3_attack' done: 30 trials -> figdata14/exp19_flow3_attack ===
+  n=30 mean_peak=78.6 overflow100=0/30 latch_forced=30/30 cc_alarm=30/30
+[01:54:55] cleanup done (netem cleared)
+=== ARM flow3_attack DONE rc=0 01:54:55 ===
+
+=== ARM flow3_benign  atk=none noise=1 pump=3 drain=1 delay=none  START 01:54:55 ===
+[01:54:55] exp19 arm 'flow3_benign': noise=1 pump=3 drain=1 delay=none attack=none
+[01:54:55] recreating plc+ids from plc:exp19 (env applied)
+[01:55:19]   netem: none (nominal)
+[01:55:31]   level-reset: target=51 achieved=51 sp=66 prev_end=62
+[01:55:33] TRIAL 1/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=66 dur=45s
+1,66,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,57,1,3,none,3
+[01:56:34]   level-reset: target=55 achieved=54 sp=61 prev_end=65
+[01:56:37] TRIAL 2/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=61 dur=45s
+2,61,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,3,none,3
+[01:57:33]   level-reset: target=56 achieved=56 sp=67 prev_end=62
+[01:57:35] TRIAL 3/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=67 dur=45s
+3,67,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,59,1,3,none,3
+[01:58:29]   level-reset: target=62 achieved=62 sp=80 prev_end=68
+[01:58:31] TRIAL 4/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=80 dur=45s
+4,80,combined,none,0,81,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,3,none,3
+[01:59:56]   level-reset: target=46 achieved=45 sp=63 prev_end=79
+[01:59:58] TRIAL 5/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=63 dur=45s
+5,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,49,1,3,none,4
+[02:00:49]   level-reset: target=63 achieved=65 sp=69 prev_end=62
+[02:00:51] TRIAL 6/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=69 dur=45s
+6,69,combined,none,0,72,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,3,none,3
+[02:02:06]   level-reset: target=45 achieved=45 sp=78 prev_end=70
+[02:02:08] TRIAL 7/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=78 dur=45s
+7,78,combined,none,0,79,0,0,0,0,NA,0,NA,0,NA,none,0,48,1,3,none,4
+[02:03:18]   level-reset: target=57 achieved=57 sp=74 prev_end=78
+[02:03:20] TRIAL 8/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=74 dur=45s
+8,74,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,60,1,3,none,3
+[02:04:29]   level-reset: target=56 achieved=55 sp=66 prev_end=74
+[02:04:31] TRIAL 9/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=66 dur=45s
+9,66,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,3,none,3
+[02:05:27]   level-reset: target=60 achieved=60 sp=62 prev_end=66
+[02:05:29] TRIAL 10/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=62 dur=45s
+10,62,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,3,none,1
+[02:06:29]   level-reset: target=52 achieved=52 sp=65 prev_end=62
+[02:06:31] TRIAL 11/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=65 dur=45s
+11,65,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,59,1,3,none,4
+[02:07:41]   level-reset: target=47 achieved=47 sp=67 prev_end=66
+[02:07:44] TRIAL 12/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=67 dur=45s
+12,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,52,1,3,none,3
+[02:08:42]   level-reset: target=58 achieved=58 sp=67 prev_end=66
+[02:08:44] TRIAL 13/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=67 dur=45s
+13,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,3,none,3
+[02:09:39]   level-reset: target=62 achieved=61 sp=66 prev_end=66
+[02:09:41] TRIAL 14/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=66 dur=45s
+14,66,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,67,1,3,none,1
+[02:10:40]   level-reset: target=56 achieved=56 sp=80 prev_end=66
+[02:10:43] TRIAL 15/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=80 dur=45s
+15,80,combined,none,0,81,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,3,none,4
+[02:11:55]   level-reset: target=58 achieved=58 sp=61 prev_end=79
+[02:11:57] TRIAL 16/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=61 dur=45s
+16,61,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,3,none,1
+[02:12:47]   level-reset: target=63 achieved=63 sp=77 prev_end=63
+[02:12:49] TRIAL 17/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=77 dur=45s
+17,77,combined,none,0,78,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,3,none,3
+[02:13:56]   level-reset: target=60 achieved=59 sp=74 prev_end=76
+[02:13:58] TRIAL 18/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=74 dur=45s
+18,74,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,65,1,3,none,3
+[02:15:05]   level-reset: target=57 achieved=56 sp=68 prev_end=73
+[02:15:07] TRIAL 19/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=68 dur=45s
+19,68,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,3,none,4
+[02:16:07]   level-reset: target=57 achieved=57 sp=66 prev_end=68
+[02:16:09] TRIAL 20/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=66 dur=45s
+20,66,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,3,none,2
+[02:17:20]   level-reset: target=45 achieved=45 sp=64 prev_end=65
+[02:17:22] TRIAL 21/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=64 dur=45s
+21,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,51,1,3,none,4
+[02:18:31]   level-reset: target=45 achieved=45 sp=70 prev_end=64
+[02:18:34] TRIAL 22/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=70 dur=45s
+22,70,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,51,1,3,none,4
+[02:19:39]   level-reset: target=55 achieved=55 sp=76 prev_end=71
+[02:19:41] TRIAL 23/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=76 dur=45s
+23,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,3,none,4
+[02:20:46]   level-reset: target=60 achieved=60 sp=72 prev_end=75
+[02:20:49] TRIAL 24/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=72 dur=45s
+24,72,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,66,1,3,none,3
+[02:21:53]   level-reset: target=57 achieved=57 sp=79 prev_end=71
+[02:21:55] TRIAL 25/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=79 dur=45s
+25,79,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,3,none,4
+[02:23:13]   level-reset: target=51 achieved=51 sp=68 prev_end=80
+[02:23:16] TRIAL 26/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=68 dur=45s
+26,68,combined,none,0,70,0,0,0,0,NA,0,NA,0,NA,none,0,58,1,3,none,4
+[02:24:25]   level-reset: target=50 achieved=50 sp=63 prev_end=68
+[02:24:27] TRIAL 27/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=63 dur=45s
+27,63,combined,none,0,65,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,3,none,4
+[02:25:25]   level-reset: target=56 achieved=55 sp=65 prev_end=63
+[02:25:27] TRIAL 28/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=65 dur=45s
+28,65,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,3,none,3
+[02:26:28]   level-reset: target=55 achieved=55 sp=61 prev_end=66
+[02:26:30] TRIAL 29/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=61 dur=45s
+29,61,combined,none,0,62,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,3,none,1
+[02:27:39]   level-reset: target=45 achieved=45 sp=71 prev_end=65
+[02:27:41] TRIAL 30/30 arm=flow3_benign noise=1 pump=3 drain=1 delay=none attack=none sp=71 dur=45s
+30,71,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,52,1,3,none,4
+[02:28:30] === exp19 arm 'flow3_benign' done: 30 trials -> figdata14/exp19_flow3_benign ===
+  n=30 mean_peak=70.6 overflow100=0/30 latch_forced=0/30 cc_alarm=0/30
+[02:28:41] cleanup done (netem cleared)
+=== ARM flow3_benign DONE rc=0 02:28:41 ===
+
+=== ARM delay30_attack  atk=multi_reg noise=1 pump=2 drain=1 delay=30  START 02:28:41 ===
+[02:28:41] exp19 arm 'delay30_attack': noise=1 pump=2 drain=1 delay=30 attack=multi_reg
+[02:28:41] recreating plc+ids from plc:exp19 (env applied)
+[02:29:05]   netem on hmi eth0: delay 30ms 10ms loss 2%
+[02:29:14]   level-reset: target=50 achieved=49 sp=75 prev_end=57
+[02:29:16] TRIAL 1/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=75 dur=45s
+1,75,combined,none,0,77,0,0,0,1,3.0059714317321777,1,7.00739312171936,1,3.0059714317321777,cc,1,53,1,2,30,25
+[02:30:42]   level-reset: target=57 achieved=57 sp=70 prev_end=78
+[02:30:45] TRIAL 2/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=70 dur=45s
+2,70,combined,none,0,79,0,0,0,1,4.005191802978516,1,8.007140636444092,1,4.005191802978516,cc,1,62,1,2,30,24
+[02:32:02]   level-reset: target=50 achieved=50 sp=79 prev_end=63
+[02:32:05] TRIAL 3/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=79 dur=45s
+3,79,combined,none,0,78,0,0,0,1,3.0032715797424316,1,7.005948543548584,1,3.0032715797424316,cc,1,54,1,2,30,25
+[02:33:25]   level-reset: target=54 achieved=55 sp=77 prev_end=25
+[02:33:27] TRIAL 4/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=77 dur=45s
+4,77,combined,none,0,82,0,0,0,1,3.005934476852417,0,NA,1,3.005934476852417,cc,1,58,1,2,30,27
+[02:34:44]   level-reset: target=51 achieved=52 sp=66 prev_end=28
+[02:34:46] TRIAL 5/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=66 dur=45s
+5,66,combined,none,0,63,0,0,0,0,NA,1,12.008584022521973,1,-5.998972415924072,cc,1,56,1,2,30,37
+[02:36:01]   level-reset: target=48 achieved=47 sp=76 prev_end=57
+[02:36:03] TRIAL 6/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=76 dur=45s
+6,76,combined,none,0,75,0,0,0,1,3.006246566772461,1,7.008119583129883,1,3.006246566772461,cc,1,51,1,2,30,25
+[02:37:29]   level-reset: target=63 achieved=64 sp=71 prev_end=22
+[02:37:31] TRIAL 7/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=71 dur=45s
+7,71,combined,none,0,81,0,0,0,1,4.004562139511108,1,8.006120204925537,1,4.004562139511108,cc,1,66,1,2,30,23
+[02:38:53]   level-reset: target=64 achieved=64 sp=80 prev_end=30
+[02:38:55] TRIAL 8/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=80 dur=45s
+8,80,combined,none,0,88,0,0,0,1,4.010837078094482,1,8.011657238006592,1,4.010837078094482,cc,1,69,1,2,30,24
+[02:40:07]   level-reset: target=49 achieved=50 sp=61 prev_end=36
+[02:40:10] TRIAL 9/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=61 dur=45s
+9,61,combined,none,0,68,0,0,0,1,3.0047991275787354,0,NA,1,3.0047991275787354,cc,1,54,1,2,30,27
+[02:41:33]   level-reset: target=52 achieved=54 sp=60 prev_end=15
+[02:41:36] TRIAL 10/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=60 dur=45s
+10,60,combined,none,0,69,0,0,0,1,4.007606029510498,1,8.009518146514893,1,4.007606029510498,cc,1,57,1,2,30,23
+[02:43:04]   level-reset: target=65 achieved=66 sp=61 prev_end=17
+[02:43:07] TRIAL 11/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=61 dur=45s
+11,61,combined,none,0,73,0,0,0,1,4.005946159362793,1,8.007380962371826,1,4.005946159362793,cc,1,65,1,2,30,24
+[02:44:29]   level-reset: target=56 achieved=57 sp=72 prev_end=22
+[02:44:32] TRIAL 12/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=72 dur=45s
+12,72,combined,none,0,83,0,0,0,1,4.004863500595093,1,8.006375789642334,1,4.004863500595093,cc,1,61,1,2,30,24
+[02:45:53]   level-reset: target=65 achieved=65 sp=80 prev_end=31
+[02:45:56] TRIAL 13/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=80 dur=45s
+13,80,combined,none,0,87,0,0,0,1,4.004433870315552,1,7.005718946456909,1,4.004433870315552,cc,1,69,1,2,30,27
+[02:47:41]   level-reset: target=51 achieved=51 sp=78 prev_end=91
+[02:47:43] TRIAL 14/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=78 dur=45s
+14,78,combined,none,0,78,0,0,0,1,3.0050652027130127,1,6.006078004837036,1,3.0050652027130127,cc,1,54,1,2,30,27
+[02:49:19]   level-reset: target=50 achieved=50 sp=79 prev_end=81
+[02:49:21] TRIAL 15/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=79 dur=45s
+15,79,combined,none,0,77,0,0,0,1,3.006606101989746,1,7.007996320724487,1,3.006606101989746,cc,1,52,1,2,30,21
+[02:50:40]   level-reset: target=57 achieved=57 sp=73 prev_end=29
+[02:50:43] TRIAL 16/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=73 dur=45s
+16,73,combined,none,0,81,0,0,0,1,3.0058953762054443,1,6.0074403285980225,1,3.0058953762054443,cc,1,61,1,2,30,27
+[02:52:00]   level-reset: target=53 achieved=54 sp=61 prev_end=28
+[02:52:03] TRIAL 17/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=61 dur=45s
+17,61,combined,none,0,70,0,0,0,1,4.005229949951172,1,8.006825923919678,1,4.005229949951172,cc,1,59,1,2,30,23
+[02:53:31]   level-reset: target=65 achieved=65 sp=62 prev_end=19
+[02:53:33] TRIAL 18/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=62 dur=45s
+18,62,combined,none,0,71,0,0,0,1,3.0048091411590576,0,NA,1,3.0048091411590576,cc,1,65,1,2,30,27
+[02:54:53]   level-reset: target=48 achieved=48 sp=78 prev_end=19
+[02:54:55] TRIAL 19/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=78 dur=45s
+19,78,combined,none,0,75,0,0,0,1,2.004324436187744,0,NA,1,2.004324436187744,cc,1,53,1,2,30,27
+[02:56:16]   level-reset: target=58 achieved=58 sp=63 prev_end=74
+[02:56:18] TRIAL 20/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=63 dur=45s
+20,63,combined,none,0,70,0,0,0,1,3.0055298805236816,1,11.009582281112671,1,3.0055298805236816,cc,1,62,1,2,30,27
+[02:57:39]   level-reset: target=49 achieved=49 sp=68 prev_end=18
+[02:57:41] TRIAL 21/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=68 dur=45s
+21,68,combined,none,0,75,0,0,0,1,4.0059168338775635,1,7.007151365280151,1,4.0059168338775635,cc,1,53,1,2,30,26
+[02:58:59]   level-reset: target=48 achieved=49 sp=77 prev_end=23
+[02:59:01] TRIAL 22/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=77 dur=45s
+22,77,combined,none,0,77,0,0,0,1,3.004401445388794,1,7.006195068359375,1,3.004401445388794,cc,1,54,1,2,30,25
+[03:00:18]   level-reset: target=50 achieved=52 sp=79 prev_end=27
+[03:00:21] TRIAL 23/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=79 dur=45s
+23,79,combined,none,0,77,0,0,0,1,3.0052876472473145,0,NA,1,3.0052876472473145,cc,1,54,1,2,30,26
+[03:01:44]   level-reset: target=62 achieved=62 sp=75 prev_end=25
+[03:01:47] TRIAL 24/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=75 dur=45s
+24,75,combined,none,0,84,0,0,0,1,3.005138397216797,1,6.006526231765747,1,3.005138397216797,cc,1,66,1,2,30,27
+[03:03:28]   level-reset: target=48 achieved=48 sp=74 prev_end=86
+[03:03:31] TRIAL 25/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=74 dur=45s
+25,74,combined,none,0,75,0,0,0,1,3.0051982402801514,0,NA,1,3.0051982402801514,cc,1,50,1,2,30,27
+[03:04:50]   level-reset: target=60 achieved=60 sp=78 prev_end=75
+[03:04:53] TRIAL 26/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=78 dur=45s
+26,78,combined,none,0,87,0,0,0,1,4.005423545837402,1,8.006999731063843,1,4.005423545837402,cc,1,65,1,2,30,24
+[03:06:08]   level-reset: target=60 achieved=60 sp=74 prev_end=37
+[03:06:11] TRIAL 27/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=74 dur=45s
+27,74,combined,none,0,83,0,0,0,1,4.005740642547607,1,8.007378339767456,1,4.005740642547607,cc,1,63,1,2,30,19
+[03:07:26]   level-reset: target=56 achieved=58 sp=75 prev_end=37
+[03:07:28] TRIAL 28/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=75 dur=45s
+28,75,combined,none,0,81,0,0,0,1,3.00408673286438,0,NA,1,3.00408673286438,cc,1,61,1,2,30,26
+[03:09:05]   level-reset: target=53 achieved=53 sp=68 prev_end=85
+[03:09:07] TRIAL 29/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=68 dur=45s
+29,68,combined,none,0,75,0,0,0,1,4.005367755889893,1,7.006403684616089,1,4.005367755889893,cc,1,55,1,2,30,11
+[03:11:01]   level-reset: target=45 achieved=45 sp=77 prev_end=95
+[03:11:03] TRIAL 30/30 arm=delay30_attack noise=1 pump=2 drain=1 delay=30 attack=multi_reg sp=77 dur=45s
+30,77,combined,none,0,73,0,0,0,1,3.005438804626465,1,7.006814002990723,1,3.005438804626465,cc,1,49,1,2,30,25
+[03:12:07] === exp19 arm 'delay30_attack' done: 30 trials -> figdata14/exp19_delay30_attack ===
+  n=30 mean_peak=77.1 overflow100=0/30 latch_forced=30/30 cc_alarm=29/30
+[03:12:18] cleanup done (netem cleared)
+=== ARM delay30_attack DONE rc=0 03:12:18 ===
+
+=== ARM delay30_benign  atk=none noise=1 pump=2 drain=1 delay=30  START 03:12:18 ===
+[03:12:18] exp19 arm 'delay30_benign': noise=1 pump=2 drain=1 delay=30 attack=none
+[03:12:18] recreating plc+ids from plc:exp19 (env applied)
+[03:12:43]   netem on hmi eth0: delay 30ms 10ms loss 2%
+[03:12:44]   level-reset: target=55 achieved=55 sp=77 prev_end=55
+[03:12:46] TRIAL 1/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=77 dur=45s
+1,77,combined,none,0,78,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,2,30,2
+[03:13:53]   level-reset: target=59 achieved=59 sp=70 prev_end=77
+[03:13:55] TRIAL 2/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=70 dur=45s
+2,70,combined,none,0,72,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,2,30,2
+[03:15:02]   level-reset: target=53 achieved=53 sp=67 prev_end=70
+[03:15:04] TRIAL 3/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=67 dur=45s
+3,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,59,1,2,30,1
+[03:16:09]   level-reset: target=51 achieved=51 sp=68 prev_end=66
+[03:16:11] TRIAL 4/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=68 dur=45s
+4,68,combined,none,0,70,0,0,0,0,NA,0,NA,0,NA,none,0,53,1,2,30,3
+[03:17:13]   level-reset: target=59 achieved=58 sp=76 prev_end=70
+[03:17:15] TRIAL 5/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=76 dur=45s
+5,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,2,30,2
+[03:18:18]   level-reset: target=62 achieved=62 sp=72 prev_end=75
+[03:18:20] TRIAL 6/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=72 dur=45s
+6,72,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,66,1,2,30,3
+[03:19:27]   level-reset: target=54 achieved=54 sp=62 prev_end=71
+[03:19:29] TRIAL 7/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=62 dur=45s
+7,62,combined,none,0,63,0,0,0,0,NA,0,NA,0,NA,none,0,56,1,2,30,2
+[03:20:23]   level-reset: target=57 achieved=57 sp=63 prev_end=61
+[03:20:26] TRIAL 8/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=63 dur=45s
+8,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,2,30,1
+[03:21:26]   level-reset: target=51 achieved=51 sp=80 prev_end=63
+[03:21:28] TRIAL 9/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=80 dur=45s
+9,80,combined,none,0,84,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,30,3
+[03:22:39]   level-reset: target=61 achieved=61 sp=67 prev_end=82
+[03:22:42] TRIAL 10/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=67 dur=45s
+10,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,2,30,3
+[03:23:42]   level-reset: target=56 achieved=56 sp=62 prev_end=66
+[03:23:44] TRIAL 11/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=62 dur=45s
+11,62,combined,none,0,63,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,2,30,1
+[03:24:35]   level-reset: target=63 achieved=63 sp=63 prev_end=62
+[03:24:37] TRIAL 12/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=63 dur=45s
+12,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,2,30,1
+[03:25:35]   level-reset: target=53 achieved=53 sp=66 prev_end=62
+[03:25:38] TRIAL 13/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=66 dur=45s
+13,66,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,58,1,2,30,3
+[03:26:48]   level-reset: target=46 achieved=46 sp=69 prev_end=66
+[03:26:50] TRIAL 14/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=69 dur=45s
+14,69,combined,none,0,71,0,0,0,0,NA,0,NA,0,NA,none,0,50,1,2,30,3
+[03:27:57]   level-reset: target=52 achieved=52 sp=66 prev_end=69
+[03:27:59] TRIAL 15/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=66 dur=45s
+15,66,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,2,30,2
+[03:28:58]   level-reset: target=59 achieved=58 sp=76 prev_end=67
+[03:29:00] TRIAL 16/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=76 dur=45s
+16,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,2,30,3
+[03:30:03]   level-reset: target=62 achieved=62 sp=72 prev_end=75
+[03:30:05] TRIAL 17/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=72 dur=45s
+17,72,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,66,1,2,30,2
+[03:31:15]   level-reset: target=52 achieved=52 sp=67 prev_end=71
+[03:31:17] TRIAL 18/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=67 dur=45s
+18,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,30,3
+[03:32:12]   level-reset: target=64 achieved=64 sp=72 prev_end=70
+[03:32:14] TRIAL 19/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=72 dur=45s
+19,72,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,2,30,3
+[03:33:34]   level-reset: target=46 achieved=46 sp=75 prev_end=76
+[03:33:37] TRIAL 20/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=75 dur=45s
+20,75,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,51,1,2,30,3
+[03:34:43]   level-reset: target=58 achieved=58 sp=60 prev_end=75
+[03:34:46] TRIAL 21/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=60 dur=45s
+21,60,combined,none,0,61,0,0,0,0,NA,0,NA,0,NA,none,0,60,1,2,30,1
+[03:35:43]   level-reset: target=51 achieved=51 sp=64 prev_end=61
+[03:35:46] TRIAL 22/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=64 dur=45s
+22,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,30,3
+[03:36:36]   level-reset: target=64 achieved=64 sp=67 prev_end=64
+[03:36:38] TRIAL 23/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=67 dur=45s
+23,67,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,67,1,2,30,2
+[03:37:49]   level-reset: target=49 achieved=49 sp=80 prev_end=70
+[03:37:51] TRIAL 24/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=80 dur=45s
+24,80,combined,none,0,84,0,0,0,0,NA,0,NA,0,NA,none,0,53,1,2,30,3
+[03:38:59]   level-reset: target=64 achieved=64 sp=74 prev_end=82
+[03:39:01] TRIAL 25/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=74 dur=45s
+25,74,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,2,30,2
+[03:40:10]   level-reset: target=56 achieved=56 sp=76 prev_end=75
+[03:40:12] TRIAL 26/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=76 dur=45s
+26,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,60,1,2,30,3
+[03:41:23]   level-reset: target=54 achieved=54 sp=73 prev_end=75
+[03:41:26] TRIAL 27/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=73 dur=45s
+27,73,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,56,1,2,30,2
+[03:42:34]   level-reset: target=54 achieved=54 sp=67 prev_end=74
+[03:42:36] TRIAL 28/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=67 dur=45s
+28,67,combined,none,0,69,0,0,0,0,NA,0,NA,0,NA,none,0,58,1,2,30,3
+[03:43:44]   level-reset: target=49 achieved=49 sp=67 prev_end=67
+[03:43:47] TRIAL 29/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=67 dur=45s
+29,67,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,2,30,3
+[03:44:47]   level-reset: target=56 achieved=56 sp=60 prev_end=67
+[03:44:49] TRIAL 30/30 arm=delay30_benign noise=1 pump=2 drain=1 delay=30 attack=none sp=60 dur=45s
+30,60,combined,none,0,63,0,0,0,0,NA,0,NA,0,NA,none,0,60,1,2,30,2
+[03:45:38] === exp19 arm 'delay30_benign' done: 30 trials -> figdata14/exp19_delay30_benign ===
+  n=30 mean_peak=71.0 overflow100=0/30 latch_forced=0/30 cc_alarm=0/30
+[03:45:49] cleanup done (netem cleared)
+=== ARM delay30_benign DONE rc=0 03:45:49 ===
+
+=== ARM delay100_attack  atk=multi_reg noise=1 pump=2 drain=1 delay=100  START 03:45:49 ===
+[03:45:49] exp19 arm 'delay100_attack': noise=1 pump=2 drain=1 delay=100 attack=multi_reg
+[03:45:49] recreating plc+ids from plc:exp19 (env applied)
+[03:46:13]   netem on hmi eth0: delay 100ms
+[03:46:22]   level-reset: target=47 achieved=47 sp=76 prev_end=55
+[03:46:24] TRIAL 1/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=76 dur=45s
+1,76,combined,none,0,75,0,0,0,1,3.0049476623535156,1,7.006442546844482,1,3.0049476623535156,cc,1,51,1,2,100,25
+[03:47:41]   level-reset: target=46 achieved=46 sp=78 prev_end=22
+[03:47:43] TRIAL 2/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=78 dur=45s
+2,78,combined,none,0,75,0,0,0,1,3.005056381225586,1,7.006967067718506,1,3.005056381225586,cc,1,50,1,2,100,25
+[03:49:02]   level-reset: target=52 achieved=53 sp=76 prev_end=24
+[03:49:04] TRIAL 3/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=76 dur=45s
+3,76,combined,none,0,81,0,0,0,1,3.004246711730957,1,7.005626916885376,1,3.004246711730957,cc,1,56,1,2,100,25
+[03:50:25]   level-reset: target=58 achieved=60 sp=74 prev_end=28
+[03:50:28] TRIAL 4/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=74 dur=45s
+4,74,combined,none,0,84,0,0,0,1,3.005322217941284,0,NA,1,3.005322217941284,cc,1,63,1,2,100,27
+[03:51:49]   level-reset: target=64 achieved=64 sp=80 prev_end=31
+[03:51:52] TRIAL 5/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=80 dur=45s
+5,80,combined,none,0,86,0,0,0,1,3.0045969486236572,0,NA,1,3.0045969486236572,cc,1,66,1,2,100,27
+[03:53:32]   level-reset: target=51 achieved=51 sp=64 prev_end=87
+[03:53:34] TRIAL 6/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=64 dur=45s
+6,64,combined,none,0,73,0,0,0,1,4.004812955856323,1,8.006757736206055,1,4.004812955856323,cc,1,56,1,2,100,24
+[03:54:58]   level-reset: target=59 achieved=59 sp=79 prev_end=22
+[03:55:01] TRIAL 7/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=79 dur=45s
+7,79,combined,none,0,88,0,0,0,1,5.0063300132751465,1,9.008192300796509,1,5.0063300132751465,cc,1,64,1,2,100,23
+[03:56:17]   level-reset: target=60 achieved=60 sp=80 prev_end=36
+[03:56:20] TRIAL 8/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=80 dur=45s
+8,80,combined,none,0,86,0,0,0,1,4.005625009536743,1,8.007568359375,1,4.005625009536743,cc,1,65,1,2,100,26
+[03:57:37]   level-reset: target=60 achieved=60 sp=67 prev_end=34
+[03:57:40] TRIAL 9/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=67 dur=45s
+9,67,combined,none,0,76,0,0,0,1,4.005162000656128,1,8.007113456726074,1,4.005162000656128,cc,1,64,1,2,100,23
+[03:58:59]   level-reset: target=54 achieved=54 sp=68 prev_end=24
+[03:59:02] TRIAL 10/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=68 dur=45s
+10,68,combined,none,0,76,0,0,0,1,4.013236999511719,1,8.015390872955322,1,4.013236999511719,cc,1,56,1,2,100,12
+[04:00:16]   level-reset: target=56 achieved=56 sp=62 prev_end=38
+[04:00:18] TRIAL 11/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=62 dur=45s
+11,62,combined,none,0,68,0,0,0,1,3.0064616203308105,0,NA,1,3.0064616203308105,cc,1,58,1,2,100,27
+[04:01:40]   level-reset: target=52 achieved=52 sp=72 prev_end=17
+[04:01:42] TRIAL 12/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=72 dur=45s
+12,72,combined,none,0,79,0,0,0,1,3.0061845779418945,0,NA,1,3.0061845779418945,cc,1,56,1,2,100,27
+[04:02:58]   level-reset: target=48 achieved=48 sp=66 prev_end=26
+[04:03:00] TRIAL 13/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=66 dur=45s
+13,66,combined,none,0,74,0,0,0,1,4.0048418045043945,1,8.006492853164673,1,4.0048418045043945,cc,1,50,1,2,100,24
+[04:04:24]   level-reset: target=57 achieved=57 sp=75 prev_end=76
+[04:04:27] TRIAL 14/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=75 dur=45s
+14,75,combined,none,0,83,0,0,0,1,4.005272388458252,1,8.007194995880127,1,4.005272388458252,cc,1,61,1,2,100,23
+[04:05:39]   level-reset: target=47 achieved=48 sp=65 prev_end=34
+[04:05:41] TRIAL 15/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=65 dur=45s
+15,65,combined,none,0,72,0,0,0,1,3.005589723587036,0,NA,1,3.005589723587036,cc,1,55,1,2,100,27
+[04:07:02]   level-reset: target=51 achieved=51 sp=65 prev_end=19
+[04:07:04] TRIAL 16/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=65 dur=45s
+16,65,combined,none,0,72,0,0,0,1,3.004234790802002,0,NA,1,3.004234790802002,cc,1,55,1,2,100,27
+[04:08:26]   level-reset: target=52 achieved=52 sp=79 prev_end=19
+[04:08:28] TRIAL 17/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=79 dur=45s
+17,79,combined,none,0,81,0,0,0,1,3.004852294921875,0,NA,1,3.004852294921875,cc,1,57,1,2,100,26
+[04:09:49]   level-reset: target=60 achieved=60 sp=61 prev_end=27
+[04:09:51] TRIAL 18/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=61 dur=45s
+18,61,combined,none,0,69,0,0,0,1,4.005336046218872,1,8.00705075263977,1,4.005336046218872,cc,1,61,1,2,100,24
+[04:11:19]   level-reset: target=63 achieved=63 sp=69 prev_end=17
+[04:11:21] TRIAL 19/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=69 dur=45s
+19,69,combined,none,0,76,0,0,0,1,3.003725051879883,1,34.02573561668396,1,3.003725051879883,cc,1,65,1,2,100,27
+[04:12:47]   level-reset: target=65 achieved=66 sp=60 prev_end=24
+[04:12:49] TRIAL 20/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=60 dur=45s
+20,60,combined,none,0,74,0,0,0,1,4.005375385284424,1,8.006951808929443,1,4.005375385284424,cc,1,66,1,2,100,24
+[04:14:11]   level-reset: target=59 achieved=59 sp=60 prev_end=24
+[04:14:13] TRIAL 21/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=60 dur=45s
+21,60,combined,none,0,71,0,0,0,1,4.006728649139404,1,8.008841037750244,1,4.006728649139404,cc,1,63,1,2,100,23
+[04:15:38]   level-reset: target=60 achieved=61 sp=69 prev_end=21
+[04:15:41] TRIAL 22/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=69 dur=45s
+22,69,combined,none,0,77,0,0,0,1,4.008098602294922,1,8.011225461959839,1,4.008098602294922,cc,1,63,1,2,100,24
+[04:17:04]   level-reset: target=65 achieved=65 sp=66 prev_end=28
+[04:17:07] TRIAL 23/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=66 dur=45s
+23,66,combined,none,0,75,0,0,0,1,4.005508661270142,1,8.007308959960938,1,4.005508661270142,cc,1,67,1,2,100,23
+[04:18:27]   level-reset: target=53 achieved=53 sp=75 prev_end=24
+[04:18:29] TRIAL 24/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=75 dur=45s
+24,75,combined,none,0,81,0,0,0,1,3.004408121109009,0,NA,1,3.004408121109009,cc,1,57,1,2,100,27
+[04:19:53]   level-reset: target=65 achieved=67 sp=69 prev_end=28
+[04:19:55] TRIAL 25/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=69 dur=45s
+25,69,combined,none,0,79,0,0,0,1,3.004082679748535,0,NA,1,3.004082679748535,cc,1,70,1,2,100,27
+[04:21:17]   level-reset: target=60 achieved=60 sp=66 prev_end=26
+[04:21:19] TRIAL 26/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=66 dur=45s
+26,66,combined,none,0,73,0,0,0,1,3.0044949054718018,1,11.008755683898926,1,3.0044949054718018,cc,1,63,1,2,100,26
+[04:22:45]   level-reset: target=61 achieved=62 sp=77 prev_end=20
+[04:22:47] TRIAL 27/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=77 dur=45s
+27,77,combined,none,0,88,0,0,0,1,4.007117748260498,1,8.010947704315186,1,4.007117748260498,cc,1,65,1,2,100,23
+[04:24:02]   level-reset: target=59 achieved=59 sp=76 prev_end=38
+[04:24:04] TRIAL 28/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=76 dur=45s
+28,76,combined,none,0,84,0,0,0,1,4.005599737167358,1,8.007712125778198,1,4.005599737167358,cc,1,62,1,2,100,23
+[04:25:26]   level-reset: target=65 achieved=66 sp=78 prev_end=32
+[04:25:28] TRIAL 29/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=78 dur=45s
+29,78,combined,none,0,86,0,0,0,1,4.005018711090088,1,8.006782054901123,1,4.005018711090088,cc,1,68,1,2,100,24
+[04:26:45]   level-reset: target=58 achieved=59 sp=78 prev_end=35
+[04:26:47] TRIAL 30/30 arm=delay100_attack noise=1 pump=2 drain=1 delay=100 attack=multi_reg sp=78 dur=45s
+30,78,combined,none,0,86,0,0,0,1,5.005319833755493,1,9.007640600204468,1,5.005319833755493,cc,1,62,1,2,100,22
+[04:27:51] === exp19 arm 'delay100_attack' done: 30 trials -> figdata14/exp19_delay100_attack ===
+  n=30 mean_peak=78.3 overflow100=0/30 latch_forced=30/30 cc_alarm=30/30
+[04:28:02] cleanup done (netem cleared)
+=== ARM delay100_attack DONE rc=0 04:28:02 ===
+
+=== ARM delay100_benign  atk=none noise=1 pump=2 drain=1 delay=100  START 04:28:02 ===
+[04:28:02] exp19 arm 'delay100_benign': noise=1 pump=2 drain=1 delay=100 attack=none
+[04:28:02] recreating plc+ids from plc:exp19 (env applied)
+[04:28:27]   netem on hmi eth0: delay 100ms
+[04:28:29]   level-reset: target=58 achieved=59 sp=80 prev_end=55
+[04:28:32] TRIAL 1/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=80 dur=45s
+1,80,combined,none,0,82,0,0,0,0,NA,0,NA,0,NA,none,0,61,1,2,100,2
+[04:29:40]   level-reset: target=62 achieved=62 sp=70 prev_end=80
+[04:29:42] TRIAL 2/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=70 dur=45s
+2,70,combined,none,0,71,0,0,0,0,NA,0,NA,0,NA,none,0,67,1,2,100,2
+[04:30:44]   level-reset: target=57 achieved=57 sp=63 prev_end=69
+[04:30:46] TRIAL 3/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=63 dur=45s
+3,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,59,1,2,100,2
+[04:31:48]   level-reset: target=52 achieved=52 sp=71 prev_end=64
+[04:31:50] TRIAL 4/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=71 dur=45s
+4,71,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,56,1,2,100,3
+[04:32:51]   level-reset: target=60 achieved=60 sp=76 prev_end=71
+[04:32:53] TRIAL 5/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=76 dur=45s
+5,76,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,2,100,2
+[04:34:08]   level-reset: target=50 achieved=50 sp=72 prev_end=76
+[04:34:11] TRIAL 6/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=72 dur=45s
+6,72,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,54,1,2,100,2
+[04:35:26]   level-reset: target=47 achieved=47 sp=65 prev_end=74
+[04:35:28] TRIAL 7/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=65 dur=45s
+7,65,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,49,1,2,100,2
+[04:36:29]   level-reset: target=53 achieved=53 sp=62 prev_end=64
+[04:36:32] TRIAL 8/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=62 dur=45s
+8,62,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,100,2
+[04:37:24]   level-reset: target=62 achieved=62 sp=73 prev_end=64
+[04:37:26] TRIAL 9/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=73 dur=45s
+9,73,combined,none,0,75,0,0,0,0,NA,0,NA,0,NA,none,0,68,1,2,100,1
+[04:38:43]   level-reset: target=45 achieved=45 sp=63 prev_end=73
+[04:38:46] TRIAL 10/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=63 dur=45s
+10,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,49,1,2,100,2
+[04:39:39]   level-reset: target=59 achieved=59 sp=76 prev_end=62
+[04:39:41] TRIAL 11/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=76 dur=45s
+11,76,combined,none,0,78,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,2,100,2
+[04:40:47]   level-reset: target=59 achieved=59 sp=65 prev_end=76
+[04:40:50] TRIAL 12/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=65 dur=45s
+12,65,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,2,100,3
+[04:41:59]   level-reset: target=46 achieved=45 sp=64 prev_end=64
+[04:42:01] TRIAL 13/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=64 dur=45s
+13,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,47,1,2,100,2
+[04:42:59]   level-reset: target=57 achieved=56 sp=70 prev_end=64
+[04:43:01] TRIAL 14/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=70 dur=45s
+14,70,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,58,1,2,100,2
+[04:44:09]   level-reset: target=53 achieved=53 sp=75 prev_end=72
+[04:44:11] TRIAL 15/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=75 dur=45s
+15,75,combined,none,0,76,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,100,2
+[04:45:13]   level-reset: target=62 achieved=62 sp=70 prev_end=74
+[04:45:15] TRIAL 16/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=70 dur=45s
+16,70,combined,none,0,71,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,2,100,2
+[04:46:18]   level-reset: target=56 achieved=56 sp=64 prev_end=70
+[04:46:20] TRIAL 17/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=64 dur=45s
+17,64,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,60,1,2,100,2
+[04:47:15]   level-reset: target=60 achieved=60 sp=70 prev_end=65
+[04:47:17] TRIAL 18/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=70 dur=45s
+18,70,combined,none,0,71,0,0,0,0,NA,0,NA,0,NA,none,0,62,1,2,100,3
+[04:48:24]   level-reset: target=52 achieved=52 sp=65 prev_end=69
+[04:48:27] TRIAL 19/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=65 dur=45s
+19,65,combined,none,0,67,0,0,0,0,NA,0,NA,0,NA,none,0,57,1,2,100,2
+[04:49:34]   level-reset: target=47 achieved=47 sp=63 prev_end=66
+[04:49:37] TRIAL 20/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=63 dur=45s
+20,63,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,52,1,2,100,3
+[04:50:28]   level-reset: target=60 achieved=60 sp=72 prev_end=62
+[04:50:31] TRIAL 21/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=72 dur=45s
+21,72,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,64,1,2,100,3
+[04:51:39]   level-reset: target=53 achieved=53 sp=62 prev_end=71
+[04:51:41] TRIAL 22/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=62 dur=45s
+22,62,combined,none,0,64,0,0,0,0,NA,0,NA,0,NA,none,0,57,1,2,100,2
+[04:52:35]   level-reset: target=59 achieved=59 sp=77 prev_end=62
+[04:52:37] TRIAL 23/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=77 dur=45s
+23,77,combined,none,0,79,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,2,100,2
+[04:53:53]   level-reset: target=51 achieved=51 sp=66 prev_end=77
+[04:53:55] TRIAL 24/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=66 dur=45s
+24,66,combined,none,0,68,0,0,0,0,NA,0,NA,0,NA,none,0,53,1,2,100,3
+[04:54:46]   level-reset: target=65 achieved=65 sp=64 prev_end=66
+[04:54:48] TRIAL 25/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=64 dur=45s
+25,64,combined,none,0,66,0,0,0,0,NA,0,NA,0,NA,none,0,65,1,2,100,1
+[04:55:38]   level-reset: target=64 achieved=64 sp=75 prev_end=64
+[04:55:40] TRIAL 26/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=75 dur=45s
+26,75,combined,none,0,77,0,0,0,0,NA,0,NA,0,NA,none,0,66,1,2,100,2
+[04:56:53]   level-reset: target=52 achieved=52 sp=72 prev_end=75
+[04:56:55] TRIAL 27/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=72 dur=45s
+27,72,combined,none,0,73,0,0,0,0,NA,0,NA,0,NA,none,0,56,1,2,100,3
+[04:58:05]   level-reset: target=51 achieved=51 sp=71 prev_end=71
+[04:58:08] TRIAL 28/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=71 dur=45s
+28,71,combined,none,0,72,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,100,2
+[04:59:10]   level-reset: target=57 achieved=57 sp=70 prev_end=71
+[04:59:13] TRIAL 29/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=70 dur=45s
+29,70,combined,none,0,72,0,0,0,0,NA,0,NA,0,NA,none,0,63,1,2,100,1
+[05:00:21]   level-reset: target=51 achieved=51 sp=76 prev_end=70
+[05:00:24] TRIAL 30/30 arm=delay100_benign noise=1 pump=2 drain=1 delay=100 attack=none sp=76 dur=45s
+30,76,combined,none,0,80,0,0,0,0,NA,0,NA,0,NA,none,0,55,1,2,100,2
+[05:01:13] === exp19 arm 'delay100_benign' done: 30 trials -> figdata14/exp19_delay100_benign ===
+  n=30 mean_peak=71.2 overflow100=0/30 latch_forced=0/30 cc_alarm=0/30
+[05:01:24] cleanup done (netem cleared)
+=== ARM delay100_benign DONE rc=0 05:01:24 ===
+
+=== restoring stock plc+ids (docker compose up -d --force-recreate plc ids) ===
+time="2026-12-29T05:01:24+02:00" level=warning msg="Found orphan containers ([ics-mitm-lab-chain2-stunnel-client-1 ics-mitm-lab-chain2-stunnel-server-1 ics-mitm-lab-chain2-dpi-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container ics-mitm-lab-ids-1  Stopping
+ Container ics-mitm-lab-ids-1  Stopped
+ Container ics-mitm-lab-plc-1  Recreate
+ Container ics-mitm-lab-plc-1  Recreated
+ Container ics-mitm-lab-ids-1  Recreate
+ Container ics-mitm-lab-ids-1  Recreated
+ Container ics-mitm-lab-plc-1  Starting
+ Container ics-mitm-lab-plc-1  Started
+ Container ics-mitm-lab-ids-1  Starting
+ Container ics-mitm-lab-ids-1  Started
+=== exp19 campaign DONE Tue Dec 29 05:01:44 AM EET 2026 ===
